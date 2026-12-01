@@ -628,6 +628,10 @@ document.addEventListener('DOMContentLoaded', function () {
 .bph__top h1 { text-wrap: pretty !important; }   /* lines run the full column width (user 2026-11-27: balanced lines looked cut off at ~70%); "pretty" still avoids a lone last word */
 .bph { padding-top: var(--space-64) !important; }   /* content starts 64px under the header on every white-top page (user 2026-11-27), 56 on phones */
 @media (max-width: 767px) { .bph { padding-top: var(--space-56, 3.5rem) !important; } }
+/* category pill next to the date (user 2026-12-01): the Copper card tag, links to the list filtered by that category */
+.bph__cat { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--space-12); border-radius: var(--radius-pill); background: var(--color-copper); color: var(--color-white); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+.bph__cat:focus-visible { outline: 2px solid var(--color-charcoal); outline-offset: 2px; }
+@media (max-width: 767px) { .bph__meta .bph__bar:has(+ .bph__cat) { display: none; } }   /* phones: the pill wraps under the date, so no divider left hanging at the line end */
 </style>
 <div class="bph__progress" aria-hidden="true"><span></span></div>
 <section class="band band--white bl bph" aria-labelledby="bph-title">
@@ -635,7 +639,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="bph__top">
       <a class="link-arrow bph__back" href="/blog/"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>All articles</a>
       <h1 id="bph-title">FORTIGEL<sup class="bl-reg">&reg;</sup> vs VERISOL<sup class="bl-reg">&reg;</sup>: The Complete<br class='bl-br'> Guide to Specialized Collagen Peptides for Joint Health and Beauty</h1>
-      <p class="bph__meta">Written by: <span class="bph__by">Nubonta</span><span class="bph__bar" aria-hidden="true"></span><time datetime="2025-07-17">July 17, 2025</time></p>
+      <p class="bph__meta">Written by: <span class="bph__by">Nubonta</span><span class="bph__bar" aria-hidden="true"></span><time datetime="2025-07-17">July 17, 2025</time><span class="bph__bar" aria-hidden="true"></span><a class="bph__cat" href="/blog/?topic=collagen">Collagen</a></p>
     </div>
     <div class="bph__hero"><img src="/v2/shared/media/blog/fortigel-vs-verisol-hero.webp" alt="" width="1366" height="768"></div>
   </div>
@@ -1217,6 +1221,11 @@ document.addEventListener('DOMContentLoaded', function () {
   .bpe__rel { margin-top: var(--space-64); }
   .bpe__rel-head { margin-bottom: var(--space-32); }
 }
+/* category tag on the card photo (2026-12-01): copy of the blog list rule */
+.bl-card { position: relative; }
+.bl-card__tag { position: absolute; top: var(--space-12); left: var(--space-12); z-index: 2; display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--space-12); border-radius: var(--radius-pill); background: var(--color-copper); color: var(--color-white); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }   /* always Copper (user 2026-12-01) = the homepage Copper card tag */
+.bl-card__tag:focus-visible { outline: 2px solid var(--color-white); outline-offset: 2px; box-shadow: 0 0 0 4px var(--color-charcoal); }
+@media (max-width: 767px) { .bl-card__tag { top: var(--space-8); left: var(--space-8); } }
 </style>
 <section class="band band--white bl bpe" aria-label="About this article">
   <div class="container bl-narrow">
@@ -1235,9 +1244,9 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="bpe__rel">
       <div class="bpe__rel-head"><div><h2 class="t-heading-serif">You may also like</h2></div><a class="link-arrow bpe__all--top" href="/blog/">All articles<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       <ul class="bl-cards">
-        <li class="bl-card" data-cat="Collagen"><a class="bl-card__link" href="/blog/article/"><div class="bl-ph bl-card__ph"><img class="bl-img" src="/v2/shared/media/blog/the-power-of-collagen-peptides-to-help-you-sleep-better.webp" alt="" loading="lazy" width="1200" height="900"></div><p class="bl-card__date"><time datetime="2024-05-17">May 17, 2024</time></p><h3 class="bl-card__title">The Power Of Collagen Peptides To Help You Sleep Better</h3><p class="bl-card__ex">As you know, the amino acids in Collagen Peptides – glycine, proline, and hydroxyproline – help support better bone health.</p></a></li>
-        <li class="bl-card" data-cat="Collagen"><a class="bl-card__link" href="/blog/article/"><div class="bl-ph bl-card__ph"><img class="bl-img" src="/v2/shared/media/blog/men-vs-women-who-s-at-greater-risk-for-bone-loss.webp" alt="" loading="lazy" width="1200" height="900"></div><p class="bl-card__date"><time datetime="2025-01-21">January 21, 2025</time></p><h3 class="bl-card__title">Men vs. Women: Who’s at Greater Risk for Bone Loss?</h3><p class="bl-card__ex">Bone loss is often referred to as a "woman's disease" because it primarily impacts postmenopausal women, leading to weak bones and a greater risk of fractures.</p></a></li>
-        <li class="bl-card" data-cat="Collagen"><a class="bl-card__link" href="/blog/article/"><div class="bl-ph bl-card__ph"><img class="bl-img" src="/v2/shared/media/blog/can-your-fingernails-reveal-your-bone-health.webp" alt="" loading="lazy" width="1200" height="900"></div><p class="bl-card__date"><time datetime="2025-02-10">February 10, 2025</time></p><h3 class="bl-card__title">Can Your Fingernails Reveal Your Bone Health?</h3><p class="bl-card__ex">Most people often don't think about their bone health until something serious happens—a fracture, chronic back pain, or changes in posture.</p></a></li>
+        <li class="bl-card" data-cat="Collagen"><a class="bl-card__link" href="/blog/article/"><div class="bl-ph bl-card__ph"><img class="bl-img" src="/v2/shared/media/blog/the-power-of-collagen-peptides-to-help-you-sleep-better.webp" alt="" loading="lazy" width="1200" height="900"></div><p class="bl-card__date"><time datetime="2024-05-17">May 17, 2024</time></p><h3 class="bl-card__title">The Power Of Collagen Peptides To Help You Sleep Better</h3><p class="bl-card__ex">As you know, the amino acids in Collagen Peptides – glycine, proline, and hydroxyproline – help support better bone health.</p></a><a class="bl-card__tag" href="/blog/?topic=collagen" data-topic="Collagen">Collagen</a></li>
+        <li class="bl-card" data-cat="Men & women"><a class="bl-card__link" href="/blog/article/"><div class="bl-ph bl-card__ph"><img class="bl-img" src="/v2/shared/media/blog/men-vs-women-who-s-at-greater-risk-for-bone-loss.webp" alt="" loading="lazy" width="1200" height="900"></div><p class="bl-card__date"><time datetime="2025-01-21">January 21, 2025</time></p><h3 class="bl-card__title">Men vs. Women: Who’s at Greater Risk for Bone Loss?</h3><p class="bl-card__ex">Bone loss is often referred to as a "woman's disease" because it primarily impacts postmenopausal women, leading to weak bones and a greater risk of fractures.</p></a><a class="bl-card__tag" href="/blog/?topic=men-and-women" data-topic="Men & women">Men & women</a></li>
+        <li class="bl-card" data-cat="Bone health"><a class="bl-card__link" href="/blog/article/"><div class="bl-ph bl-card__ph"><img class="bl-img" src="/v2/shared/media/blog/can-your-fingernails-reveal-your-bone-health.webp" alt="" loading="lazy" width="1200" height="900"></div><p class="bl-card__date"><time datetime="2025-02-10">February 10, 2025</time></p><h3 class="bl-card__title">Can Your Fingernails Reveal Your Bone Health?</h3><p class="bl-card__ex">Most people often don't think about their bone health until something serious happens—a fracture, chronic back pain, or changes in posture.</p></a><a class="bl-card__tag" href="/blog/?topic=bone-health" data-topic="Bone health">Bone health</a></li>
       </ul>
       <div class="bpe__all--bottom"><a class="link-arrow" href="/blog/">All articles<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>   <!-- phones: under the cards (user 2026-11-25) -->
     </div>
@@ -1313,6 +1322,7 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
 .nl__side { width: 33.75rem; max-width: 100%; display: grid; row-gap: var(--space-16); }
 .nl__form { display: flex; gap: var(--space-8); }
 .nl__form input { flex: 1; min-width: 0; height: 3.5rem; padding: 0 var(--space-24); border: 1px solid var(--nl-field-edge); border-radius: var(--radius-pill); background: var(--color-white); color: var(--color-charcoal); font: 400 var(--fs-16)/1.5rem var(--font-sans); }
+.nl__form input { padding-left: 3.5rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310100F' stroke-opacity='0.7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='2'/%3E%3Cpath d='m3.5 7 8.5 6 8.5-6'/%3E%3C/svg%3E") no-repeat left 1.25rem center / 1.5rem, var(--color-white); }   /* envelope icon = the Contact email field icon (user 2026-12-01) */
 .nl__form input::placeholder { color: var(--color-muted-on-light); }
 .nl__form input:focus-visible { outline: 2px solid var(--nl-fg); outline-offset: 2px; }
 .nl__btn { flex: none; min-width: 9.375rem; min-height: 3.5rem; background: var(--nl-btn-bg); color: var(--nl-btn-fg); }   /* weight 500 like every other button (Figma had 600) */
