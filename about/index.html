@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v2/shared/base.css">
+<link rel="stylesheet" href="/v2/shared/base.css?v=20261201">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -563,9 +563,9 @@ document.addEventListener('DOMContentLoaded', function () {
   /* lines under section titles (body-large) are 18/28 on phones, above the 16px body (user 2026-11-24: "subtitles way too small") */
   main .t-body-lg { font-size: var(--fs-18) !important; line-height: 1.75rem !important; }
   /* tag -> title: 12px everywhere (tub stats was 24, about 16) */
-  .tc__title .t-eyebrow { margin-bottom: var(--space-12) !important; }
+  .tc__title .t-eyebrow { margin-bottom: var(--space-8) !important; }   /* 8px tag -> title (user 2026-12-01) */
   .about__copy { row-gap: 0 !important; }
-  .about__copy .t-eyebrow { margin-bottom: var(--space-12) !important; }
+  .about__copy .t-eyebrow { margin-bottom: 0 !important; }   /* the 8px comes from the shared rule in base.css (user 2026-12-01) */
   .about__copy h2 + p { margin-top: var(--space-16); }
   .about__copy .btn { margin-top: var(--space-24) !important; }
   /* product + bundle cards: price and button sit on the same line across a row, however long the facts are */

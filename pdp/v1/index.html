@@ -214,6 +214,13 @@ body.theme-final .tagline em { font-style: italic; }
 .nb-dd__opt[aria-selected="true"] svg { visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .nb-dd { transition: none; transform: none; } }
 
+/* phones (user 2026-12-01, trying): tag -> title 8px in every section head (was 12) */
+@media (max-width: 767px) {
+  .t-eyebrow:has(+ h1, + h2) { margin-bottom: 0 !important; }
+  .t-eyebrow + h1, .t-eyebrow + h2 { margin-top: var(--space-8) !important; }
+  .av3c__head .t-eyebrow { margin-bottom: -1.5rem !important; }   /* Giving back head is a grid with a 24px row gap: -24 + 8 = 8 */
+}
+
 </style>
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
