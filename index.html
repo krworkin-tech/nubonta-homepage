@@ -16,13 +16,8 @@
 <link rel="stylesheet" href="/v2/shared/base.css">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
-(function () { var m = /[?&]sv=([12])/.exec(location.search), v = m && m[1];
-  try { if (v) sessionStorage.setItem('nbSv', v); else v = sessionStorage.getItem('nbSv'); } catch (e) {}
-  window.NB_SV = v === '2' ? 2 : 1;
-  if (window.NB_SV === 2) document.addEventListener('click', function (e) {   /* links keep ?sv=2, so a page opened in a new tab is Version 2 too */
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.origin !== location.origin || /[?&]sv=/.test(a.search) || a.getAttribute('href').charAt(0) === '#') return;
-    var u = new URL(a.href); u.searchParams.set('sv', '2'); a.href = u.href; }, true);
-})();</script>
+/* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
+window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -356,7 +351,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
               <li><a href="/shop/">All products</a></li>
               <li class="hdd__sub"><button class="hdd__subbtn" type="button" aria-expanded="false" aria-controls="dd3-bundles">Bundles<svg class="icon hdd__chevr" aria-hidden="true"><use href="#i-right"/></svg></button>
                 <ul class="hdd__fly" id="dd3-bundles"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul></li>
-              <li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&trade;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">D3 + K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li>
+              <li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&reg;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">Creatine</a></li><li><a href="#">D3/K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li>
             </ul>
           </div>
         </li>
@@ -388,7 +383,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
   <div class="msheet__body">
     <nav class="msheet__nav" aria-label="Main">
       <ul class="mnav mnav-v3">
-        <li><details class="mfold"><summary>Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><a class="msub__all" href="/shop/">Shop all products<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="msub__h">Bundles</p><ul class="msub"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul><p class="msub__h">Products</p><ul class="msub"><li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&trade;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">D3 + K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li></ul></div></details></li>
+        <li><details class="mfold"><summary>Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><a class="msub__all" href="/shop/">Shop all products<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="msub__h">Bundles</p><ul class="msub"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul><p class="msub__h">Products</p><ul class="msub"><li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&reg;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">Creatine</a></li><li><a href="#">D3/K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li></ul></div></details></li>
         <li><a href="/about/">About<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
         <li><details class="mfold"><summary>Learn<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><ul class="msub"><li><a href="/blog/">Blog</a></li><li><a href="/recipes/">Recipes</a></li></ul></div></details></li>
         <li><a href="/reviews/">Reviews<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/faq/">FAQ<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/contact/">Contact<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
@@ -598,138 +593,6 @@ document.addEventListener('DOMContentLoaded', function () {
 </style>
 
 <main id="main">
-<!-- ===== section: 20-hero.html ===== -->
-<!-- Section: hero 1 (user Figma "deskto" 7031:3826, 2026-11-20). Replaces the family hero (kept in _backup-2026-11-20/20-hero-family-before-capsule-hero.html).
-     Woman taking a capsule with D3/K2+ by a window; the dark left side is in the photo itself (no overlay). Left: FORMERLY | Healthy Bones Co. logo,
-     copper stars + "124.829+ Trusted Customers" (copy as in Figma), the tagline in its fixed form ("Strengthen the structure" / "that carries your
-     *life.*", life in Nimbus italic, life + period in Copper, as designed), 24px Stone sub-line, the two 64px buttons, and the 4 brand icons with their
-     outlined labels (Figma SVGs: never retype the labels). Figma has no phone frame: phones/tablets stack copy, photo, buttons, icons. -->
-<style>
-.hero { --hero-dark: #050605; position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: stretch; min-height: clamp(37.5rem, 39.0625vw, 46.875rem);   /* 750px at 1920, as in Figma */
-  background: var(--hero-dark); color: var(--color-white); --focus: var(--color-white); }
-.hero__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-/* user Figma 7074:1488 (2026-11-23): kitchen photo + Charcoal gradient from the left (10.64% -> transparent at 55%) */
-.hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-charcoal) 10.64%, color-mix(in srgb, var(--color-charcoal) 0%, transparent) 54.995%); pointer-events: none; }
-.hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0%; }   /* top-aligned as in Figma (the photo runs past the bottom); right edge kept, so on narrower screens the dark left side is what gets cropped */
-.hero__inner { width: 100%; display: flex; flex-direction: column; align-items: flex-start; padding-block: 2.5rem var(--space-96); }
-.hero__formerly { display: flex; align-items: center; gap: var(--space-8); font: 400 var(--fs-14)/1.2 var(--font-sans); letter-spacing: 1px; text-transform: uppercase; }
-.hero__formerly i { width: 1px; height: 1.5rem; background: #383838; }   /* Figma divider colour, kept as given */
-.hero__formerly img { width: 6.3125rem; height: auto; }
-.hero__copy { margin-top: 5.5rem; max-width: 38.5625rem; }   /* 88px under the tag: the copy starts 178px from the top, as in Figma */
-.hero__rating { display: flex; align-items: center; gap: var(--space-12); font: 400 1.125rem/1.4 var(--font-sans); }
-.hero__rating img { width: 7.6875rem; height: auto; }
-.hero__title { margin-top: var(--space-24); font: 400 var(--fs-64)/1 var(--font-serif); letter-spacing: -0.015em; }
-.hero__title .ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }   /* each line is a mask the words slide up through */
-.hero__title .ln > span { display: inline-block; }
-.hero .hero__title em { font-style: italic; color: var(--color-copper); }   /* .hero prefix: beats the site-wide "no italics" rule (body.theme-final em) */   /* the tagline rule (client 2026-11-20): "life" always italic; Copper as in the Figma design */
-.hero__sub { margin-top: var(--space-8); font: 400 var(--fs-24)/2rem var(--font-sans); color: var(--color-stone); }
-.hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-24); margin-top: var(--space-48); }
-.hero__ctas .btn { min-height: 4rem; padding-inline: var(--space-32); font-size: var(--fs-20); line-height: 1.5rem; }
-.hero__ctas .icon { margin-left: var(--space-8); }
-.hero__act { display: grid; width: max-content; }
-@media (min-width: 1024px) { .hero__act .hero__icons { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr; gap: 0; justify-items: center; } }   /* 4 equal columns: the icons are centred under the buttons (label widths differ a lot) */   /* buttons + icons share one width (user 2026-11-27: the icons sat right of the buttons) */
-.hero__icons { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 2.5rem; }   /* 40px under the buttons, spread across exactly the buttons' width (was 21px in, Figma) */
-.hero__icons li { display: grid; justify-items: center; row-gap: var(--space-16); }
-.hero__icons li > img:first-child { width: 3.5rem; height: 3.5rem; }
-.hero__icons .lbl { height: 1.5547rem; width: auto; }   /* the outlined labels at their Figma size (~25px tall) */
-.hero__icons .sep { width: 1px; height: 2.9375rem; background: #383838; }
-
-/* user 2026-11-24: between 1024 and 1439 the photo keeps its full size and is cropped from the RIGHT as the window narrows, instead of sliding into
-   the copy. A small script (end of this section) sets object-position from the hero's real height: the woman (from 55% of the photo) is held 48px past
-   the copy column; when there's room it is the normal right-anchored layout. */
-@media (max-width: 1279px) { .hero__title { font-size: 3.5rem; } }
-/* phones + tablets (no Figma frame yet): copy on the dark, the photo (woman + D3/K2+), then buttons and the icons */
-@media (max-width: 1023px) {
-  .hero__act { display: contents; }   /* phones / tablets keep their own order (buttons, then icons) */
-  .hero { flex-direction: column; min-height: 0; }
-  .hero__media { position: relative; order: 1; aspect-ratio: 1 / 1; }
-  .hero__media img { object-position: 50% 0%; }
-  .hero__media::after { display: none; }   /* stacked: the photo sits under the copy, no side gradient */
-  .hero__media { margin-inline: var(--page-margin, var(--space-16)); border-radius: var(--radius-lg); }   /* photo as a rounded box inside the page margins (user 2026-11-24) */
-  .hero__inner { display: contents; }
-  .hero__formerly { order: 0; align-self: center; margin-top: var(--space-32); }
-  .hero__copy { order: 0; margin: var(--space-40) auto var(--space-32); padding-inline: var(--page-margin, var(--space-16)); text-align: center; }
-  .hero__rating { justify-content: center; font-size: var(--fs-16); }
-  .hero__title { font-size: var(--fs-48); line-height: 3rem; }
-  .hero__sub { font-size: var(--fs-20); line-height: 1.75rem; }
-  .hero__ctas { order: 2; justify-content: center; margin: var(--space-32) var(--page-margin, var(--space-16)) 0; }
-  .hero__icons { order: 3; align-self: center; margin: var(--space-32) 0 var(--space-48); }
-}
-@media (max-width: 767px) {
-  /* user 2026-11-23: the tagline on exactly 2 lines ("Strengthen the structure" / "that carries your life."), sized to the screen width */
-  .hero__title { margin-top: var(--space-12); font-size: min(2.5rem, 9.6vw); line-height: 1.15; }   /* 12px under the rating (was 24); 36px at 375, the longer line fills ~330 of the 343px */
-  .hero__title .ln { white-space: nowrap; }
-  .hero__sub { font-size: var(--fs-18); line-height: 1.625rem; }   /* 18px (user 2026-11-23, was 16) */
-  .hero__rating { gap: var(--space-8); font-size: var(--fs-16); white-space: nowrap; } .hero__rating img { width: 5rem; }   /* 16px on phones too (user 2026-11-24: no 14px text) */   /* one line at 375 */
-  .hero__ctas { flex-direction: column; align-self: stretch; gap: var(--space-16); }
-  .hero__ctas .btn { width: 100%; min-height: 3.5rem; font-size: var(--fs-16); }
-  .hero__icons { gap: var(--space-8); }
-  .hero__icons li > img:first-child { width: 2.75rem; height: 2.75rem; }
-  .hero__icons .lbl { height: 1.25rem; }
-  .hero__icons .sep { height: 2.25rem; }
-}
-</style>
-
-<section class="hero" id="hero" aria-labelledby="hero-title">
-  <div class="hero__media">
-    <picture>
-      <source media="(max-width: 1023px)" srcset="/v2/shared/media/hero/hero-kitchen-2026-11-23-mobile.webp" width="800" height="800">
-      <img src="/v2/shared/media/hero/hero-kitchen-2026-11-23-1920.webp" srcset="/v2/shared/media/hero/hero-kitchen-2026-11-23-1200.webp 1200w, /v2/shared/media/hero/hero-kitchen-2026-11-23-1920.webp 1920w, /v2/shared/media/hero/hero-kitchen-2026-11-23.webp 3578w" sizes="100vw"
-         alt="A smiling woman in a dark kitchen drinks a glass of water and holds a Nubonta Collagen Peptides pouch, with D3/K2+ and Creatine on the counter" width="1920" height="749">
-    </picture>
-  </div>
-  <div class="container hero__inner">
-    <p class="hero__formerly h-in">Formerly <i aria-hidden="true"></i><img src="/v2/shared/media/hero/hero3-hbc-logo-white.svg" alt="Healthy Bones Co." width="101" height="50"></p>
-    <div class="hero__copy">
-      <p class="hero__rating h-in"><img src="/v2/shared/media/hero/hero3-stars.svg" alt="Rated 5 out of 5 stars" width="123" height="24"><span>124,829+ Trusted Customers</span></p>
-      <h1 class="hero__title" id="hero-title"><span class="ln"><span>Strengthen the structure</span></span> <span class="ln"><span>that carries your <em>life.</em></span></span></h1>
-      <p class="hero__sub h-in">Daily formulas for healthy aging.</p>
-    </div>
-    <div class="hero__act">
-    <div class="hero__ctas h-in">
-      <a class="btn btn--light" href="#bestsellers">Shop bestsellers<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--ghost" href="#reasons-title">Find your path</a>
-    </div>
-    <ul class="hero__icons h-in" aria-label="Our standards">
-      <li><img src="/v2/shared/media/hero/hero3-icon-1.svg" alt="" width="56" height="56"><img class="lbl" src="/v2/shared/media/hero/hero3-label-1.svg" alt="Science-backed ingredients" width="104" height="25"></li>
-      <li class="sep" aria-hidden="true"></li>
-      <li><img src="/v2/shared/media/hero/hero3-icon-2.svg" alt="" width="56" height="56"><img class="lbl" src="/v2/shared/media/hero/hero3-label-2.svg" alt="Clinically informed" width="68" height="25"></li>
-      <li class="sep" aria-hidden="true"></li>
-      <li><img src="/v2/shared/media/hero/hero3-icon-3.svg" alt="" width="56" height="56"><img class="lbl" src="/v2/shared/media/hero/hero3-label-3.svg" alt="Clean and thoughtful" width="81" height="25"></li>
-      <li class="sep" aria-hidden="true"></li>
-      <li><img src="/v2/shared/media/hero/hero3-icon-4.svg" alt="" width="56" height="56"><img class="lbl" src="/v2/shared/media/hero/hero3-label-4.svg" alt="Built for real life" width="60" height="25"></li>
-    </ul>
-    </div>
-  </div>
-</section>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  var root = document.getElementById('hero'); if (!root) return;
-  var g = window.gsap; if (!g || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  g.timeline({ defaults: { ease: 'expo.out' } })
-    .from(root.querySelector('.hero__media'), { opacity: 0, duration: 1.6 }, 0)
-    .from(root.querySelectorAll('h1 .ln > span'), { yPercent: 130, stagger: 0.1, duration: 1.3 }, 0.1)
-    .from(root.querySelectorAll('.h-in'), { opacity: 0, y: 20, stagger: 0.08, duration: 1 }, 0.35);
-});
-</script>
-<script>
-(function () {   /* user 2026-11-24: 1024-1439px, crop the hero photo from the right so the woman never slides into the copy */
-  var hero = document.querySelector('.hero'), img = hero && hero.querySelector('.hero__media img'), copy = hero && hero.querySelector('.hero__copy');
-  if (!img || !copy) return;
-  var mq = matchMedia('(min-width: 1024px) and (max-width: 1439px)');
-  function fit() {
-    if (!mq.matches) { img.style.objectPosition = ''; return; }
-    var hw = hero.clientWidth, h = hero.clientHeight, w = Math.max(hw, h * 3578 / 1396);   /* rendered photo width (object-fit: cover) */
-    var copyEnd = copy.getBoundingClientRect().right - hero.getBoundingClientRect().left + 48;
-    var x = Math.min(0, Math.max(hw - w, copyEnd - 0.55 * w));   /* right-anchored if it fits, else the woman's left edge sits at copyEnd */
-    img.style.objectPosition = x + 'px 0%';
-  }
-  addEventListener('resize', fit); fit();
-  if (document.fonts) document.fonts.ready.then(fit);
-})();
-</script>
-
 <!-- ===== section: 20-hero2.html ===== -->
 <!-- Section: hero 2 (user 2026-11-23: Hero 2 = the previous Hero 1, Figma 7031:3826, woman taking a capsule with D3/K2+; Hero 1 now has the kitchen photo, Figma 7074:1488).
      Same markup and styles as that hero with hero2 class names; hidden until the white "Hero 1 / Hero 2" pill or ?hero=2 shows it.
@@ -793,26 +656,9 @@ document.addEventListener('DOMContentLoaded', function () {
   .hero2__icons .sep { height: 2.25rem; }
 }
 .hero2[hidden], .hero[hidden] { display: none !important; }
-
-/* the "Hero 1 / Hero 2" pill (design preview, remove once the client picks): same white pill as the PDP version switch,
-   top-right of the hero on desktop, on the photo's top-right corner on phones and tablets */
-.hero-switch { position: absolute; top: var(--space-24); right: var(--space-24); z-index: 5; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); border-radius: var(--radius-pill);
-  background: var(--color-white); color: var(--color-charcoal); box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25); --focus: var(--color-charcoal); }
-.hero-switch button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--color-charcoal); transition: background-color 0.2s; }
-.hero-switch button:hover { background: color-mix(in srgb, var(--color-stone) 35%, var(--color-white)); }
-.hero-switch button:focus-visible { outline: 2px solid var(--color-charcoal); outline-offset: 1px; }
-.hero-switch .icon { font-size: var(--fs-20); }
-.hero-switch [data-hstep="-1"] .icon { transform: scaleX(-1); }
-.hero-switch output { min-width: 4.5rem; text-align: center; font: 500 var(--fs-14)/1.25rem var(--font-sans); }
-@media (max-width: 1023px) {   /* user 2026-11-19: phones/tablets: small, see-through pill in the top-right corner of the hero, clear of the copy */
-  .hero-switch { top: var(--space-8) !important; right: var(--space-8); left: auto; gap: 0; padding: 0.125rem; background: rgb(255 255 255 / 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: none; opacity: 0.85; }
-  .hero-switch button { width: 1.75rem; height: 1.75rem; }
-  .hero-switch .icon { font-size: var(--fs-14); }
-  .hero-switch output { min-width: 3rem; font-size: var(--fs-12); line-height: 1rem; }
-}
 </style>
 
-<section class="hero2" id="hero2" aria-labelledby="hero2-title" hidden>
+<section class="hero2" id="hero2" aria-labelledby="hero2-title">
   <div class="hero2__media">
     <picture>
       <source media="(max-width: 1023px)" srcset="/v2/shared/media/hero/hero-capsule-2026-11-20-mobile.webp" width="800" height="800">
@@ -846,37 +692,14 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 
 <script>
-/* Hero 1 / Hero 2 switch (design preview): one white pill in each hero; ?hero=2 opens the second one */
+/* 2026-12-01 (client): Hero 2 is the only hero. Hero 1 + the switch pill are in _backup-2026-12-01/; this just plays its intro on load. */
 document.addEventListener('DOMContentLoaded', function () {
-  var h1 = document.getElementById('hero'), h2 = document.getElementById('hero2'); if (!h1 || !h2) return;
-  var heroes = [h1, h2], at = 0;
-  var pill = '<div class="hero-switch" role="group" aria-label="Hero version (design preview)"><button type="button" data-hstep="-1" aria-label="Previous hero"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><output aria-live="polite" data-hlabel>Hero 1</output><button type="button" data-hstep="1" aria-label="Next hero"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>';
-  heroes.forEach(function (h) {
-    var host = h.querySelector('.hero__media, .hero2__media');
-    var wrap = document.createElement('div'); wrap.innerHTML = pill; var el = wrap.firstChild;
-    /* desktop: top-right of the section; phones/tablets: top-right corner of the photo */
-    var mq = window.matchMedia('(max-width: 1023px)');
-    function place() { h.appendChild(el); }   /* always the section's own corner (phones: top-right, see CSS) */
-    place(); (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place));
-    el.addEventListener('click', function (e) { var b = e.target.closest('[data-hstep]'); if (b) show(at + +b.dataset.hstep, true); });
-  });
-  function show(n, animate) {
-    at = (n + heroes.length) % heroes.length;
-    heroes.forEach(function (h, i) { h.hidden = i !== at; });
-    document.querySelectorAll('[data-hlabel]').forEach(function (o) { o.textContent = 'Hero ' + (at + 1); });
-    try { history.replaceState(null, '', location.pathname + (at ? '?hero=' + (at + 1) : '') + location.hash); } catch (e) {}
-    if (animate && at === 1) intro2();
-    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-  }
-  function intro2() {
-    var g = window.gsap; if (!g || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    g.timeline({ defaults: { ease: 'expo.out' } })
-      .fromTo(h2.querySelector('.hero2__media'), { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0)
-      .fromTo(h2.querySelectorAll('h1 .ln > span'), { yPercent: 130 }, { yPercent: 0, stagger: 0.1, duration: 1.1 }, 0.05)
-      .fromTo(h2.querySelectorAll('.h2-in'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, stagger: 0.06, duration: 0.9 }, 0.25);
-  }
-  var q = +((location.search.match(/[?&]hero=(\d)/) || [])[1] || window.NB_SV || 1);   /* no ?hero= -> the site version of the client link */
-  show(q - 1, q === 2);
+  var h2 = document.getElementById('hero2'); if (!h2) return;
+  var g = window.gsap; if (!g || !document.documentElement.classList.contains('motion')) return;
+  g.timeline({ defaults: { ease: 'expo.out' } })
+    .fromTo(h2.querySelector('.hero2__media'), { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0)
+    .fromTo(h2.querySelectorAll('h1 .ln > span'), { yPercent: 130 }, { yPercent: 0, stagger: 0.1, duration: 1.1 }, 0.05)
+    .fromTo(h2.querySelectorAll('.h2-in'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, stagger: 0.06, duration: 0.9 }, 0.25);
 });
 </script>
 
@@ -908,8 +731,8 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
   <h2 class="t-eyebrow muted press__label" id="press-title">As seen in</h2>
   <div class="press__mask">
     <div class="press__row">
-      <img src="/v2/shared/media/press/forbes.svg" alt="Forbes"><img src="/v2/shared/media/press/abc.svg" alt="ABC"><img src="/v2/shared/media/press/nbc.svg" alt="NBC"><img src="/v2/shared/media/press/cbs.svg" alt="CBS"><img src="/v2/shared/media/press/fox.svg" alt="FOX"><img src="/v2/shared/media/press/pbs.svg" alt="PBS"><img src="/v2/shared/media/press/usa-today.svg" alt="USA Today"><img src="/v2/shared/media/press/verywell.svg" alt="Verywell"><img src="/v2/shared/media/press/elle.svg" alt="Elle"><img src="/v2/shared/media/press/glamour.svg" alt="Glamour"><img src="/v2/shared/media/press/gq.svg" alt="GQ"><img src="/v2/shared/media/press/ww.svg" alt="WW">
-      <span aria-hidden="true" style="display:contents"><img src="/v2/shared/media/press/forbes.svg" alt=""><img src="/v2/shared/media/press/abc.svg" alt=""><img src="/v2/shared/media/press/nbc.svg" alt=""><img src="/v2/shared/media/press/cbs.svg" alt=""><img src="/v2/shared/media/press/fox.svg" alt=""><img src="/v2/shared/media/press/pbs.svg" alt=""><img src="/v2/shared/media/press/usa-today.svg" alt=""><img src="/v2/shared/media/press/verywell.svg" alt=""><img src="/v2/shared/media/press/elle.svg" alt=""><img src="/v2/shared/media/press/glamour.svg" alt=""><img src="/v2/shared/media/press/gq.svg" alt=""><img src="/v2/shared/media/press/ww.svg" alt=""></span>
+      <img src="/v2/shared/media/press/forbes.svg" alt="Forbes"><img src="/v2/shared/media/press/abc.svg" alt="ABC"><img src="/v2/shared/media/press/nbc.svg" alt="NBC"><img src="/v2/shared/media/press/cbs.svg" alt="CBS"><img src="/v2/shared/media/press/fox.svg" alt="FOX"><img src="/v2/shared/media/press/pbs.svg" alt="PBS"><img src="/v2/shared/media/press/usa-today.svg" alt="USA Today"><img src="/v2/shared/media/press/verywell.svg" alt="Verywell"><img src="/v2/shared/media/press/elle.svg" alt="Elle"><img src="/v2/shared/media/press/glamour.svg" alt="Glamour"><img src="/v2/shared/media/press/gq.svg" alt="GQ">
+      <span aria-hidden="true" style="display:contents"><img src="/v2/shared/media/press/forbes.svg" alt=""><img src="/v2/shared/media/press/abc.svg" alt=""><img src="/v2/shared/media/press/nbc.svg" alt=""><img src="/v2/shared/media/press/cbs.svg" alt=""><img src="/v2/shared/media/press/fox.svg" alt=""><img src="/v2/shared/media/press/pbs.svg" alt=""><img src="/v2/shared/media/press/usa-today.svg" alt=""><img src="/v2/shared/media/press/verywell.svg" alt=""><img src="/v2/shared/media/press/elle.svg" alt=""><img src="/v2/shared/media/press/glamour.svg" alt=""><img src="/v2/shared/media/press/gq.svg" alt=""></span>
     </div>
   </div>
 </section>
@@ -1032,18 +855,18 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           </div>
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/v1/">Collagen Peptides</a></h3>
-            <p class="t-body muted bs-card__facts">13g per scoop &middot; Flavorless &middot;<br>Quick-dissolve</p>
+            <p class="t-body muted bs-card__facts">Bioactive &middot; Total Body &middot; Grass-fed &middot;<br>Bone Health &middot; Clean &middot; Premium</p>
             <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div>
           </div>
           <button class="bs-add" type="button" data-name="Collagen Peptides"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Collagen Peptides</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
         </li>
         <li class="bs-card" data-goals="bone longevity practitioner" data-reveal>
           <div class="bs-card__media">
-            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/annatrol.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-annatrol.webp" alt="" loading="lazy"></a>
+            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/annatrol-2026-12-01.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-annatrol.webp" alt="" loading="lazy"></a>
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
           </div>
           <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="#">Annatrol<sup>&trade;</sup></a></h3>
+            <h3 class="t-title-sm"><a href="#">Annatrol<sup>&reg;</sup></a></h3>
             <p class="t-body muted bs-card__facts">Annatto tocotrienols + GG &middot;<br>100% plant-based &middot; 60 liquid capsules</p>
             <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$54.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$48.60</p></div>
           </div>
@@ -1056,7 +879,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           </div>
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">OsteoFrax<sup>&trade;</sup></a></h3>
-            <p class="t-body muted bs-card__facts">OsteoCaf&reg; + Calzbone&reg; &middot; D3 + K2 (MenaQ7&reg;) &middot; 60 liquid capsules</p>
+            <p class="t-body muted bs-card__facts">OsteoCaf&trade; + Calzbone&reg; &middot; D3/K2 (MenaQ7&reg;) &middot; 120 vegetarian capsules</p>
             <div class="bs-card__buy"><p class="bs-card__price">$64.00</p></div>
           </div>
           <button class="bs-add" type="button" data-name="OsteoFrax"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> OsteoFrax</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
@@ -1068,7 +891,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           </div>
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">Creatine + HMB</a></h3>
-            <p class="t-body muted bs-card__facts">5g CREAVITALIS&reg; &middot; 3g myHMB&reg; &middot; Vegan, sugar-free</p>
+            <p class="t-body muted bs-card__facts">5g Creavitalis&reg; &middot; 3g myHMB&reg; &middot; Vegan, sugar-free</p>
             <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$52.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$46.80</p></div>
           </div>
           <button class="bs-add" type="button" data-name="Creatine + HMB"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Creatine + HMB</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
@@ -1079,11 +902,11 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--soldout">Sold out</span></div>
           </div>
           <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="#">D3 + K2</a></h3>
+            <h3 class="t-title-sm"><a href="#">D3/K2</a></h3>
             <p class="t-body muted bs-card__facts">2,000 IU D3 &middot; K2 as MK-4<br>+ MK-7 &middot; Plus K1</p>
             <div class="bs-card__buy"><p class="bs-card__price">$29.00</p></div>
           </div>
-          <button class="bs-add" type="button" data-name="D3 + K2" disabled>Sold out<span class="sr-only"> D3 + K2</span></button>
+          <button class="bs-add" type="button" data-name="D3/K2" disabled>Sold out<span class="sr-only"> D3/K2</span></button>
         </li>
         <li class="bs-card" data-goals="bone longevity" data-reveal>
           <div class="bs-card__media">
@@ -1331,14 +1154,14 @@ document.addEventListener('DOMContentLoaded', function () {
               <div class="reasons__copy">
                 <div>
                   <h3>Consistency builds strength.</h3>
-                  <p class="t-body">A daily trio built around OsteoCaf&reg; + Calzbone&reg;, FORTIBONE&reg; collagen peptides and D3 + K2.</p>
+                  <p class="t-body">A daily trio built around FORTIBONE&reg; collagen peptides, D3/K2, Delta and Gamma Tocotrienols + GG.</p>
                 </div>
                 <a class="btn btn--dark" href="#">Shop bestsellers <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div>
               <div class="reasons__products">
                 <a class="reasons__product" href="#"><img src="/v2/shared/media/products/collagen-bone-pouch.webp" alt="" width="900" height="900" loading="lazy"><strong>Collagen Peptides</strong><span class="t-small muted">Bone Health Formula</span></a>
                 <a class="reasons__product" href="#"><img src="/v2/shared/media/products/d3k2-plus.webp" alt="" width="900" height="900" loading="lazy"><strong>D3/K2+</strong><span class="t-small muted">Advanced Bone Support</span></a>
-                <a class="reasons__product" href="#"><img src="/v2/shared/media/products/annatrol.webp" alt="" width="900" height="900" loading="lazy"><strong>Annatrol&trade;</strong><span class="t-small muted">Bone &amp; Heart Support</span></a>
+                <a class="reasons__product" href="#"><img src="/v2/shared/media/products/annatrol-2026-12-01.webp" alt="" width="900" height="900" loading="lazy"><strong>Annatrol&reg;</strong><span class="t-small muted">Bone &amp; Heart Support</span></a>
               </div>
             </div>
           </div>
@@ -1369,7 +1192,7 @@ document.addEventListener('DOMContentLoaded', function () {
               <div class="reasons__copy">
                 <div>
                   <h3>Built for the long run.</h3>
-                  <p class="t-body">Everyday support for the decades ahead: omega-3, D3 + K2 and collagen.</p>
+                  <p class="t-body">Everyday support for the decades ahead: omega-3, D3/K2 and collagen.</p>
                 </div>
                 <a class="btn btn--dark" href="#">Shop longevity <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div>
@@ -1394,8 +1217,8 @@ document.addEventListener('DOMContentLoaded', function () {
               </div>
               <div class="reasons__products">
                 <a class="reasons__product" href="#"><img src="/v2/shared/media/products/osteofrax.webp" alt="" width="900" height="900" loading="lazy"><strong>OsteoFrax&trade;</strong><span class="t-small muted">Bone Strength Support</span></a>
-                <a class="reasons__product" href="#"><img src="/v2/shared/media/products/annatrol.webp" alt="" width="900" height="900" loading="lazy"><strong>Annatrol&trade;</strong><span class="t-small muted">Bone &amp; Heart Support</span></a>
-                <a class="reasons__product" href="#"><img src="/v2/shared/media/products/d3k2-plus.webp" alt="" width="900" height="900" loading="lazy"><strong>D3/K2+</strong><span class="t-small muted">Advanced Bone Support</span></a>
+                <a class="reasons__product" href="#"><img src="/v2/shared/media/products/annatrol-2026-12-01.webp" alt="" width="900" height="900" loading="lazy"><strong>Annatrol&reg;</strong><span class="t-small muted">Bone &amp; Heart Support</span></a>
+                <a class="reasons__product" href="#"><img src="/v2/shared/media/products/collagen-total-pouch.webp" alt="" width="900" height="900" loading="lazy"><strong>Collagen Peptides</strong><span class="t-small muted">Total Body Formula</span></a>
               </div>
             </div>
           </div>
@@ -1530,7 +1353,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <svg class="step__line" viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 30 C28 52 44 50 72 32 S120 6 150 22 S184 40 198 18"/><circle cx="72" cy="32" r="3" fill="currentColor" stroke="none"/><circle cx="150" cy="22" r="3" fill="currentColor" stroke="none"/><circle cx="198" cy="18" r="3" fill="currentColor" stroke="none"/></svg>
           <p class="t-body-lg step__caption">One daily scoop for muscle and bone support.*</p></div></li>
       <li class="step"><div class="step__media"><div class="step__img" role="img" aria-label="A woman with a rolled yoga mat in a sunny park" style='--img: url("/v2/shared/media/lifestyle/pexels-vlada-karpovich-8939931-1.webp")'></div></div>
-        <div class="step__frame"><p class="step__num"><span data-count="100">100</span><small>%</small></p><p class="t-eyebrow step__label">Plant-based Annatrol&trade;</p>
+        <div class="step__frame"><p class="step__num"><span data-count="100">100</span><small>%</small></p><p class="t-eyebrow step__label">Plant-based Annatrol&reg;</p>
           <svg class="step__line" viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 50 C34 50 42 24 74 28 S118 44 148 30 S186 10 198 12"/><circle cx="74" cy="28" r="3" fill="currentColor" stroke="none"/><circle cx="148" cy="30" r="3" fill="currentColor" stroke="none"/><circle cx="198" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
           <p class="t-body-lg step__caption">Annatto tocotrienols and geranylgeraniol.*</p></div></li>
       <li class="step"><div class="step__media"><div class="step__img" role="img" aria-label="A couple holding yoga mats on a beach at sunset" style='--img: url("/v2/shared/media/lifestyle/shutterstock-2326493283-1.webp")'></div></div>
@@ -1738,7 +1561,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="tc__head">
       <div class="tc__title">
         <p class="t-eyebrow" data-reveal>Collagen Peptides &middot; per scoop</p>
-        <h2 id="tc-title" data-reveal>Real doses,<br>printed on the label.</h2>
+        <h2 id="tc-title" data-reveal>Premium ingredients<br>for total body health.</h2>
       </div>
       <div class="tc__side" data-reveal>
         <p class="t-body-lg">Four patented peptides, one quick-dissolve scoop. Every amount is on the pouch.</p>
@@ -1855,12 +1678,12 @@ document.addEventListener('DOMContentLoaded', function () {
     <ul class="bd__grid">
       <li class="bd-card" data-reveal>
         <div class="bd-card__media">
-          <a href="#" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-clinical-group.webp" alt="" width="1160" height="1093" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-clinical-pouch.webp" alt="" width="1200" height="1200" loading="lazy"></a>
+          <a href="#" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-clinical-group-2026-12-01.webp" alt="" width="1160" height="1093" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-clinical-pouch.webp" alt="" width="1200" height="1200" loading="lazy"></a>
           <div class="bd-card__badges"><span class="bd-card__badge bd-card__badge--dark">10% off</span></div>
         </div>
         <div class="bd-card__info">
           <h3><a href="#">Clinical Bone Strength</a></h3>
-          <p class="t-body muted bd-card__facts">Collagen Peptides + Annatrol&trade;. Two formulas built around clinically studied&nbsp;ingredients.*</p>
+          <p class="t-body muted bd-card__facts">Collagen Peptides + Annatrol&reg;. Two formulas built around clinically studied&nbsp;ingredients.*</p>
           <div class="bd-card__buy"><p class="bd-card__was"><span class="sr-only">Was </span>$136.00</p><p class="bd-card__price"><span class="sr-only">Now </span>$122.40</p></div>
         </div>
           <button class="bd-add" type="button"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add bundle<span class="sr-only"> Clinical Bone Strength</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
@@ -2036,22 +1859,22 @@ html:not(.motion) .reviews__rows { overflow-x: auto; padding-inline: var(--page-
     <ul class="reviews__row" data-direction="left">
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I have been using this product for over a year. I put it into tea, coffee, smoothies, and mix it in yogurt. It dissolves quickly without clumping and adds no taste.&rdquo;</p><p class="review__by">Ellen O. <span>Collagen Peptides</span></p></li>
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Does not cause stomach distress and it is calming taken in the middle of the day or helps sleep if taken at evening meal.&rdquo;</p><p class="review__by">Nancy M. <span>Magnesium Bisglycinate</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I&rsquo;m a 70 year old female with energy to go to Zumba classes 2&#8209;3x/week, resistance training 4x/week. Annatrol, in part, gives me the energy to do so.&rdquo;</p><p class="review__by">Patty I. <span>Annatrol&trade;</span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I&rsquo;m a 70 year old female with energy to go to Zumba classes 2&#8209;3x/week, resistance training 4x/week. Annatrol, in part, gives me the energy to do so.&rdquo;</p><p class="review__by">Patty I. <span>Annatrol&reg;</span></p></li>
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Great product, easy to use and love it has ingredients that focus on bone health specifically.&rdquo;</p><p class="review__by">Kathy M. <span>Collagen Peptides</span></p></li>
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Super clean, no fluff just results. I&rsquo;ve noticed better strength, more energy, and zero bloating. This one&rsquo;s staying in my routine&rdquo;</p><p class="review__by">Tam <span>Creatine + HMB</span></p></li>
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I trust Kevin to offer quality ingredients in all of his products. I&rsquo;ve been using the Omega-3 for over a year - very clean - well tolerated.&rdquo;</p><p class="review__by">Leslie O. <span>Omega-3</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Love that this supplement has both K1 and K2 in it! Great products with quality I trust&rdquo;</p><p class="review__by">Cinda S. <span>D3 + K2</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Need all the bone support I can get and this is the best!&rdquo;</p><p class="review__by">Sandi O. <span>Annatrol&trade;</span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Love that this supplement has both K1 and K2 in it! Great products with quality I trust&rdquo;</p><p class="review__by">Cinda S. <span>D3/K2</span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Need all the bone support I can get and this is the best!&rdquo;</p><p class="review__by">Sandi O. <span>Annatrol&reg;</span></p></li>
     </ul>
     <ul class="reviews__row" data-direction="right">
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I&rsquo;ve tried a lot of fish oils and this one is my go-to! No fish burps and I know I&rsquo;m getting a quality supplement.&rdquo;</p><p class="review__by">MC <span>Omega-3</span></p></li>
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I love this Collagen - it has all the ingredients I need and is clean.&rdquo;</p><p class="review__by">Lisa M. <span>Collagen Peptides</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I take Annatrol every day! I know this has been studied and is safe and very good for my body, not just for my bones! I will not go without!&rdquo;</p><p class="review__by">Rose O. <span>Annatrol&trade;</span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I take Annatrol every day! I know this has been studied and is safe and very good for my body, not just for my bones! I will not go without!&rdquo;</p><p class="review__by">Rose O. <span>Annatrol&reg;</span></p></li>
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I love that this is a high quality, bioavailable, clean product. Also that it has the quantities of each component, that the body needs.&rdquo;</p><p class="review__by">Harriett L. <span>Collagen Peptides</span></p></li>
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;This is quite tasty and no sugar plus low sodium. Can&rsquo;t wait to try the other flavors next time.&rdquo;</p><p class="review__by">Kim C. <span>Creatine + HMB</span></p></li>
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Great product that has no taste &amp; dissolves easily in a hot or cold beverage!&rdquo;</p><p class="review__by">Georgette R. <span>Collagen Peptides</span></p></li>
       <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I couldn&rsquo;t be happier with my Magnesium from Healthy Bones. It has helped with sleep issues as well as what it&rsquo;s doing for my bones. 10/10&rdquo;</p><p class="review__by">Heather L. <span>Magnesium Bisglycinate</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I like that K2/K1 was included in the D3 supplement.&rdquo;</p><p class="review__by">Shelley M. <span>D3 + K2</span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I like that K2/K1 was included in the D3 supplement.&rdquo;</p><p class="review__by">Shelley M. <span>D3/K2</span></p></li>
     </ul>
   </div>
 </section>
@@ -2156,18 +1979,20 @@ document.addEventListener('DOMContentLoaded', function () {
   .fqb__contact { margin-top: var(--space-32); gap: var(--space-16); text-align: center; }
   .fqb__contact p { white-space: nowrap; font-size: var(--fs-16) !important; line-height: 1.5rem !important; }   /* one line on phones (user 2026-11-24); 16px so it stays inside the 16px margins at 375 */
 }
+.fqb__a--multi p + p { margin-top: var(--space-16); }   /* answers with several paragraphs (client FAQs 2026-12-01) */
 </style>
 <section class="band band--white fqb" id="faq" aria-labelledby="fqb-title">
   <div class="container">
     <div class="fqb__wrap">
       <div class="fqb__head" data-reveal><p class="t-eyebrow">Good to know</p><h2 class="t-heading-serif" id="fqb-title">Frequently asked questions</h2></div>
       <div class="fqb__list" data-reveal>
-        <details class="fqb__item" open><summary>Is Nubonta the same as Healthy Bones Co.?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">Yes. Nubonta is the new name of Healthy Bones Co. The formulas, the team and the standards stay the same; only the name and the packaging are new.</p></details>
+        <!-- client 2026-12-01: four of the transition FAQs first (faq/faq-transition-2026-12-01.json), then two of the old ones; removed: Is Nubonta the same / results / free shipping / tested (old rows in _backup-2026-12-01/88-faq-before-new.html) -->
+        <details class="fqb__item" open><summary>Why is Healthy Bones Co. becoming Nubonta&trade; now?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a fqb__a--multi"><p>Healthy Bones Co. is thriving.</p><p>Every month, thousands and thousands of people trust our products. We have happy, satisfied customers who are improving their markers and seeing and feeling the results.</p><p>We&rsquo;re evolving now because the number of people we&rsquo;ll be able to help is becoming much bigger.</p><p>Today, the majority of the people we serve are women 50&ndash;70+ with osteoporosis who want to build stronger bones.</p><p>Nubonta&trade; allows us to continue serving them while reaching the daughter who wants to be on the side of prevention, the practitioner who wants better tools for their patients, the longevity-focused person who wants more high-quality active years ahead, and anyone who understands that the structure carrying them through the next 30, 40 or 50 years matters.</p><p>We&rsquo;re building Nubonta&trade; to help millions more people build stronger bodies for long, active futures.</p></div></details>
+        <details class="fqb__item"><summary>Will Kevin still own and lead Nubonta&trade;?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a fqb__a--multi"><p>Yes.</p><p>Kevin Ellis will remain the founder, CEO and 100% owner, with zero external investment or influence.</p><p>That means we can continue making decisions based on what&rsquo;s best for our customers, our community and the products we put into our bodies every day.</p></div></details>
+        <details class="fqb__item"><summary>What happens to the quality I already trust?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a fqb__a--multi"><p>The same standard remains: if it&rsquo;s not good enough for Kevin and his family, it&rsquo;s not good enough for you.</p><p>Our products will continue to be manufactured in GMP-certified facilities and third-party tested for quality and purity.</p><p>We&rsquo;ll continue seeking out premium ingredients backed by research, including clinically studied ingredients supporting the markers and outcomes we&rsquo;re working to improve.</p><p>And where we can make something even better, we will.</p></div></details>
+        <details class="fqb__item"><summary>When does Healthy Bones Co. officially become Nubonta&trade;?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a fqb__a--multi"><p>January 2027.</p><p>We&rsquo;ll keep you updated throughout the transition so you know exactly what&rsquo;s staying, what&rsquo;s improving, what&rsquo;s new and what makes the most sense for your stronger bones plan.</p></div></details>
         <details class="fqb__item"><summary>Where should I start?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">Most people begin with Collagen Peptides, one scoop a day. If you want a complete routine, the Bone Renewal Ritual bundle combines collagen, creatine + HMB and electrolytes.</p></details>
         <details class="fqb__item"><summary>How does subscribe &amp; save work?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">Subscriptions save 10% on every order. You choose how often it ships, and you can skip, pause or cancel any time from your account.</p></details>
-        <details class="fqb__item"><summary>How long until I see results?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">Consistency matters most. Customers who take their formulas daily for three months or more tend to report the best results.*</p></details>
-        <details class="fqb__item"><summary>Do you ship for free?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">US shipping is free on orders over $129 and on every bundle.</p></details>
-        <details class="fqb__item"><summary>Are the formulas tested?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">Every formula is made in the USA in a GMP facility and third-party tested.</p></details>
       </div>
       <div class="fqb__contact" data-reveal><p class="t-body-lg">Can&rsquo;t find your answer?<br class="fqb__br"> <span class="fqb__long">Our team is happy to&nbsp;help.</span><span class="fqb__short">We&rsquo;re here to help.</span></p><a class="btn btn--dark" href="#">Contact us<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
@@ -2430,7 +2255,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
         <li><a href="https://osteoiq.com/"><img class="ft__oiq" src="/v2/shared/media/partners/logo-osteo-iq.svg" alt="OsteoIQ" width="149" height="48"></a></li>
       </ul>
       <div class="ft__press" role="group" aria-label="As seen in">
-        <div class="ft__press-row"><img src="/v2/shared/media/press/cbs.svg" alt="CBS"><img src="/v2/shared/media/press/verywell.svg" alt="Verywell"><img src="/v2/shared/media/press/pbs.svg" alt="PBS"><img src="/v2/shared/media/press/nbc.svg" alt="NBC"><img src="/v2/shared/media/press/oz.svg" alt="The Dr. Oz Show"><img src="/v2/shared/media/press/ww.svg" alt="Woman's World"><img src="/v2/shared/media/press/abc.svg" alt="ABC"><img src="/v2/shared/media/press/fox.svg" alt="FOX"><img src="/v2/shared/media/press/elle.svg" alt="Elle"><img src="/v2/shared/media/press/iin.svg" alt="IIN"><img src="/v2/shared/media/press/forbes.svg" alt="Forbes"><img src="/v2/shared/media/press/glamour.svg" alt="Glamour"><span aria-hidden="true" style="display:contents"><img src="/v2/shared/media/press/cbs.svg" alt=""><img src="/v2/shared/media/press/verywell.svg" alt=""><img src="/v2/shared/media/press/pbs.svg" alt=""><img src="/v2/shared/media/press/nbc.svg" alt=""><img src="/v2/shared/media/press/oz.svg" alt=""><img src="/v2/shared/media/press/ww.svg" alt=""><img src="/v2/shared/media/press/abc.svg" alt=""><img src="/v2/shared/media/press/fox.svg" alt=""><img src="/v2/shared/media/press/elle.svg" alt=""><img src="/v2/shared/media/press/iin.svg" alt=""><img src="/v2/shared/media/press/forbes.svg" alt=""><img src="/v2/shared/media/press/glamour.svg" alt=""></span></div>
+        <div class="ft__press-row"><img src="/v2/shared/media/press/cbs.svg" alt="CBS"><img src="/v2/shared/media/press/verywell.svg" alt="Verywell"><img src="/v2/shared/media/press/pbs.svg" alt="PBS"><img src="/v2/shared/media/press/nbc.svg" alt="NBC"><img src="/v2/shared/media/press/oz.svg" alt="The Dr. Oz Show"><img src="/v2/shared/media/press/abc.svg" alt="ABC"><img src="/v2/shared/media/press/fox.svg" alt="FOX"><img src="/v2/shared/media/press/elle.svg" alt="Elle"><img src="/v2/shared/media/press/iin.svg" alt="IIN"><img src="/v2/shared/media/press/forbes.svg" alt="Forbes"><img src="/v2/shared/media/press/glamour.svg" alt="Glamour"><span aria-hidden="true" style="display:contents"><img src="/v2/shared/media/press/cbs.svg" alt=""><img src="/v2/shared/media/press/verywell.svg" alt=""><img src="/v2/shared/media/press/pbs.svg" alt=""><img src="/v2/shared/media/press/nbc.svg" alt=""><img src="/v2/shared/media/press/oz.svg" alt=""><img src="/v2/shared/media/press/abc.svg" alt=""><img src="/v2/shared/media/press/fox.svg" alt=""><img src="/v2/shared/media/press/elle.svg" alt=""><img src="/v2/shared/media/press/iin.svg" alt=""><img src="/v2/shared/media/press/forbes.svg" alt=""><img src="/v2/shared/media/press/glamour.svg" alt=""></span></div>
       </div>
       <h3>By supporting these companies you also support</h3>
       <ul class="ft__causes">

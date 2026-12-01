@@ -16,13 +16,8 @@
 <link rel="stylesheet" href="/v2/shared/base.css">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
-(function () { var m = /[?&]sv=([12])/.exec(location.search), v = m && m[1];
-  try { if (v) sessionStorage.setItem('nbSv', v); else v = sessionStorage.getItem('nbSv'); } catch (e) {}
-  window.NB_SV = v === '2' ? 2 : 1;
-  if (window.NB_SV === 2) document.addEventListener('click', function (e) {   /* links keep ?sv=2, so a page opened in a new tab is Version 2 too */
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.origin !== location.origin || /[?&]sv=/.test(a.search) || a.getAttribute('href').charAt(0) === '#') return;
-    var u = new URL(a.href); u.searchParams.set('sv', '2'); a.href = u.href; }, true);
-})();</script>
+/* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
+window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -356,7 +351,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
               <li><a href="/shop/">All products</a></li>
               <li class="hdd__sub"><button class="hdd__subbtn" type="button" aria-expanded="false" aria-controls="dd3-bundles">Bundles<svg class="icon hdd__chevr" aria-hidden="true"><use href="#i-right"/></svg></button>
                 <ul class="hdd__fly" id="dd3-bundles"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul></li>
-              <li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&trade;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">D3 + K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li>
+              <li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&reg;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">Creatine</a></li><li><a href="#">D3/K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li>
             </ul>
           </div>
         </li>
@@ -388,7 +383,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
   <div class="msheet__body">
     <nav class="msheet__nav" aria-label="Main">
       <ul class="mnav mnav-v3">
-        <li><details class="mfold"><summary>Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><a class="msub__all" href="/shop/">Shop all products<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="msub__h">Bundles</p><ul class="msub"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul><p class="msub__h">Products</p><ul class="msub"><li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&trade;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">D3 + K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li></ul></div></details></li>
+        <li><details class="mfold"><summary>Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><a class="msub__all" href="/shop/">Shop all products<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="msub__h">Bundles</p><ul class="msub"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul><p class="msub__h">Products</p><ul class="msub"><li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&reg;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">Creatine</a></li><li><a href="#">D3/K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li></ul></div></details></li>
         <li><a href="/about/">About<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
         <li><details class="mfold"><summary>Learn<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><ul class="msub"><li><a href="/blog/">Blog</a></li><li><a href="/recipes/">Recipes</a></li></ul></div></details></li>
         <li><a href="/reviews/">Reviews<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/faq/">FAQ<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/contact/">Contact<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
@@ -663,9 +658,19 @@ html[data-blog-v="1"] .bll .bl-cards { padding-top: var(--space-64); }
     <div class="bl-top2__rule" aria-hidden="true"></div>
   </div>
 </section>
+<style>
+/* 2026-12-01 (client): Version 2 everywhere, no photo banner, no switch pill. The banner markup stays in the file (hidden) so the
+   page generators that copy this top keep working; to bring the switch back, delete this style and the early return below. */
+.bl-banner { display: none !important; }
+.bl-top2[hidden] { display: block !important; }
+.bl-vsw { display: none !important; }
+@media (max-width: 767px) { .bl-top2 { padding-top: var(--space-56, 3.5rem); } }
+</style>
 <script>
+document.documentElement.dataset.blogV = 2;   /* Version 2 only (client 2026-12-01) */
 /* Version 1 / Version 2 switch (design preview, user 2026-11-26): V1 = photo banner, V2 = white top (Figma 7129:5345); the rest of the page is the same. ?version=2 opens V2 */
 document.addEventListener('DOMContentLoaded', function () {
+  if (document.documentElement.dataset.blogV === '2') { var t2 = document.querySelector('.bl-top2'); if (t2) t2.hidden = false; return; }   /* Version 2 only: no switch */
   var tops = [document.querySelector('.bl-banner'), document.querySelector('.bl-top2')], at = 0;
   if (!tops[0] || !tops[1]) return;
   var pill = '<div class="bl-vsw" role="group" aria-label="Page version (design preview)"><button type="button" data-vstep="-1" aria-label="Previous version"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><output aria-live="polite" data-vlabel>Version 1</output><button type="button" data-vstep="1" aria-label="Next version"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>';
@@ -812,6 +817,14 @@ document.addEventListener('DOMContentLoaded', function () {   /* sliding indicat
     if (cols > 1) {
       var tail = original.filter(function (c) { return c.hasAttribute('data-last'); });   /* cards marked data-last (e.g. stories without a video) always stay at the end */
       var left = original.filter(function (c) { return !c.hasAttribute('data-last'); }), mixed = [], full = []; order = [];
+      /* data-pin (client 2026-12-01): that card stays first; the rest of its row = the next cards with the same title length */
+      var pin = left.filter(function (c) { return c.hasAttribute('data-pin'); })[0], first = [];
+      if (pin) {
+        left = left.filter(function (c) { return c !== pin; });
+        first = [pin].concat(left.filter(function (c) { return lines.get(c) === lines.get(pin); }).slice(0, cols - 1));
+        if (first.length < cols) first = first.concat(left.filter(function (c) { return first.indexOf(c) < 0; }).sort(function (a, b) { return Math.abs(lines.get(a) - lines.get(pin)) - Math.abs(lines.get(b) - lines.get(pin)); }).slice(0, cols - first.length));
+        left = left.filter(function (c) { return first.indexOf(c) < 0; });
+      }
       /* exact rows first: cards grouped by title line count (newest first inside each group), cut into rows of `cols`;
          full rows keep the place of their first card; the leftovers of every group go together at the end, sorted by length */
       var groups = new Map();
@@ -824,6 +837,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* sliding indicat
       mixed.sort(function (a, b) { return lines.get(a) - lines.get(b) || original.indexOf(a) - original.indexOf(b); });
       var pref = +list.dataset.preferLines || 0;   /* data-prefer-lines="2" on the list: rows with that title length come first (Reviews, user 2026-11-27) */
       if (pref) full = full.filter(function (r) { return lines.get(r[0]) === pref; }).concat(full.filter(function (r) { return lines.get(r[0]) !== pref; }));
+      order = order.concat(first);
       full.forEach(function (r) { order = order.concat(r); });
       order = order.concat(mixed);   /* rows that couldn't be matched go to the end of the list */
       order = order.concat(tail);
@@ -1122,7 +1136,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
         <li><a href="https://osteoiq.com/"><img class="ft__oiq" src="/v2/shared/media/partners/logo-osteo-iq.svg" alt="OsteoIQ" width="149" height="48"></a></li>
       </ul>
       <div class="ft__press" role="group" aria-label="As seen in">
-        <div class="ft__press-row"><img src="/v2/shared/media/press/cbs.svg" alt="CBS"><img src="/v2/shared/media/press/verywell.svg" alt="Verywell"><img src="/v2/shared/media/press/pbs.svg" alt="PBS"><img src="/v2/shared/media/press/nbc.svg" alt="NBC"><img src="/v2/shared/media/press/oz.svg" alt="The Dr. Oz Show"><img src="/v2/shared/media/press/ww.svg" alt="Woman's World"><img src="/v2/shared/media/press/abc.svg" alt="ABC"><img src="/v2/shared/media/press/fox.svg" alt="FOX"><img src="/v2/shared/media/press/elle.svg" alt="Elle"><img src="/v2/shared/media/press/iin.svg" alt="IIN"><img src="/v2/shared/media/press/forbes.svg" alt="Forbes"><img src="/v2/shared/media/press/glamour.svg" alt="Glamour"><span aria-hidden="true" style="display:contents"><img src="/v2/shared/media/press/cbs.svg" alt=""><img src="/v2/shared/media/press/verywell.svg" alt=""><img src="/v2/shared/media/press/pbs.svg" alt=""><img src="/v2/shared/media/press/nbc.svg" alt=""><img src="/v2/shared/media/press/oz.svg" alt=""><img src="/v2/shared/media/press/ww.svg" alt=""><img src="/v2/shared/media/press/abc.svg" alt=""><img src="/v2/shared/media/press/fox.svg" alt=""><img src="/v2/shared/media/press/elle.svg" alt=""><img src="/v2/shared/media/press/iin.svg" alt=""><img src="/v2/shared/media/press/forbes.svg" alt=""><img src="/v2/shared/media/press/glamour.svg" alt=""></span></div>
+        <div class="ft__press-row"><img src="/v2/shared/media/press/cbs.svg" alt="CBS"><img src="/v2/shared/media/press/verywell.svg" alt="Verywell"><img src="/v2/shared/media/press/pbs.svg" alt="PBS"><img src="/v2/shared/media/press/nbc.svg" alt="NBC"><img src="/v2/shared/media/press/oz.svg" alt="The Dr. Oz Show"><img src="/v2/shared/media/press/abc.svg" alt="ABC"><img src="/v2/shared/media/press/fox.svg" alt="FOX"><img src="/v2/shared/media/press/elle.svg" alt="Elle"><img src="/v2/shared/media/press/iin.svg" alt="IIN"><img src="/v2/shared/media/press/forbes.svg" alt="Forbes"><img src="/v2/shared/media/press/glamour.svg" alt="Glamour"><span aria-hidden="true" style="display:contents"><img src="/v2/shared/media/press/cbs.svg" alt=""><img src="/v2/shared/media/press/verywell.svg" alt=""><img src="/v2/shared/media/press/pbs.svg" alt=""><img src="/v2/shared/media/press/nbc.svg" alt=""><img src="/v2/shared/media/press/oz.svg" alt=""><img src="/v2/shared/media/press/abc.svg" alt=""><img src="/v2/shared/media/press/fox.svg" alt=""><img src="/v2/shared/media/press/elle.svg" alt=""><img src="/v2/shared/media/press/iin.svg" alt=""><img src="/v2/shared/media/press/forbes.svg" alt=""><img src="/v2/shared/media/press/glamour.svg" alt=""></span></div>
       </div>
       <h3>By supporting these companies you also support</h3>
       <ul class="ft__causes">
