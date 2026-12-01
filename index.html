@@ -608,7 +608,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .hero2__formerly img { width: 6.3125rem; height: auto; }
 .hero2__copy { margin-top: 5.5rem; max-width: 38.5625rem; }   /* 88px under the tag: the copy starts 178px from the top, as in Figma */
 .hero2__rating { display: flex; align-items: center; gap: var(--space-12); font: 400 1.125rem/1.4 var(--font-sans); }
-.hero2__rating img { width: 7.6875rem; height: auto; }
+.hero2__rating img { width: 8rem; height: auto; }   /* 128px: the 5th star now has a full star behind it (user 2026-12-01; was 123) */
 .hero2__title { margin-top: var(--space-24); font: 400 var(--fs-64)/1 var(--font-serif); letter-spacing: -0.015em; }
 .hero2__title .ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }   /* each line is a mask the words slide up through */
 .hero2__title .ln > span { display: inline-block; }
@@ -647,7 +647,7 @@ document.addEventListener('DOMContentLoaded', function () {
   .hero2__title { margin-top: var(--space-12); font-size: min(2.5rem, 9.6vw); line-height: 1.15; }   /* 12px under the rating (was 24); 36px at 375, the longer line fills ~330 of the 343px */
   .hero2__title .ln { white-space: nowrap; }
   .hero2__sub { font-size: var(--fs-18); line-height: 1.625rem; }   /* 18px (user 2026-11-23, was 16) */
-  .hero2__rating { gap: var(--space-8); font-size: var(--fs-14); white-space: nowrap; } .hero2__rating img { width: 5.5rem; }   /* one line at 375 */
+  .hero2__rating { gap: var(--space-8); font-size: var(--fs-14); white-space: nowrap; } .hero2__rating img { width: 5.75rem; }   /* one line at 375 */
   .hero2__ctas { flex-direction: column; align-self: stretch; gap: var(--space-16); }
   .hero2__ctas .btn { width: 100%; min-height: 3.5rem; font-size: var(--fs-16); }
   .hero2__icons { gap: var(--space-8); }
@@ -669,7 +669,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="container hero2__inner">
     <p class="hero2__formerly h2-in">Formerly <i aria-hidden="true"></i><img src="/v2/shared/media/hero/hero3-hbc-logo-white.svg" alt="Healthy Bones Co." width="101" height="50"></p>
     <div class="hero2__copy">
-      <p class="hero2__rating h2-in"><img src="/v2/shared/media/hero/hero3-stars.svg" alt="Rated 5 out of 5 stars" width="123" height="24"><span>124,829+ Trusted Customers</span></p>
+      <p class="hero2__rating h2-in"><img src="/v2/shared/media/hero/hero3-stars-2026-12-01.svg" alt="Rated 5 out of 5 stars" width="128" height="24"><span>124,829+ Trusted Customers</span></p>
       <h1 class="hero2__title" id="hero2-title"><span class="ln"><span>Strengthen the structure</span></span> <span class="ln"><span>that carries your <em>life.</em></span></span></h1>
       <p class="hero2__sub h2-in">Daily formulas for healthy aging.</p>
     </div>
