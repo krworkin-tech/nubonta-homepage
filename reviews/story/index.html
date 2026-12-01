@@ -1369,8 +1369,8 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
 
 .nl__body { width: 37.5rem; max-width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-32); }
 .nl__copy { display: grid; justify-items: start; }
-.nl__copy .t-eyebrow { color: var(--nl-eyebrow); font-size: var(--fs-20); line-height: 1.25rem; letter-spacing: 0.12em; }
-.nl__copy h2 { margin-top: var(--space-12); font: 400 var(--fs-48)/3.5rem var(--font-serif); }
+.nl__copy .t-eyebrow { color: var(--nl-eyebrow); font-size: var(--fs-16); line-height: 1.5rem; }   /* = every section eyebrow, 16/24 +0.15em (user 2026-12-01; was 20px) */
+.nl__copy h2 { margin-top: var(--space-12); font: 400 var(--fs-48)/3.25rem var(--font-serif); }   /* 48/52 like every section title (user 2026-12-01; was 48/56) */
 .nl__copy p.t-body-lg { margin-top: var(--space-16); max-width: 37.5rem; color: var(--nl-muted); }
 
 .nl__side { width: 33.75rem; max-width: 100%; display: grid; row-gap: var(--space-16); }
@@ -1395,7 +1395,7 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
   .nl__photo { height: 18rem; object-position: 82% 20%; }
   .nl__card::before { background: linear-gradient(180deg, color-mix(in srgb, var(--nl-dark) 0%, transparent) 4rem, var(--nl-dark) 18rem); }
   .nl__body { row-gap: var(--space-24); }
-  .nl__copy .t-eyebrow { font-size: var(--fs-14); }
+  .nl__copy .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; }
   .nl__copy h2 { font-size: var(--fs-32); line-height: 2.25rem; margin-top: var(--space-12); }
   .nl__form { flex-direction: column; }
   .nl__form input { flex: none; }

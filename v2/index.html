@@ -1501,8 +1501,9 @@ document.addEventListener('DOMContentLoaded', function () {
 /* header: title left, intro + CTA right, bottoms aligned */
 .tc__head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; margin-bottom: var(--space-48); }
 .tc__title { grid-column: 1 / span 7; }
-.tc__title .t-eyebrow { color: var(--color-taupe); margin-bottom: var(--space-24); }
-.tc__title h2 { font: 400 var(--fs-64)/4.25rem var(--font-serif); letter-spacing: -0.015em; color: var(--color-white); }
+.tc__title .t-eyebrow { color: var(--color-taupe); margin-bottom: var(--space-12); font-size: var(--fs-16); line-height: 1.5rem; }   /* = every other section head (user 2026-12-01; was 14px, 24px gap) */
+.tc__title h2 { font: 400 var(--type-heading-serif)/var(--lh-heading-serif) var(--font-serif); letter-spacing: -0.005em; color: var(--color-white); }   /* 48/52 like every other section title (user 2026-12-01; was 64/68) */
+@media (max-width: 767px) { .tc__title .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; } }
 .tc__side { grid-column: 9 / -1; display: grid; justify-items: start; row-gap: var(--space-24); }
 .tc__side p { color: color-mix(in srgb, var(--color-white) 86%, transparent); }
 .tc__side .btn .icon { margin-left: var(--space-8); }
@@ -1795,7 +1796,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .reviews { overflow: hidden; }
 .reviews__head { display: flex; justify-content: space-between; align-items: end; gap: var(--space-48); margin-bottom: var(--space-64); }
 .reviews__head .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; }
-.reviews__head h2 { margin-top: var(--space-16); }
+.reviews__head h2 { margin-top: var(--space-12); }   /* 12px eyebrow -> title like every section head (user 2026-12-01; was 16) */
 .reviews__badge { display: flex; align-items: center; gap: var(--space-12); max-width: 24rem; }   /* user Figma 2026-11-17 ("Bonecoach approved", node 6872:5019): the real Bonecoach Approved stamp + two lines (was the copper n) */
 .reviews__badge .muted { color: var(--color-muted-on-light); }
 .reviews__badge img { flex: none; width: 4.375rem; height: auto; }   /* 70 x 66.5, as in Figma */
@@ -1897,7 +1898,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .about { padding-top: 0; }   /* follows the white reviews section: 96px between them, not 192px */
 .about__grid { display: grid; grid-template-columns: 5fr 6fr; column-gap: var(--space-64); align-items: center; }
 .about__copy { display: grid; justify-items: start; row-gap: var(--space-24); max-width: 32rem; }
-.about__copy .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; margin-bottom: calc(var(--space-8) * -1); }
+.about__copy .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; margin-bottom: calc(var(--space-12) * -1); }   /* row gap 24 - 12 = 12px eyebrow -> title like every section head (user 2026-12-01; was 16) */
 .about__copy .btn { margin-top: var(--space-16); }
 .about__copy .btn .icon { margin-left: var(--space-8); transition: transform 0.3s var(--ease-out); }
 .about__copy .btn:hover .icon { transform: translateX(0.25rem); }
@@ -2048,8 +2049,8 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
 
 .nl__body { width: 37.5rem; max-width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-32); }
 .nl__copy { display: grid; justify-items: start; }
-.nl__copy .t-eyebrow { color: var(--nl-eyebrow); font-size: var(--fs-20); line-height: 1.25rem; letter-spacing: 0.12em; }
-.nl__copy h2 { margin-top: var(--space-12); font: 400 var(--fs-48)/3.5rem var(--font-serif); }
+.nl__copy .t-eyebrow { color: var(--nl-eyebrow); font-size: var(--fs-16); line-height: 1.5rem; }   /* = every section eyebrow, 16/24 +0.15em (user 2026-12-01; was 20px) */
+.nl__copy h2 { margin-top: var(--space-12); font: 400 var(--fs-48)/3.25rem var(--font-serif); }   /* 48/52 like every section title (user 2026-12-01; was 48/56) */
 .nl__copy p.t-body-lg { margin-top: var(--space-16); max-width: 37.5rem; color: var(--nl-muted); }
 
 .nl__side { width: 33.75rem; max-width: 100%; display: grid; row-gap: var(--space-16); }
@@ -2074,7 +2075,7 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
   .nl__photo { height: 18rem; object-position: 82% 20%; }
   .nl__card::before { background: linear-gradient(180deg, color-mix(in srgb, var(--nl-dark) 0%, transparent) 4rem, var(--nl-dark) 18rem); }
   .nl__body { row-gap: var(--space-24); }
-  .nl__copy .t-eyebrow { font-size: var(--fs-14); }
+  .nl__copy .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; }
   .nl__copy h2 { font-size: var(--fs-32); line-height: 2.25rem; margin-top: var(--space-12); }
   .nl__form { flex-direction: column; }
   .nl__form input { flex: none; }
