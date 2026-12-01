@@ -550,6 +550,50 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<!-- ===== section: 19-phone-rules.html ===== -->
+<!-- Homepage phone rules (2026-11-24, user: "center every title and tag, one title size, subtitles bigger than body"). Style only, homepage only
+     (product pages don't load files starting with 19-). Applies under 768px:
+     - every section head (eyebrow, title, the line next to it) is centred; buttons/filters under it stay full width
+     - every section title is 36/40 (user 2026-11-24; tub stats was 40/44)
+     Body text is 16px everywhere and card / item titles are 20-24px, so subtitles stay bigger than body. -->
+<style>
+.ph-br { display: none; }   /* line breaks used on phones only */
+@media (max-width: 767px) {
+  .ph-br { display: inline; }
+  /* lines under section titles (body-large) are 18/28 on phones, above the 16px body (user 2026-11-24: "subtitles way too small") */
+  main .t-body-lg { font-size: var(--fs-18) !important; line-height: 1.75rem !important; }
+  /* tag -> title: 12px everywhere (tub stats was 24, about 16) */
+  .tc__title .t-eyebrow { margin-bottom: var(--space-12) !important; }
+  .about__copy { row-gap: 0 !important; }
+  .about__copy .t-eyebrow { margin-bottom: var(--space-12) !important; }
+  .about__copy h2 + p { margin-top: var(--space-16); }
+  .about__copy .btn { margin-top: var(--space-24) !important; }
+  /* product + bundle cards: price and button sit on the same line across a row, however long the facts are */
+  .bs-card__info, .bd-card__info { grid-template-rows: auto 1fr auto; }
+  /* tub stats: the line sits next to the number, cards much shorter */
+  .tc__card { row-gap: var(--space-12) !important; padding: var(--space-20, 1.25rem) var(--space-24) !important; }
+  .tc__card > div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-16); }   /* the line snaps to the number (user 2026-11-24) */
+  .tc__card .tc__num { font-size: var(--fs-48) !important; }
+  .tc__card .t-body { margin-top: 0 !important; font-size: var(--fs-16) !important; line-height: 1.5rem !important; }
+  .bs__head, .reasons__head, .steps__head, .bd__head, .reviews__head { flex-direction: column; align-items: center; text-align: center; }
+  .bs__head > div:first-child, .reasons__head > div:first-child, .steps__head > div:first-child, .bd__head > div:first-child, .reviews__head > div:first-child { width: 100%; }
+  .bs__head .bs__tabs { align-self: stretch; }
+  .reasons__head > p, .bd__head > p { text-align: center; }
+  .reviews__badge { justify-content: center; text-align: left; }
+  .tc__title, .tc__side { text-align: center; }
+  .tc__side { justify-items: center; }
+  /* every section title 36/40 on phones (user 2026-11-24, was 32/36; --fs-36 is off the original scale, user's choice) */
+  main h2.t-heading-serif, #tub-stats h2, body .nl h2 { font-size: var(--fs-36, 2.25rem) !important; line-height: 2.5rem !important; }
+  .std__head { text-align: center; }
+  .about__copy { justify-items: center; text-align: center; margin-inline: auto; }
+  .about__copy > * { justify-self: center; }
+  body .nl__copy { justify-items: center; text-align: center; }
+  body .nl__body { margin-inline: auto; }
+  body .std__copy { padding-right: 0; }
+  .std__item p { text-wrap: wrap; }   /* fill the first line: "High-quality ingredients backed / by science." (user 2026-11-24) */   /* the 48px desktop gap left empty space on the right of the standards list */
+}
+</style>
+
 <main id="main">
 <!-- ===== section: 20-hero-fig.html ===== -->
 <!-- About mix (2026-11-25): 'hero-fig' from about-mix/parts/hero-fig.html, edited by about-mix/mix_build.py: edit there, not here. -->
@@ -581,6 +625,13 @@ document.addEventListener('DOMContentLoaded', function () {
   .akh__lead { font-size: var(--fs-18); line-height: 1.75rem; padding: 0; }
   .akh__logo { width: min(15rem, 64vw); }
   .akh__title { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; }
+  /* phones (user 2026-12-01, round 4): photo edge to edge is the whole hero (no dark bar under it); the lower part darkens softly
+     (the Charcoal behind shows through the mask) and the centred copy sits on it, 32px from the bottom */
+  .akh { position: relative; padding: 0; }
+  .akh__img { order: 0; align-self: stretch; width: 100%; max-height: 42rem; margin: 0; border-radius: 0; aspect-ratio: 375 / 470; object-position: 50% 30%;
+    -webkit-mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.1) 100%); mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.1) 100%); }
+  .akh .container { position: absolute; left: 0; right: 0; bottom: var(--space-32); }
+  .akh__row { align-items: center; text-align: center; gap: var(--space-16); }
 }
 @media (max-width: 767px) { .akh h2.t-heading-serif, .akh .av3l__open { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; } }
 </style>
@@ -610,7 +661,7 @@ document.addEventListener('DOMContentLoaded', function () {
   .akm__copy { text-align: center; }
   .akm__copy .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; }
   .akm__copy p:last-child { margin-inline: auto; }
-  .akm__photo { border-radius: var(--radius-card); }
+  .akm__photo { border-radius: var(--radius-lg); }   /* 32px like the homepage photos on phones (2026-12-01) */
 }
 @media (max-width: 767px) { .akm h2.t-heading-serif, .akm .av3l__open { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; } }
 </style>
@@ -658,6 +709,16 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 .av2h__who img.av2h__stamp { width: 4.375rem; height: auto; border-radius: 0; object-fit: contain; }   /* 70px, homepage reviews badge size */
 @media (max-width: 479px) { .av2h__who img.av2h__stamp { width: 3.5rem; } }
+.av2h__quote { font-size: var(--fs-48); line-height: 3.25rem; }   /* 48/52 = every section title (user 2026-12-01; the Figma quote was 64/64) */
+@media (max-width: 767px) {
+  .av2h__grid { row-gap: 0; text-align: center; }
+  .av2h__grid > div:first-child { display: contents; }
+  .av2h__eyebrow { order: 1; margin-bottom: var(--space-12); font-size: var(--fs-14); line-height: 1.25rem; }   /* 14px like every phone eyebrow */
+  .av2h__quote { order: 2; font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; }   /* 36/40 = every phone section title (it showed 48: a stray } in the copied CSS broke the old 32/40 rule) */
+  .av2h__lead { order: 3; max-width: none; margin-top: var(--space-24); font-size: var(--fs-18); line-height: 1.75rem; }
+  .av2h__ph { order: 4; margin-top: var(--space-32); }
+  .av2h__who { order: 5; justify-content: center; text-align: left; margin-top: var(--space-24); }
+}
 @media (max-width: 767px) { .av2h h2.t-heading-serif, .av2h .av3l__open { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; } }
 </style>
 <section class="band av2h" aria-labelledby="av2h-title">
@@ -703,7 +764,7 @@ document.addEventListener('DOMContentLoaded', function () {
 @media (max-width: 959px) {
   .akj { --rail: 1rem; }
   .akj__ch { grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--space-24); align-items: start; }
-  .akj__ph { grid-column: 2; grid-row: 1; max-width: 36rem; border-radius: var(--radius-card); margin-bottom: var(--space-24) !important; }   /* tablets: photos not full width (they are small originals) */
+  .akj__ph { grid-column: 2; grid-row: 1; max-width: 36rem; border-radius: var(--radius-lg); margin-bottom: var(--space-24) !important; }   /* tablets: photos not full width (they are small originals) */
   .akj__rail { grid-column: 1; grid-row: 1 / span 2; margin-bottom: 0; }
   .akj__txt { grid-column: 2; grid-row: 2; }
   .akj__rail::after { top: 0; }
@@ -914,7 +975,7 @@ document.addEventListener('DOMContentLoaded', function () {
   .akt3__item .icon { font-size: var(--fs-24); }
   .akt3__item h3 { font-size: var(--fs-24); line-height: 2rem; }
   .akt3__item p { font-size: var(--fs-16); line-height: 1.5rem; }
-  .akt3__media { margin-top: var(--space-32); border-radius: var(--radius-card); }
+  .akt3__media { margin-top: var(--space-32); border-radius: var(--radius-lg); }   /* 32px like desktop + the homepage (2026-12-01) */
 }
 /* Version 3 on the site's dark band (user 2026-11-26: "same black background as Giving back, like they are connected", as Small daily steps + tub stats on the homepage):
    the homepage dark recipe (#161615 + silk shadow multiply + 0.07 grain); its texture upright, Giving back's is flipped, so they meet without a cut. 96px between the two. */
@@ -1051,6 +1112,13 @@ html:not(.motion) .reviews__rows { overflow-x: auto; padding-inline: var(--page-
   .review { width: 17.5rem; gap: var(--space-16); padding: var(--space-24); }
   .review__text { font-size: var(--fs-20); line-height: 1.75rem; }
   .review__by { font-size: var(--fs-16); line-height: 1.5rem; }
+}
+/* phones = the homepage phone rules, here so every page with this band matches (user 2026-12-01) */
+@media (max-width: 767px) {
+  .reviews .reviews__head { flex-direction: column; align-items: center; text-align: center; }
+  .reviews .reviews__head > div:first-child { width: 100%; }
+  .reviews .reviews__head h2 { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; }
+  .reviews .reviews__badge { justify-content: center; text-align: left; }
 }
 </style>
 
@@ -1227,6 +1295,13 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
   .nl__form { flex-direction: column; }
   .nl__form input { flex: none; }
   .nl__br { display: none; }
+}
+/* phones = the homepage phone rules, here so every page matches (user 2026-12-01: other pages showed a 32px left-aligned title) */
+@media (max-width: 767px) {
+  .nl .nl__copy h2 { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; }
+  .nl .nl__copy { justify-items: center; text-align: center; }
+  .nl .nl__body { margin-inline: auto; }
+  .nl .nl__copy p.t-body-lg { font-size: var(--fs-18); line-height: 1.75rem; }
 }
 </style>
 

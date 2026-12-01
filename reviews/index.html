@@ -1039,6 +1039,13 @@ html:not(.motion) .reviews__rows { overflow-x: auto; padding-inline: var(--page-
   .review__text { font-size: var(--fs-20); line-height: 1.75rem; }
   .review__by { font-size: var(--fs-16); line-height: 1.5rem; }
 }
+/* phones = the homepage phone rules, here so every page with this band matches (user 2026-12-01) */
+@media (max-width: 767px) {
+  .reviews .reviews__head { flex-direction: column; align-items: center; text-align: center; }
+  .reviews .reviews__head > div:first-child { width: 100%; }
+  .reviews .reviews__head h2 { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; }
+  .reviews .reviews__badge { justify-content: center; text-align: left; }
+}
 </style>
 
 <section class="band band--white reviews" id="reviews" aria-labelledby="reviews-title">
@@ -1214,6 +1221,13 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
   .nl__form { flex-direction: column; }
   .nl__form input { flex: none; }
   .nl__br { display: none; }
+}
+/* phones = the homepage phone rules, here so every page matches (user 2026-12-01: other pages showed a 32px left-aligned title) */
+@media (max-width: 767px) {
+  .nl .nl__copy h2 { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; }
+  .nl .nl__copy { justify-items: center; text-align: center; }
+  .nl .nl__body { margin-inline: auto; }
+  .nl .nl__copy p.t-body-lg { font-size: var(--fs-18); line-height: 1.75rem; }
 }
 </style>
 

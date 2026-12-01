@@ -1027,6 +1027,13 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
   .nl__form input { flex: none; }
   .nl__br { display: none; }
 }
+/* phones = the homepage phone rules, here so every page matches (user 2026-12-01: other pages showed a 32px left-aligned title) */
+@media (max-width: 767px) {
+  .nl .nl__copy h2 { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; }
+  .nl .nl__copy { justify-items: center; text-align: center; }
+  .nl .nl__body { margin-inline: auto; }
+  .nl .nl__copy p.t-body-lg { font-size: var(--fs-18); line-height: 1.75rem; }
+}
 </style>
 
 <section class="band band--white nl" id="newsletter" data-nl-theme="charcoal" aria-labelledby="nl-title">
