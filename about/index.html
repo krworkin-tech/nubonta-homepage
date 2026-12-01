@@ -1031,6 +1031,10 @@ document.addEventListener('DOMContentLoaded', function () {
 @keyframes reviews-left { to { transform: translateX(calc(-50% - var(--gutter) / 2)); } }
 @keyframes reviews-right { from { transform: translateX(calc(-50% - var(--gutter) / 2)); } to { transform: none; } }
 html:not(.motion) .reviews__rows { overflow-x: auto; padding-inline: var(--page-margin); }
+/* draggable (user 2026-12-01): the script below takes over from the CSS drift; same speed, drag with mouse or finger, glides out, then drifts on */
+#reviews.is-drag .reviews__row { animation: none; touch-action: pan-y; will-change: transform; }
+@media (hover: hover) and (pointer: fine) { #reviews.is-drag .reviews__row { cursor: grab; } }
+#reviews.is-drag .reviews__row.is-dragging { cursor: grabbing; user-select: none; }
 
 @media (max-width: 767px) {
   .reviews__head { flex-direction: column; align-items: flex-start; }
@@ -1093,6 +1097,52 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('#reviews .reviews__row').forEach(function (row) {
     [].slice.call(row.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); row.appendChild(c); });
   });
+  /* drag (user 2026-12-01): JS drift instead of the CSS animation so a row can be grabbed. Position x runs from 0 to -half (half = one copy + gap) and wraps. */
+  var sec = document.getElementById('reviews'); if (!sec || !document.documentElement.classList.contains('motion')) return;
+  sec.classList.add('is-drag');
+  var rows = [].slice.call(sec.querySelectorAll('.reviews__row')).map(function (row) {
+    var r = { el: row, dir: row.dataset.direction === 'right' ? 1 : -1, x: 0, half: 0, hover: false, drag: false, vel: 0, glide: 0 };
+    function measure() { var gap = parseFloat(getComputedStyle(row).columnGap) || 0; r.half = row.scrollWidth / 2 + gap / 2; }
+    measure(); window.addEventListener('resize', measure); if (document.fonts) document.fonts.ready.then(measure);
+    if (r.dir === 1) r.x = -r.half;   /* the right-moving row starts shifted, like the CSS version */
+    var sx = 0, lx = 0, lt = 0, moved = 0, id = null;
+    row.addEventListener('mouseenter', function () { r.hover = true; });
+    row.addEventListener('mouseleave', function () { r.hover = false; });
+    row.addEventListener('focusin', function () { r.hover = true; });
+    row.addEventListener('focusout', function () { r.hover = false; });
+    row.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      id = e.pointerId; sx = lx = e.clientX; lt = performance.now(); moved = 0; r.drag = true; r.vel = 0; r.glide = 0;
+    });
+    row.addEventListener('pointermove', function (e) {
+      if (!r.drag || e.pointerId !== id) return;
+      var now = performance.now(), dx = e.clientX - lx; moved = Math.max(moved, Math.abs(e.clientX - sx));
+      if (moved > 4 && !row.classList.contains('is-dragging')) { row.classList.add('is-dragging'); try { row.setPointerCapture(id); } catch (err) {} }
+      r.x += dx; var v = dx / Math.max(8, now - lt); r.vel = r.vel * 0.6 + v * 0.4; lx = e.clientX; lt = now;   /* smoothed speed (px/ms) */
+    });
+    function end(e) { if (!r.drag || (e && e.pointerId !== id)) return; r.drag = false; row.classList.remove('is-dragging');
+      r.glide = performance.now() - lt > 80 ? 0 : Math.max(-1.5, Math.min(1.5, r.vel)); id = null; }   /* held still before letting go: no throw; throw capped at 1.5px/ms */
+    row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+    row.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); e.stopPropagation(); } }, true);   /* a drag is not a click */
+    row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    return r;
+  });
+  var last = performance.now();
+  function tick(now) {
+    var dt = Math.min(64, now - last); last = now;
+    rows.forEach(function (r) {
+      if (!r.half) return;
+      if (!r.drag) {
+        if (Math.abs(r.glide) > 0.01) { r.x += r.glide * dt; r.glide *= Math.pow(0.95, dt / 16); }   /* throw, then slow down */
+        else if (!r.hover) r.x += r.dir * (r.half / 120000) * dt;   /* drift: one copy per 120s, as before */
+      }
+      while (r.x <= -r.half) r.x += r.half;
+      while (r.x > 0) r.x -= r.half;
+      r.el.style.transform = 'translateX(' + r.x + 'px)';
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 });
 </script>
 
@@ -1152,7 +1202,7 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
 .nl__side { width: 33.75rem; max-width: 100%; display: grid; row-gap: var(--space-16); }
 .nl__form { display: flex; gap: var(--space-8); }
 .nl__form input { flex: 1; min-width: 0; height: 3.5rem; padding: 0 var(--space-24); border: 1px solid var(--nl-field-edge); border-radius: var(--radius-pill); background: var(--color-white); color: var(--color-charcoal); font: 400 var(--fs-16)/1.5rem var(--font-sans); }
-.nl__form input { padding-left: 3.5rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310100F' stroke-opacity='0.7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='2'/%3E%3Cpath d='m3.5 7 8.5 6 8.5-6'/%3E%3C/svg%3E") no-repeat left 1.25rem center / 1.5rem, var(--color-white); }   /* envelope icon = the Contact email field icon (user 2026-12-01) */
+.nl__form input { padding-left: 3.25rem;   /* 20px edge + 24px icon + 8px gap to the text (user 2026-12-01) */ background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310100F' stroke-opacity='0.7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='2'/%3E%3Cpath d='m3.5 7 8.5 6 8.5-6'/%3E%3C/svg%3E") no-repeat left 1.25rem center / 1.5rem, var(--color-white); }   /* envelope icon = the Contact email field icon (user 2026-12-01) */
 .nl__form input::placeholder { color: var(--color-muted-on-light); }
 .nl__form input:focus-visible { outline: 2px solid var(--nl-fg); outline-offset: 2px; }
 .nl__btn { flex: none; min-width: 9.375rem; min-height: 3.5rem; background: var(--nl-btn-bg); color: var(--nl-btn-fg); }   /* weight 500 like every other button (Figma had 600) */
