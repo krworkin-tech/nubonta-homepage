@@ -705,7 +705,8 @@ html[data-blog-v="1"] .rv-vsw { top: var(--space-8); }   /* Version 1 has no fil
 /* category pill next to the date (user 2026-12-01): the Copper card tag, links to the list filtered by that category */
 .bph__cat { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--space-12); border-radius: var(--radius-pill); background: var(--color-copper); color: var(--color-white); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
 .bph__cat:focus-visible { outline: 2px solid var(--color-charcoal); outline-offset: 2px; }
-.bph__meta.is-wrapped .bph__bar:has(+ .bph__cat) { display: none; }   /* only when the pill wraps to a new line (script below): no divider left hanging at the line end */
+.bph__meta.is-wrapped .bph__bar:has(+ .bph__cat) { flex-basis: 100%; width: 0; height: 0; visibility: hidden; }
+.bph__meta.is-wrapped { row-gap: var(--space-4) !important; }   /* the empty break line sits between two gaps: 4 + 4 = 8px from the date line to the pill */   /* pill does not fit with its divider: the divider becomes a line break, so the pill sits on its own line (not squeezed back on without a divider) */   /* only when the pill wraps to a new line (script below): no divider left hanging at the line end */
 </style>
 <div class="bph__progress" aria-hidden="true"><span></span></div>
 <section class="band band--white bl bph" aria-labelledby="bph-title">
@@ -722,7 +723,7 @@ html[data-blog-v="1"] .rv-vsw { top: var(--space-8); }   /* Version 1 has no fil
 (function () {   /* category pill: mark the line when the pill wraps under the rest (2026-12-01) */
   var m = document.querySelector('.bph__meta'), c = m && m.querySelector('.bph__cat'); if (!c) return;
   function fit() { m.classList.remove('is-wrapped'); var first = m.firstElementChild || m; if (c.getBoundingClientRect().top - first.getBoundingClientRect().top > 8) m.classList.add('is-wrapped'); }
-  fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+  fit(); addEventListener('resize', fit); addEventListener('DOMContentLoaded', fit); addEventListener('load', fit); if (document.fonts) document.fonts.ready.then(fit);   /* again once the later styles (35-post-hbc-layout) are in */
 })();
 </script>
 <script>
@@ -1030,7 +1031,15 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
-<style>.bl-img { transition: opacity 0.3s ease; } .bl-img.is-loading { opacity: 0; }</style>
+<style>.bl-img { transition: opacity 0.3s ease; } .bl-img.is-loading { opacity: 0; }/* phones (user 2026-12-01: the category pill fell onto its own line): smaller title, meta line and pill so "Written by: Nubonta | date | PILL" fits one row at 375 (wraps cleanly below ~360) */
+@media (max-width: 767px) {
+  .bph__top h1 { font-size: var(--fs-32); line-height: 2.25rem; }
+  body .bph__meta { font-size: var(--fs-14) !important; line-height: 1.25rem !important; column-gap: var(--space-8); row-gap: var(--space-8); }
+  .bph__meta .bph__bar { height: 0.75rem; }
+  .bph__by { margin-left: calc(var(--space-4) - var(--space-8)); }
+  .bph__meta .bph__cat { height: 1.5rem; padding: 0 var(--space-8); font-size: var(--fs-12); line-height: 1rem; letter-spacing: 0.06em; }
+}
+</style>
 
 <!-- ===== section: 45-post-shop.html ===== -->
 <!-- Blog article: "Shop the article" (v2 structure 2026-11-23). EXACT copy of the PDP pairing section (88-pdp-pairs: same styles + script) with the homepage bestsellers top row (Collagen, Annatrol, OsteoFrax, Creatine + HMB, copied from sections/22-bestsellers). Reuse rule: keep in step with the homepage. -->

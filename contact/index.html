@@ -766,6 +766,13 @@ input.cf-in.cf-in--ic[aria-invalid="true"] { background: url("data:image/svg+xml
 @media (max-width: 1023px) {
   .ctc-a__grid, .ctc-b__grid, .ctc-c__grid, .ctc-d__grid, .ctc-e__grid { grid-template-columns: 1fr; row-gap: var(--space-48); }
   .ctc-a__cards { grid-template-columns: 1fr 1fr; }
+  /* stacked (phones + tablets, user 2026-12-01): the form comes right under the intro, the contact details after it */
+  .ctc-e__grid { row-gap: 0; }
+  .ctc-e__grid > div:first-child { display: contents; }
+  .ctc-e__head { order: 1; }
+  .ctc-e .cf { order: 2; margin-top: var(--space-32); }
+  .ctc-e__list { order: 3; margin-top: var(--space-48); padding-top: 0; border-top: 0; }
+  .ctc-e__note { order: 4; }
   .ctc-c__ph { position: static; }
   .ctc-b__left { display: contents; }
   .ctc-b__head { order: 1; }

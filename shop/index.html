@@ -1235,6 +1235,8 @@ document.addEventListener('DOMContentLoaded', function () {
 .review__text { font: 400 var(--fs-24)/2rem var(--font-serif); flex: 1; }
 .review__by { font: 500 var(--fs-16)/1.5rem var(--font-sans); display: flex; justify-content: space-between; gap: var(--space-16); }
 .review__by span { font-weight: 400; color: var(--color-muted-on-light); }
+.review__by { white-space: nowrap; align-items: start; }   /* the name never breaks ("Heather / L.", user 2026-12-01) */
+.review__by span { white-space: normal; min-width: 0; text-align: right; }   /* a long product name wraps on the right instead */
 
 /* Drift: each row holds two copies of its cards and slides by one copy's width, then repeats seamlessly */
 .motion .reviews__row { animation: reviews-left 120s linear infinite; }   /* 120s (was 60) since 2026-11-20: 8 cards per row instead of 4, same speed */
@@ -1262,7 +1264,8 @@ html:not(.motion) .reviews__rows { overflow-x: auto; padding-inline: var(--page-
   .reviews__row { gap: var(--space-16); }
   .review { width: 17.5rem; gap: var(--space-16); padding: var(--space-24); }
   .review__text { font-size: var(--fs-20); line-height: 1.75rem; }
-  .review__by { font-size: var(--fs-16); line-height: 1.5rem; }
+  .review__by { font-size: var(--fs-16); line-height: 1.5rem; flex-direction: column; gap: 0; }   /* phones: product under the name (long names like Magnesium Bisglycinate split the row, user 2026-12-01) */
+  .review__by span { text-align: left; }
 }
 /* phones = the homepage phone rules, here so every page with this band matches (user 2026-12-01) */
 @media (max-width: 767px) {
