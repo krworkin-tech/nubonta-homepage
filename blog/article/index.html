@@ -631,7 +631,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* category pill next to the date (user 2026-12-01): the Copper card tag, links to the list filtered by that category */
 .bph__cat { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--space-12); border-radius: var(--radius-pill); background: var(--color-copper); color: var(--color-white); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
 .bph__cat:focus-visible { outline: 2px solid var(--color-charcoal); outline-offset: 2px; }
-@media (max-width: 767px) { .bph__meta .bph__bar:has(+ .bph__cat) { display: none; } }   /* phones: the pill wraps under the date, so no divider left hanging at the line end */
+.bph__meta.is-wrapped .bph__bar:has(+ .bph__cat) { display: none; }   /* only when the pill wraps to a new line (script below): no divider left hanging at the line end */
 </style>
 <div class="bph__progress" aria-hidden="true"><span></span></div>
 <section class="band band--white bl bph" aria-labelledby="bph-title">
@@ -644,6 +644,13 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="bph__hero"><img src="/v2/shared/media/blog/fortigel-vs-verisol-hero.webp" alt="" width="1366" height="768"></div>
   </div>
 </section>
+<script>
+(function () {   /* category pill: mark the line when the pill wraps under the rest (2026-12-01) */
+  var m = document.querySelector('.bph__meta'), c = m && m.querySelector('.bph__cat'); if (!c) return;
+  function fit() { m.classList.remove('is-wrapped'); var first = m.firstElementChild || m; if (c.getBoundingClientRect().top - first.getBoundingClientRect().top > 8) m.classList.add('is-wrapped'); }
+  fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
 <script>
 (function () {   /* reading progress over the article body */
   var bar = document.querySelector('.bph__progress span'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
