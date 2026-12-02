@@ -1074,6 +1074,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .motion .reasons__panel.is-active .reasons__product:hover { transform: translateY(-0.25rem); transition-delay: 0s; }
 
 .reasons__note { max-width: 52.875rem; margin-inline: auto; text-align: center; font: 500 var(--fs-16)/1.5rem var(--font-sans); }
+.reasons__note { margin-top: calc(var(--space-48) - var(--space-64)); }   /* 48px under the photo panel (user 2026-12-02; the section's 64px row gap minus 16) */
 
 @media (prefers-reduced-motion: reduce) {
   .reasons__panel, .reasons__panel.is-active, .reasons__photo { transition: none; transform: none; }
@@ -1094,6 +1095,7 @@ document.addEventListener('DOMContentLoaded', function () {
 @media (max-width: 767px) {
   .reasons { padding-top: 0; }   /* white after white: 48px between them */
   .reasons__inner { row-gap: var(--space-32); }
+  .reasons__note { margin-top: 0; }   /* phones keep the 32px gap */
   .reasons__eyebrow { font-size: var(--fs-14); line-height: 1.25rem; }
   .reasons__intro { max-width: none; }
   .reasons__tabs { gap: var(--space-8); }
