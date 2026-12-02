@@ -1680,9 +1680,9 @@ document.addEventListener('DOMContentLoaded', function () {
 .bd-card__img { width: var(--bd-w, 70%); height: auto; object-fit: contain;   /* contact + ambient shadows are baked into the images, under each jar's own base */ transition: transform 0.8s var(--ease-out); }
 /* one jar scale for all groups (widths follow the Figma frames: 2154 / 2584 / 3065px wide at the same jar size), kept smaller to sit
    like the single products in the bestsellers (user, 2026-10-29) */
-.bd-card__img[src*="clinical"] { --bd-w: 64%; }   /* pouch groups (2026-11-18): widths tuned so the pouches are the same size in all 3 cards */
-.bd-card__img[src*="ritual"] { --bd-w: 77%; }
-.bd-card__img[src*="ultimate"] { --bd-w: 85%; }
+.bd-card__img[src*="clinical"] { --bd-w: 40.7%; }   /* pouch groups (2026-11-18): widths tuned so the pouches are the same size in all 3 cards */
+.bd-card__img[src*="ritual"] { --bd-w: 66.9%; }
+.bd-card__img[src*="ultimate"] { --bd-w: 88%; }   /* client cut-outs 2026-12-02 (own shadows): widths keep the Collagen pouch the same height in all 3 cards */
 .bd-card__alt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 0.6s var(--ease-out), transform 1.2s var(--ease-out); }
 .bd-card:hover .bd-card__img, .bd-card:focus-within .bd-card__img { transform: scale(1.03); }
 .bd-card:hover .bd-card__alt, .bd-card:focus-within .bd-card__alt { opacity: 1; transform: none; }
@@ -1739,7 +1739,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <ul class="bd__grid">
       <li class="bd-card" data-reveal>
         <div class="bd-card__media">
-          <a href="#" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-clinical-group-2026-12-01.webp" alt="" width="1160" height="1093" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-clinical-pouch.webp" alt="" width="1200" height="1200" loading="lazy"></a>
+          <a href="#" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-clinical-group-2026-12-02b.webp" alt="" width="500" height="540" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-clinical-hover-2026-12-02.webp" alt="" width="1200" height="1200" loading="lazy"></a>
           <div class="bd-card__badges"><span class="bd-card__badge bd-card__badge--dark">10% off</span></div>
         </div>
         <div class="bd-card__info">
@@ -1751,24 +1751,24 @@ document.addEventListener('DOMContentLoaded', function () {
       </li>
       <li class="bd-card" data-reveal>
         <div class="bd-card__media">
-          <a href="#" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-ritual-group.webp" alt="" width="1384" height="1103" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-ritual-pouch.webp" alt="" width="1200" height="1200" loading="lazy"></a>
+          <a href="#" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-ritual-group-2026-12-02b.webp" alt="" width="807" height="540" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-ritual-hover-2026-12-02.webp" alt="" width="1200" height="1200" loading="lazy"></a>
           <div class="bd-card__badges"><span class="bd-card__badge bd-card__badge--dark">10% off</span></div>
         </div>
         <div class="bd-card__info">
           <h3><a href="#">Bone Renewal Ritual</a></h3>
-          <p class="t-body muted bd-card__facts">Collagen Peptides, Creatine + HMB and Omega-3. A simple daily ritual for bone and&nbsp;muscle.*</p>
+          <p class="t-body muted bd-card__facts">Collagen Peptides, Creatine and Daily Minerals. A simple daily ritual for bone and&nbsp;muscle.*</p>
           <div class="bd-card__buy"><p class="bd-card__was"><span class="sr-only">Was </span>$136.98</p><p class="bd-card__price"><span class="sr-only">Now </span>$123.28</p></div>
         </div>
           <button class="bd-add" type="button"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add bundle<span class="sr-only"> Bone Renewal Ritual</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
       </li>
       <li class="bd-card" data-reveal>
         <div class="bd-card__media">
-          <a href="#" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-ultimate-group.webp" alt="" width="1400" height="997" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-ultimate-pouch.webp" alt="" width="1200" height="1200" loading="lazy"></a>
+          <a href="#" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-ultimate-group-2026-12-02b.webp" alt="" width="805" height="401" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-ultimate-hover-2026-12-02.webp" alt="" width="1200" height="1200" loading="lazy"></a>
           <div class="bd-card__badges"><span class="bd-card__badge bd-card__badge--dark">10% off</span></div>
         </div>
         <div class="bd-card__info">
           <h3><a href="#">Ultimate Bone Strength</a></h3>
-          <p class="t-body muted bd-card__facts">Six formulas, including Collagen, Creatine + HMB, D3/K2 and Omega-3, for the complete&nbsp;routine.*</p>
+          <p class="t-body muted bd-card__facts">Six formulas, including Collagen, Creatine, Daily Minerals and Omega-3, for the complete&nbsp;routine.*</p>
           <div class="bd-card__buy"><p class="bd-card__was"><span class="sr-only">Was </span>$229.00</p><p class="bd-card__price"><span class="sr-only">Now </span>$206.10</p></div>
         </div>
           <button class="bd-add" type="button"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add bundle<span class="sr-only"> Ultimate Bone Strength</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
