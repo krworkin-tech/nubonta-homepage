@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v2/shared/base.css?v=20261202v">
+<link rel="stylesheet" href="/v2/shared/base.css?v=20261202w">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -21,7 +21,7 @@ window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/v2/shared/base.js?v=20261202v"></script>
+<script defer src="/v2/shared/base.js?v=20261202w"></script>
 <script>document.documentElement.classList.add('nb-preview');</script>
 </head>
 <body class="theme-final theme-v2" id="top">
@@ -894,7 +894,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* bundles balanced (user 2026-11-27): title + text stay at the top; fields stacked like the single products, bottom-aligned so every month field sits right above the price (extra space goes under the text) */
 .bd-card__info { grid-template-rows: auto auto 1fr auto; align-content: start; }
 @media (min-width: 768px) { .bs-card__info { grid-template-rows: auto auto 1fr auto; align-content: start; } }   /* same for products: Bone Health has 2 fields, the month fields still line up */
-.sco__f:has([data-o="flavor"]) .sco__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sco__f:has([data-o="flavor"]) .sco__l, .sco__f:has([data-o="minerals"]) .sco__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sco__f:has(select:disabled) { cursor: not-allowed; }
 .sco__f:has(select:disabled) .sco__box { border-color: color-mix(in srgb, var(--color-charcoal) 8%, transparent); background: color-mix(in srgb, var(--color-charcoal) 4%, var(--color-white)); }
 .sco select:disabled { color: color-mix(in srgb, var(--color-charcoal) 40%, transparent); cursor: not-allowed; }
@@ -924,7 +924,7 @@ html[data-blog-v="2"] #shop { padding-top: var(--space-32); }   /* = the blog Ve
 .sh__group[hidden], .bs-card[hidden], .bd-card[hidden] { display: none !important; }   /* the cards set their own display, which beat [hidden]: filtered-out bundles stayed visible */
 .sh__group + .sh__group { margin-top: var(--space-64); }   /* 64 between the two groups (the FAQ topic spacing, user 2026-11-27: no huge gaps) */
 .sh__gh { display: flex; justify-content: space-between; align-items: end; gap: var(--space-24); margin-bottom: var(--space-32); }
-.sh__gh h2 { font: 400 var(--fs-32)/2.5rem var(--font-serif); }   /* = the FAQ topic titles (32/40, 24/32 phones) */
+.sh__gh h2 { font: 400 var(--fs-40)/3rem var(--font-serif); letter-spacing: -0.005em; }   /* 40/48 (user 2026-12-02, was 32/40 = FAQ topic titles); 32/40 phones */
 .sh__gh p { color: var(--color-muted-on-light); }
 /* Subscribe & save switch (2026-11-27, user): replaces the Quantity / Purchase fields on every card; on = subscribe prices */
 .sh-sub { display: inline-flex; align-items: center; gap: var(--space-12); padding: 0; border: 0; background: none; color: var(--color-charcoal); font: 500 var(--fs-16)/1.5rem var(--font-sans); cursor: pointer; }
@@ -950,7 +950,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
   .sh__sort label { display: none; }
   .sh__group + .sh__group { margin-top: var(--space-48); }
   .sh__gh { margin-bottom: var(--space-24); }
-  .sh__gh h2 { font-size: var(--fs-24); line-height: 2rem; }
+  .sh__gh h2 { font-size: var(--fs-32); line-height: 2.5rem; }
   .sh__gh p { display: none; }
   .sh .bd__grid { grid-template-columns: 1fr; }
 }
@@ -1097,7 +1097,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
         </ul>
       </section>
       <section class="sh__group" data-group="bundle" aria-labelledby="sh-bundles">
-        <div class="sh__gh"><h2 id="sh-bundles">Bundles</h2><p class="t-body">Formulas that work together, for less.</p></div>
+        <div class="sh__gh"><h2 id="sh-bundles">Bundles</h2><p class="t-body-lg">Formulas that work together, for less.</p></div>
         <ul class="bd__grid">
       <li data-sub="1" data-goals="bone" data-kind="bundle" data-order="0" data-price="122.40" class="bd-card">
         <div class="bd-card__media">
@@ -1119,7 +1119,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
         <div class="bd-card__info">
           <h3><a href="/pdp/v1/">Bone Renewal Ritual</a></h3>
           <p class="t-body muted bd-card__facts">Collagen Peptides, Creatine and Daily Minerals. A simple daily ritual for bone and&nbsp;muscle.*</p>
-          <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Collagen flavor</span><span class="sco__box" data-dd-anchor><select data-o="flavor"><option value="plain">Unflavored</option><option value="choc">Chocolate Dream</option></select></span></label><label class="sco__f"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty"><option value="1">1 month</option><option value="3">3 months</option></select></span></label></div><div class="bd-card__buy"><p class="bd-card__was"><span class="sr-only">Was </span>$136.98</p><p class="bd-card__price"><span class="sr-only">Now </span>$123.28</p></div>
+          <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Daily Minerals flavor</span><span class="sco__box" data-dd-anchor><select data-o="minerals" aria-label="Daily Minerals flavor"><optgroup label="Daily Minerals flavor"><option value="unflavored">Unflavored</option><option value="raspberry">Raspberry Lemonade</option><option value="peach">Peach Mango</option></optgroup></select></span></label><label class="sco__f"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty"><option value="1">1 month</option><option value="3">3 months</option></select></span></label></div><div class="bd-card__buy"><p class="bd-card__was"><span class="sr-only">Was </span>$136.98</p><p class="bd-card__price"><span class="sr-only">Now </span>$123.28</p></div>
         </div>
           <button class="bd-add" type="button"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add bundle<span class="sr-only"> Bone Renewal Ritual</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
       </li>
@@ -1131,7 +1131,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
         <div class="bd-card__info">
           <h3><a href="#">Ultimate Bone Strength</a></h3>
           <p class="t-body muted bd-card__facts">Six formulas, including Collagen, Creatine, Daily Minerals and Omega-3, for the complete&nbsp;routine.*</p>
-          <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Collagen flavor</span><span class="sco__box" data-dd-anchor><select data-o="flavor"><option value="plain">Unflavored</option><option value="choc">Chocolate Dream</option></select></span></label><label class="sco__f"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty"><option value="1">1 month</option><option value="3">3 months</option></select></span></label></div><div class="bd-card__buy"><p class="bd-card__was"><span class="sr-only">Was </span>$229.00</p><p class="bd-card__price"><span class="sr-only">Now </span>$206.10</p></div>
+          <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Daily Minerals flavor</span><span class="sco__box" data-dd-anchor><select data-o="minerals" aria-label="Daily Minerals flavor"><optgroup label="Daily Minerals flavor"><option value="unflavored">Unflavored</option><option value="raspberry">Raspberry Lemonade</option><option value="peach">Peach Mango</option></optgroup></select></span></label><label class="sco__f"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty"><option value="1">1 month</option><option value="3">3 months</option></select></span></label></div><div class="bd-card__buy"><p class="bd-card__was"><span class="sr-only">Was </span>$229.00</p><p class="bd-card__price"><span class="sr-only">Now </span>$206.10</p></div>
         </div>
           <button class="bd-add" type="button"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add bundle<span class="sr-only"> Ultimate Bone Strength</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
       </li>
