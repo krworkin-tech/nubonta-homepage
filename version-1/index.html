@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v2/shared/base.css?v=20261202">
+<link rel="stylesheet" href="/v2/shared/base.css?v=20261202u">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -22,7 +22,7 @@ window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/v2/shared/base.js?v=20261127"></script>
+<script defer src="/v2/shared/base.js?v=20261202u"></script>
 <script>document.documentElement.classList.add('nb-preview');</script>
 </head>
 <body class="theme-final theme-v2" id="top">
@@ -829,6 +829,31 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
    the button greys out and is disabled. Add class is-soldout to the card, the tag, and disabled + the label to the button. */
 .bs-card__badge--soldout { background: var(--color-charcoal); color: var(--color-white); }
 .bs-add:disabled, .bs-add:disabled:hover { background: color-mix(in srgb, var(--color-charcoal) 8%, var(--color-white)); color: var(--color-muted-on-light); cursor: not-allowed; }
+
+/* ===== card fields (user 2026-12-02: "same concept as Shop"): month field on every card, Collagen also Formula + Flavor (Flavor only
+   with Bone Health). Copy of the Shop card fields (shop/shop_build.py .sco); labels kept for screen readers only. Price, old price and the
+   % tag follow the month (placeholder PDP rules: subscribe 10 / 15 / 20 %, one-time 0 / 5 / 10 % where there is no subscribe price). ===== */
+#bestsellers .sco { display: grid; grid-template-columns: 1fr; gap: var(--space-12); margin: 0.875rem 0 0.125rem; align-self: end; }
+#bestsellers .sco__f { display: grid; min-width: 0; cursor: pointer; }
+#bestsellers .sco__f[hidden] { display: none; }
+#bestsellers .sco__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#bestsellers .sco__box { position: relative; display: block; border: 1px solid color-mix(in srgb, var(--color-charcoal) 15%, transparent); border-radius: var(--radius-pill); background: var(--color-white); transition: border-color 0.2s, box-shadow 0.2s; }
+#bestsellers .sco__f:hover .sco__box { border-color: color-mix(in srgb, var(--color-charcoal) 40%, transparent); }
+#bestsellers .sco__box:focus-within { border-color: var(--color-charcoal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-charcoal) 10%, transparent); }
+#bestsellers .sco__box::after { content: ""; position: absolute; right: var(--space-16); top: 50%; width: 0.4375rem; height: 0.4375rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+#bestsellers .sco select { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 2.625rem; padding: 0 var(--space-40) 0 var(--space-16); border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-charcoal); font: 500 var(--fs-16)/1.5rem var(--font-sans); text-overflow: ellipsis; cursor: pointer; }
+#bestsellers .sco select:focus { outline: none; }
+#bestsellers .sco__f:has(select:disabled) { cursor: not-allowed; }
+#bestsellers .sco__f:has(select:disabled) .sco__box { border-color: color-mix(in srgb, var(--color-charcoal) 8%, transparent); background: color-mix(in srgb, var(--color-charcoal) 4%, var(--color-white)); }
+#bestsellers .sco select:disabled { color: color-mix(in srgb, var(--color-charcoal) 40%, transparent); cursor: not-allowed; }
+#bestsellers .sco__f:has(select:disabled) .sco__box::after { opacity: 0.4; }
+#bestsellers .bs-card__badge[hidden], #bestsellers .bs-card__was[hidden] { display: none !important; }
+@media (min-width: 768px) { #bestsellers .bs-card__info { grid-template-rows: auto auto 1fr auto; align-content: start; } }   /* the Collagen card has more fields: every month field still sits right above the price */
+@media (max-width: 767px) {
+  #bestsellers .sco { gap: var(--space-8); margin-top: var(--space-8); }
+  #bestsellers .sco select { padding: 0 var(--space-32) 0 var(--space-12); }
+  #bestsellers .sco__box::after { right: var(--space-12); }
+}
 </style>
 
 <section class="band band--white bs" id="bestsellers" aria-labelledby="bs-title">
@@ -857,7 +882,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/v1/">Collagen Peptides</a></h3>
             <p class="t-body muted bs-card__facts">Bioactive &middot; Total Body &middot; Grass-fed &middot;<br>Bone Health &middot; Clean &middot; Premium</p>
-            <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Formula</span><span class="sco__box" data-dd-anchor><select data-o="formula"><option value="total" selected>Total Body</option><option value="bone">Bone Health</option><option value="basic">Basic</option></select></span></label><label class="sco__f sco__f--wide" data-flavor-f><span class="sco__l">Flavor</span><span class="sco__box" data-dd-anchor><select data-o="flavor"><option value="plain">Unflavored</option><option value="choc">Chocolate</option></select></span></label><label class="sco__f sco__f--wide"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty" data-sub><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div>
           </div>
           <button class="bs-add" type="button" data-name="Collagen Peptides"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Collagen Peptides</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
         </li>
@@ -869,7 +894,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">Annatrol<sup>&reg;</sup></a></h3>
             <p class="t-body muted bs-card__facts">Annatto tocotrienols + GG &middot;<br>100% plant-based &middot; 60 liquid capsules</p>
-            <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$54.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$48.60</p></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty" data-sub><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$54.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$48.60</p></div>
           </div>
           <button class="bs-add" type="button" data-name="Annatrol"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Annatrol</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
         </li>
@@ -881,7 +906,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">OsteoFrax<sup>&trade;</sup></a></h3>
             <p class="t-body muted bs-card__facts">OsteoCaf&trade; + Calzbone&reg; &middot; D3/K2 (MenaQ7&reg;) &middot; 120 vegetarian capsules</p>
-            <div class="bs-card__buy"><p class="bs-card__price">$64.00</p></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__price">$64.00</p></div>
           </div>
           <button class="bs-add" type="button" data-name="OsteoFrax"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> OsteoFrax</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
         </li>
@@ -893,7 +918,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">Creatine + HMB</a></h3>
             <p class="t-body muted bs-card__facts">5g Creavitalis&reg; &middot; 3g myHMB&reg; &middot; Vegan, sugar-free</p>
-            <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$52.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$46.80</p></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty" data-sub><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$52.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$46.80</p></div>
           </div>
           <button class="bs-add" type="button" data-name="Creatine + HMB"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Creatine + HMB</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
         </li>
@@ -905,7 +930,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">D3/K2</a></h3>
             <p class="t-body muted bs-card__facts">2,000 IU D3 &middot; K2 as MK-4<br>+ MK-7 &middot; Plus K1</p>
-            <div class="bs-card__buy"><p class="bs-card__price">$29.00</p></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty" disabled><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__price">$29.00</p></div>
           </div>
           <button class="bs-add" type="button" data-name="D3/K2" disabled>Sold out<span class="sr-only"> D3/K2</span></button>
         </li>
@@ -917,7 +942,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">D3/K2+</a></h3>
             <p class="t-body muted bs-card__facts">30 capsules</p>
-            <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$34.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$30.60</p></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty" data-sub><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$34.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$30.60</p></div>
           </div>
           <button class="bs-add" type="button" data-name="D3/K2+"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> D3/K2+</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
         </li>
@@ -929,7 +954,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">Magnesium Bisglycinate</a></h3>
             <p class="t-body muted bs-card__facts">Bisglycinate form &middot; 60 capsules</p>
-            <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$32.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$28.80</p></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty" data-sub><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$32.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$28.80</p></div>
           </div>
           <button class="bs-add" type="button" data-name="Magnesium Bisglycinate"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Magnesium Bisglycinate</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
         </li>
@@ -941,7 +966,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">Omega-3</a></h3>
             <p class="t-body muted bs-card__facts">Wild caught &middot; Triglyceride form</p>
-            <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$38.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$34.20</p></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty" data-sub><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$38.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$34.20</p></div>
           </div>
           <button class="bs-add" type="button" data-name="Omega-3"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Omega-3</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
         </li>
@@ -991,6 +1016,39 @@ document.addEventListener('DOMContentLoaded', function () {
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { place(tabs.filter(function (t) { return t.tabIndex === 0; })[0] || tabs[0]); requestAnimationFrame(function () { ind.style.transition = ''; }); });
   window.addEventListener('resize', function () { place(tabs.filter(function (t) { return t.tabIndex === 0; })[0] || tabs[0]); });
 
+
+
+  /* card fields (2026-12-02): month changes the price; Collagen formula changes pack shot, hover photo, link and list price; Flavor only with Bone Health */
+  var money = function (n) { return '$' + n.toFixed(2); };
+  var COLL = { total: { list: 59, img: 'collagen-total-pouch', alt: 'hover-collagen.webp' }, bone: { list: 49, img: 'collagen-bone-pouch', alt: 'hover-collagen-bone-2026-11-27.webp' },
+               basic: { list: 39, img: 'collagen-basic-pouch', alt: 'hover-collagen-basic-2026-11-27.webp' }, choc: { list: 49, img: 'collagen-chocolate-pouch', alt: 'hover-collagen-chocolate-2026-11-27.webp' } };
+  cards.forEach(function (card) {
+    var q = card.querySelector('[data-o="qty"]'); if (!q || q.disabled) return;
+    var was = card.querySelector('.bs-card__was'), now = card.querySelector('.bs-card__price');
+    var tag = [].slice.call(card.querySelectorAll('.bs-card__badge')).filter(function (b) { return /% off/i.test(b.textContent); })[0];
+    var sub = !!was;
+    if (!was) { was = document.createElement('p'); was.className = 'bs-card__was'; was.hidden = true; now.parentElement.insertBefore(was, now); }
+    var c = { list: parseFloat((sub ? was : now).textContent.replace(/[^0-9.]/g, '')) };
+    var fo = card.querySelector('[data-o="formula"]'), fl = card.querySelector('[data-o="flavor"]'), flf = card.querySelector('[data-flavor-f]');
+    function draw() {
+      var m = +q.value, i = m === 1 ? 0 : m === 3 ? 1 : 2, off = [0, 0.05, 0.10][i];   /* like healthybonesco.com (user 2026-12-02): cards sell ONE-TIME, 3 / 6 months save 5 / 10 %; Subscribe & save is offered in the cart */
+      if (fo) {
+        var bone = fo.value === 'bone'; flf.hidden = !bone;
+        var k = bone && fl.value === 'choc' ? 'choc' : fo.value, d = COLL[k];
+        c.list = d.list;
+        var img = card.querySelector('.bs-card__img'), alt = card.querySelector('.bs-card__alt');
+        img.setAttribute('src', img.getAttribute('src').replace(/collagen-[a-z]+-pouch/, d.img));
+        if (alt) alt.setAttribute('src', alt.getAttribute('src').replace(/hover-collagen[^/]*\.webp/, d.alt));
+        card.querySelectorAll('a[href^="pdp.html"]').forEach(function (a) { a.setAttribute('href', 'pdp.html?formula=' + (k === 'choc' ? 'chocolate' : k)); });
+      }
+      var full = c.list * m, price = full * (1 - off);
+      now.innerHTML = '<span class="sr-only">Now </span>' + money(price);
+      was.innerHTML = '<span class="sr-only">Was </span>' + money(full); was.hidden = off === 0;
+      if (tag) { tag.textContent = Math.round(off * 100) + '% off'; tag.hidden = off === 0; }
+    }
+    [q, fo, fl].forEach(function (el) { if (el) el.addEventListener('change', draw); });
+    draw();
+  });
 
   /* quick add: bumps the header bag count (no real cart in this prototype) */
   var bag = document.querySelector('[data-bag] [data-count]'), bagBtn = bag && bag.parentElement;

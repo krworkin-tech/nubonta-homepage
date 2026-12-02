@@ -204,3 +204,182 @@ body.theme-final .tagline em { font-style: italic; }
   .t-eyebrow + h1, .t-eyebrow + h2 { margin-top: var(--space-8) !important; }
   .av3c__head .t-eyebrow { margin-bottom: -1.5rem !important; }   /* Giving back head is a grid with a 24px row gap: -24 + 8 = 8 */
 }
+
+/* ===== Cart drawer (2026-12-02), built by base.js (window.NBCart). 480px panel from the right, full screen on phones.
+   Reuses the site's parts: soft-beige product boxes (the bestseller card paper), pill stepper (PDP quantity look), 64px dark button,
+   hairlines Charcoal 15%, 16px minimum text, labels = the eyebrow role. ===== */
+.nb-cart { --c-paper: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); --c-line: color-mix(in srgb, var(--color-charcoal) 15%, transparent);
+  position: fixed; inset: 0 0 0 auto; width: min(30rem, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0;
+  background: var(--color-white); color: var(--color-charcoal); box-shadow: -1.5rem 0 4rem color-mix(in srgb, var(--color-charcoal) 18%, transparent);
+  overflow: hidden; animation: nb-cart-in 0.45s var(--ease-out) backwards; }   /* backwards, not both: a kept transform would move the dropdown list (fixed) */
+.nb-cart.is-out { animation: nb-cart-out 0.28s var(--ease-out) both; }
+.nb-cart::backdrop { background: color-mix(in srgb, var(--color-charcoal) 40%, transparent); animation: nb-cart-fade 0.45s var(--ease-out) both; }
+.nb-cart.is-out::backdrop { animation: nb-cart-fade 0.28s var(--ease-out) reverse both; }
+@keyframes nb-cart-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes nb-cart-out { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes nb-cart-fade { from { opacity: 0; } to { opacity: 1; } }
+html.nb-cart-open { overflow: hidden; }
+.nb-cart__panel { display: flex; flex-direction: column; height: 100%; }
+.nb-cart [hidden] { display: none !important; }
+.nb-cart p { margin: 0; }
+.nb-cart svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.nb-cart__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); padding: var(--space-24) var(--space-32) var(--space-16); }
+.nb-cart__title { font: 400 var(--fs-32)/2.5rem var(--font-serif); letter-spacing: -0.005em; }
+.nb-cart__count { color: var(--color-muted-on-light); }
+.nb-cart__x { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--c-paper); transition: background-color 0.2s; }
+.nb-cart__x:hover { background: color-mix(in srgb, var(--color-stone) 55%, var(--color-white)); }
+
+.nb-cart__ship { margin: 0 var(--space-32); padding: var(--space-16) var(--space-20, 1.25rem); border-radius: var(--radius-md); background: var(--c-paper); font: 400 var(--fs-16)/1.5rem var(--font-sans); }
+.nb-cart__ship strong { font-weight: 600; }
+.nb-cart__bar { height: 0.375rem; margin-top: var(--space-12); border-radius: var(--radius-pill); background: var(--color-white); overflow: hidden; }
+.nb-cart__bar span { display: block; height: 100%; border-radius: inherit; background: var(--color-charcoal); transition: width 0.6s var(--ease-out); }
+
+.nb-cart__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-8) var(--space-32) var(--space-24); }
+.nb-cart__items { list-style: none; margin: 0; padding: 0; }
+.nb-cart__item { display: grid; grid-template-columns: 6rem 1fr; gap: var(--space-16); padding: var(--space-24) 0; border-bottom: 1px solid var(--c-line); }
+.nb-cart__pic { display: grid; place-items: center; width: 6rem; aspect-ratio: 1; border-radius: var(--radius-md); background: var(--c-paper); overflow: hidden; }
+.nb-cart__pic img { width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 0.375rem 0.375rem color-mix(in srgb, var(--color-charcoal) 18%, transparent)); }
+.nb-cart__pic--sm { width: 4.5rem; }
+.nb-cart__info { display: grid; gap: var(--space-4); min-width: 0; align-content: start; }
+.nb-cart__line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }
+.nb-cart__name { font: 500 var(--fs-18)/1.75rem var(--font-sans); }
+.nb-cart__price { font: 500 var(--fs-18)/1.75rem var(--font-sans); white-space: nowrap; }
+.nb-cart__price s, .nb-cart__muted s { color: var(--color-muted-on-light); font-weight: 400; margin-right: var(--space-4); }
+.nb-cart__muted { color: var(--color-muted-on-light); font: 400 var(--fs-16)/1.5rem var(--font-sans); }
+.nb-cart__line--ctrl { align-items: center; margin-top: var(--space-12); }
+.nb-cart__step { display: inline-flex; align-items: center; height: 2.5rem; border: 1px solid var(--c-line); border-radius: var(--radius-pill); }
+.nb-cart__step button { display: grid; place-items: center; width: 2.5rem; height: 100%; border-radius: 50%; }
+.nb-cart__step button svg { width: 1.125rem; height: 1.125rem; }
+.nb-cart__step button:hover { background: var(--c-paper); }
+.nb-cart__step span { min-width: 1.5rem; text-align: center; font: 500 var(--fs-16)/1.5rem var(--font-sans); }
+.nb-cart__remove { font: 400 var(--fs-16)/1.5rem var(--font-sans); color: var(--color-muted-on-light); text-decoration: underline; text-underline-offset: 0.2em; }
+.nb-cart__remove:hover { color: var(--color-charcoal); }
+.nb-cart__tosub { justify-self: start; margin-top: var(--space-8); padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--c-paper); font: 500 var(--fs-16)/1.5rem var(--font-sans); transition: background-color 0.2s; }
+.nb-cart__tosub:hover { background: color-mix(in srgb, var(--color-stone) 55%, var(--color-white)); }
+
+.nb-cart__pairs { margin-top: var(--space-32); }
+.nb-cart__label { margin-bottom: var(--space-12) !important; font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted-on-light); }
+.nb-cart__pairs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-12); }
+.nb-cart__pair { display: grid; grid-template-columns: 4.5rem 1fr auto; align-items: center; gap: var(--space-16); }
+.nb-cart__pair .nb-cart__name { font-size: var(--fs-16); line-height: 1.5rem; }
+.nb-cart__plus { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-charcoal); color: var(--color-white); transition: background-color 0.2s; }
+.nb-cart__plus:hover { background: var(--color-graphite); }
+.nb-cart__plus svg { width: 1.25rem; height: 1.25rem; }
+
+.nb-cart__foot { display: grid; gap: var(--space-8); padding: var(--space-24) var(--space-32) var(--space-32); border-top: 1px solid var(--c-line); background: var(--color-white); }
+.nb-cart__row { display: flex; justify-content: space-between; font: 400 var(--fs-16)/1.5rem var(--font-sans); }
+.nb-cart__row--save { color: var(--color-muted-on-light); }
+.nb-cart__row--total { font: 500 var(--fs-20)/1.75rem var(--font-sans); }
+.nb-cart__note { color: var(--color-muted-on-light); font: 400 var(--fs-16)/1.5rem var(--font-sans); }
+.nb-cart__checkout { width: 100%; min-height: 4rem; margin-top: var(--space-8); font-size: var(--fs-18); }
+
+.nb-cart__empty { display: grid; justify-items: center; gap: var(--space-8); padding: var(--space-64) 0; text-align: center; }
+.nb-cart__emptyicon { display: grid; place-items: center; width: 6rem; height: 6rem; margin-bottom: var(--space-16); border-radius: 50%; background: var(--c-paper); }
+.nb-cart__emptyicon svg { width: 2.5rem; height: 2.5rem; stroke-width: 1.25; }
+.nb-cart__emptytitle { font: 400 var(--fs-24)/2rem var(--font-serif); }
+.nb-cart__empty .btn { margin-top: var(--space-24); }
+
+@media (max-width: 767px) {
+  .nb-cart { width: 100vw; box-shadow: none; }
+  .nb-cart__head { padding: var(--space-16) var(--space-16) var(--space-12); }
+  .nb-cart__title { font-size: var(--fs-24); line-height: 2rem; }
+  .nb-cart__ship { margin: 0 var(--space-16); padding: var(--space-12) var(--space-16); }
+  .nb-cart__body { padding: 0 var(--space-16) var(--space-24); }
+  .nb-cart__item { grid-template-columns: 5rem 1fr; gap: var(--space-12); padding: var(--space-16) 0; }
+  .nb-cart__pic { width: 5rem; }
+  .nb-cart__pic--sm { width: 4rem; }
+  .nb-cart__pair { grid-template-columns: 4rem 1fr auto; gap: var(--space-12); }
+  .nb-cart__name, .nb-cart__price { font-size: var(--fs-16); line-height: 1.5rem; }
+  .nb-cart__foot { padding: var(--space-16) var(--space-16) max(var(--space-16), env(safe-area-inset-bottom)); }
+  .nb-cart__checkout { min-height: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nb-cart, .nb-cart::backdrop, .nb-cart.is-out { animation: none; } .nb-cart__bar span { transition: none; } }
+/* cart round 2 (2026-12-02, user: months can change in the bag, like healthybonesco.com): a months field under each item and on each
+   "Pairs well with" product (+ Add). Fields = the bestseller card field (pill, hairline, chevron), 40px here. */
+.nb-cart__field { display: block; margin-top: var(--space-8); }
+.nb-cart__box { position: relative; display: block; border: 1px solid var(--c-line); border-radius: var(--radius-pill); background: var(--color-white); transition: border-color 0.2s, box-shadow 0.2s; }
+.nb-cart__field:hover .nb-cart__box { border-color: color-mix(in srgb, var(--color-charcoal) 40%, transparent); }
+.nb-cart__box:focus-within { border-color: var(--color-charcoal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-charcoal) 10%, transparent); }
+.nb-cart__box::after { content: ""; position: absolute; right: var(--space-16); top: 50%; width: 0.4375rem; height: 0.4375rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.nb-cart__box select { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 2.375rem; padding: 0 var(--space-40) 0 var(--space-16); border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-charcoal); font: 500 var(--fs-16)/1.5rem var(--font-sans); cursor: pointer; }
+.nb-cart__box select:focus { outline: none; }
+.nb-cart__pair { align-items: start; }
+.nb-cart__pair { grid-template-columns: 4.5rem 1fr; }
+.nb-cart__pairinfo { display: grid; gap: var(--space-4); min-width: 0; }
+.nb-cart__pairrow { display: grid; grid-template-columns: 1fr auto; gap: var(--space-8); align-items: center; }
+.nb-cart__pairrow .nb-cart__field { margin-top: 0; }
+.nb-cart__pair .nb-cart__price { font-size: var(--fs-16); line-height: 1.5rem; }
+.nb-cart__add { height: 2.5rem; padding: 0 var(--space-24); border-radius: var(--radius-pill); background: var(--color-charcoal); color: var(--color-white); font: 500 var(--fs-16)/1.5rem var(--font-sans); transition: background-color 0.2s; }
+.nb-cart__add:hover { background: var(--color-graphite); }
+.nb-cart__pairs ul { gap: var(--space-16); }
+.nb-cart__pair + .nb-cart__pair { padding-top: var(--space-16); border-top: 1px solid var(--c-line); }
+.nb-cart .nb-dd { z-index: 5; }
+@media (max-width: 767px) { .nb-cart__pair { grid-template-columns: 4rem 1fr; } }
+/* cart round 3 (2026-12-02, user reference "shop bag"): same style, new order. Free-shipping strip as a full-width band under the head;
+   items: name + trash icon top right, stepper bottom left, price bottom right; "Pairs well with" as a full-width soft-beige band title
+   + 2 product cards side by side (picture, name, price, months field, Add to bag); bottom area soft beige: discount code, totals, Checkout. */
+.nb-cart__ship { margin: 0; padding: var(--space-12) var(--space-32); border-radius: 0; text-align: center; }
+.nb-cart__bar { background: var(--color-white); }
+.nb-cart__remove { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: -0.375rem -0.375rem 0 0; border-radius: 50%; text-decoration: none; flex: none; align-self: start; }
+.nb-cart__remove:hover { background: var(--c-paper); }
+.nb-cart__remove svg { width: 1.25rem; height: 1.25rem; }
+.nb-cart__item .nb-cart__line:first-child { align-items: start; }
+.nb-cart__pairs { margin: var(--space-32) calc(-1 * var(--space-32)) 0; }
+.nb-cart__band { padding: var(--space-12) var(--space-32); background: var(--c-paper); text-align: center; font: 400 var(--fs-24)/2rem var(--font-serif); }
+.nb-cart__pairs ul { grid-template-columns: 1fr 1fr; gap: var(--space-16); padding: var(--space-24) var(--space-32) 0; }
+.nb-cart__pair, .nb-cart__pair + .nb-cart__pair { display: flex; flex-direction: column; gap: 0; padding: 0; border: 0; }
+.nb-cart__pic--card { width: 100%; margin-bottom: var(--space-12); }
+.nb-cart__pic--card img { width: 70%; height: 70%; }
+.nb-cart__pair .nb-cart__name { font: 500 var(--fs-16)/1.5rem var(--font-sans); }
+.nb-cart__pair .nb-cart__price { font: 400 var(--fs-16)/1.5rem var(--font-sans); white-space: normal; }
+.nb-cart__pair .nb-cart__field { margin-top: var(--space-12); }
+.nb-cart__pair .nb-cart__add { width: 100%; margin-top: var(--space-8); background: none; color: var(--color-charcoal); border: 1px solid var(--color-charcoal); }
+.nb-cart__pair .nb-cart__add:hover { background: var(--color-charcoal); color: var(--color-white); }
+.nb-cart__foot { background: var(--c-paper); border-top: 0; }
+.nb-cart__code { display: flex; height: 3rem; margin-bottom: var(--space-8); border: 1px solid var(--c-line); border-radius: var(--radius-pill); background: var(--color-white); overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+.nb-cart__code:focus-within { border-color: var(--color-charcoal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-charcoal) 10%, transparent); }
+.nb-cart__code input { flex: 1; min-width: 0; padding: 0 var(--space-16); border: 0; background: none; font: 400 var(--fs-16)/1.5rem var(--font-sans); color: var(--color-charcoal); }
+.nb-cart__code input:focus { outline: none; }
+.nb-cart__code input::placeholder { color: var(--color-muted-on-light); }
+.nb-cart__code button { padding: 0 var(--space-24); border-left: 1px solid var(--c-line); font: 500 var(--fs-16)/1.5rem var(--font-sans); transition: background-color 0.2s; }
+.nb-cart__code button:hover { background: var(--c-paper); }
+.nb-cart__codemsg { margin: 0 0 var(--space-8) !important; color: var(--color-muted-on-light); font: 400 var(--fs-16)/1.5rem var(--font-sans); }
+@media (max-width: 767px) {
+  .nb-cart__ship { padding: var(--space-12) var(--space-16); }
+  .nb-cart__pairs { margin-inline: calc(-1 * var(--space-16)); }
+  .nb-cart__band { padding: var(--space-12) var(--space-16); font-size: var(--fs-20); line-height: 1.75rem; }
+  .nb-cart__pairs ul { gap: var(--space-12); padding: var(--space-16) var(--space-16) 0; }
+}
+.nb-cart { overflow: clip; }   /* the dialog itself never scrolls (focus could push the head out of view); the list scrolls inside */
+.nb-cart__pair .nb-cart__field { width: 100%; margin-top: auto; padding-top: var(--space-12); }   /* full width; pushed down so both cards' fields + buttons line up when a name wraps */
+/* designed dropdown: optgroup headings (2026-12-02, one-time purchase group in the card month field) = the eyebrow label role, 14px caps, muted */
+.nb-dd__group { padding: var(--space-12) var(--space-12) var(--space-4); color: var(--color-muted-on-light); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; cursor: default; }
+.nb-dd__group:first-child { padding-top: var(--space-8); }
+.nb-dd__group:not(:first-child) { margin-top: var(--space-8); border-top: 1px solid color-mix(in srgb, var(--color-charcoal) 15%, transparent); padding-top: var(--space-16); }
+/* Pairs well with cards (user 2026-12-02): centred; order picture, name, months field, price, Add to bag */
+.nb-cart__pair, .nb-cart__pair + .nb-cart__pair { align-items: center; text-align: center; }
+.nb-cart__pair .nb-cart__pic--card { align-self: stretch; }
+.nb-cart__pair .nb-cart__field { align-self: stretch; padding-top: var(--space-8); }
+.nb-cart__pair .nb-cart__price { margin-top: var(--space-12) !important; font-weight: 500; }
+.nb-cart__pair .nb-cart__add { margin-top: var(--space-12); }
+.nb-cart__band { padding: var(--space-16) var(--space-32); text-align: left; font-size: var(--fs-32); line-height: 2.5rem; }   /* user 2026-12-02: beige band kept, title bigger + left (24/32 on phones) */
+@media (max-width: 767px) { .nb-cart__band { padding: var(--space-12) var(--space-16); font-size: var(--fs-24); line-height: 2rem; } }
+.nb-cart__onlyone { margin-top: var(--space-8) !important; }   /* items with no subscription (OsteoFrax): plain line instead of the plan field */
+.nb-cart__ships { margin-top: var(--space-4) !important; padding-left: var(--space-16); }   /* "Ships every N weeks" under the plan field, lined up with its text */
+.nb-dd__opt { white-space: normal; padding-block: var(--space-8); }   /* a long option wraps instead of leaving the screen (phones) */
+.nb-dd__sub { display: block; color: var(--color-muted-on-light); font-weight: 400; }
+.nb-cart__band { background: none; padding-left: 0; padding-right: 0; }   /* user 2026-12-02: no beige band; title 32px left, lined up with the items; the last item's hairline is the only separator */
+.nb-cart__pairs { margin-inline: 0; }
+.nb-cart__pairs ul { padding-inline: 0; }
+.nb-cart__pair .nb-cart__price { font-size: var(--fs-18); line-height: 1.75rem; }   /* user 2026-12-02: pair prices 18px (phones too) */
+/* "Pairs well with" spacing (user 2026-12-02): last item's line -> title 32px, title -> cards 24px (phones 24 / 16); was 46 / 38 */
+.nb-cart__pairs { margin-top: var(--space-32); }
+.nb-cart__band { padding-top: 0; padding-bottom: 0; }
+.nb-cart__pairs ul { padding-top: var(--space-24); }
+@media (max-width: 767px) { .nb-cart__pairs { margin-top: var(--space-24); } .nb-cart__pairs ul { padding-top: var(--space-16); } }
+/* name -> variant line (e.g. "Collagen Peptides" / "Basic") 0px (user 2026-12-02): the name row keeps the name's own 28px height (the trash
+   button hangs over it) and the line under it cancels the 4px grid gap */
+.nb-cart__item .nb-cart__line:first-child { height: 1.75rem; }
+.nb-cart__item .nb-cart__line:first-child + .nb-cart__muted { margin-top: calc(-1 * var(--space-4)) !important; }
+@media (max-width: 767px) { .nb-cart__item .nb-cart__line:first-child { height: 1.5rem; } }
