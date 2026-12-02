@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared/base.css?v=20261201">
+<link rel="stylesheet" href="shared/base.css?v=20261202">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -1501,7 +1501,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* header: title left, intro + CTA right, bottoms aligned */
 .tc__head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; margin-bottom: var(--space-48); }
 .tc__title { grid-column: 1 / span 7; }
-.tc__title .t-eyebrow { color: var(--color-taupe); margin-bottom: var(--space-12); font-size: var(--fs-16); line-height: 1.5rem; }   /* = every other section head (user 2026-12-01; was 14px, 24px gap) */
+.tc__title .t-eyebrow { color: var(--color-stone); margin-bottom: var(--space-12); font-size: var(--fs-16); line-height: 1.5rem; }   /* = every other section head (user 2026-12-01; was 14px, 24px gap) */
 .tc__title h2 { font: 400 var(--type-heading-serif)/var(--lh-heading-serif) var(--font-serif); letter-spacing: -0.005em; color: var(--color-white); }   /* 48/52 like every other section title (user 2026-12-01; was 64/68) */
 @media (max-width: 767px) { .tc__title .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; } }
 .tc__side { grid-column: 9 / -1; display: grid; justify-items: start; row-gap: var(--space-24); }
@@ -1519,9 +1519,9 @@ document.addEventListener('DOMContentLoaded', function () {
 .tc__cards { grid-column: 7 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24); }
 .tc__card { display: flex; flex-direction: column; justify-content: space-between; row-gap: var(--space-48); min-height: 18rem; padding: var(--space-32);
   border-radius: var(--radius-card); border: 1px solid var(--rule); background: color-mix(in srgb, var(--color-white) 4%, transparent); }
-.tc__label { font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-taupe); }
+.tc__label { font: 500 var(--fs-16)/1.5rem var(--font-sans);   /* 16px (user 2026-12-02; was 14) */ letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-stone); }
 .tc__num { font: 400 var(--fs-96)/0.78 var(--font-serif); letter-spacing: -0.03em; white-space: nowrap; padding-bottom: 0.06em; }
-.tc__num small { font-size: var(--fs-32); letter-spacing: 0; margin-left: 0.08em; color: var(--color-taupe); }
+.tc__num small { font-size: var(--fs-32); letter-spacing: 0; margin-left: 0.08em; color: var(--color-stone); }
 .tc__card .t-body { margin-top: var(--space-16); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; color: var(--muted); }   /* 18px (user 2026-10-30): off the type scale, like the 18px buttons */
 
 @media (max-width: 1199px) {
@@ -1736,10 +1736,10 @@ document.addEventListener('DOMContentLoaded', function () {
 .std__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
 .std__copy { grid-column: 1 / span 6; padding-right: var(--space-48);   /* 6 columns (was 5): copy runs closer to the panel, 72px gap (user 2026-10-30) */ display: flex; flex-direction: column; justify-content: center; }
 .std__head { margin-bottom: var(--space-48); }
-.std__head .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-taupe); margin-bottom: var(--space-12); }
+.std__head .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-stone); margin-bottom: var(--space-12); }
 .std__list { display: grid; row-gap: var(--space-32); }
 .std__item { display: grid; grid-template-columns: 2rem 1fr; column-gap: var(--space-16); row-gap: var(--space-8); align-items: center; }
-.std__item .icon { font-size: var(--fs-32); stroke-width: 1.2; color: var(--color-taupe); }
+.std__item .icon { font-size: var(--fs-32); stroke-width: 1.2; color: var(--color-stone); }
 .std__item h3 { font: 400 var(--fs-32)/2.5rem var(--font-serif); }   /* 32/40 Statement (was 24/32), user 2026-10-30 */
 .std__item p { grid-column: 2; font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem;   /* 18/28 (was 16/24), user 2026-10-30 */ color: color-mix(in srgb, var(--color-white) 75%, transparent); }
 
@@ -1810,7 +1810,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .review { flex: none; width: 26rem; display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-32); border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out); }
 /* hover: the card turns Charcoal, text goes white; stars stay Copper (user 2026-11-23: every rating star is Copper) */
 .review:hover { background: var(--color-charcoal); color: var(--color-white); box-shadow: inset 0 0 0 1px var(--color-charcoal); }
-.review:hover .review__by span { color: var(--color-taupe); }
+.review:hover .review__by span { color: var(--color-stone); }
 .review:hover .review__stars { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath fill='%23AB825E' d='M8 0l2.35 4.76 5.25.77-3.8 3.7.9 5.23L8 11.99l-4.7 2.47.9-5.23L.4 5.53l5.25-.77z'/%3E%3C/svg%3E"); }
 .review__stars { height: var(--space-16); width: calc(var(--space-16) * 5 + var(--space-4) * 4);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath fill='%23AB825E' d='M8 0l2.35 4.76 5.25.77-3.8 3.7.9 5.23L8 11.99l-4.7 2.47.9-5.23L.4 5.53l5.25-.77z'/%3E%3C/svg%3E") left / 1.25rem var(--space-16) repeat-x; }
@@ -2078,7 +2078,7 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
 .nl { --nl-fg: var(--color-white); --nl-muted: color-mix(in srgb, var(--color-white) 76%, transparent); --nl-eyebrow: var(--color-stone);
   --nl-btn-bg: var(--color-copper); --nl-btn-fg: var(--color-white); --nl-btn-hover: color-mix(in srgb, var(--color-copper) 85%, var(--color-white));
   --nl-edge: color-mix(in srgb, var(--color-white) 12%, transparent); --nl-field-edge: transparent; --nl-grain: 0.07; }
-.nl[data-nl-theme="graphite"] { --nl-dark: var(--color-graphite); --nl-muted: color-mix(in srgb, var(--color-white) 80%, transparent); --nl-eyebrow: var(--color-taupe);
+.nl[data-nl-theme="graphite"] { --nl-dark: var(--color-graphite); --nl-muted: color-mix(in srgb, var(--color-white) 80%, transparent); --nl-eyebrow: var(--color-stone);
   --nl-btn-bg: var(--color-white); --nl-btn-fg: var(--color-charcoal); --nl-btn-hover: var(--color-stone); }
 .nl[data-nl-theme="stone"], .nl[data-nl-theme="soft"], .nl[data-nl-theme="white"], .nl[data-nl-theme="copper"] {
   --nl-fg: var(--color-charcoal); --nl-muted: color-mix(in srgb, var(--color-charcoal) 80%, transparent); --nl-eyebrow: var(--nl-muted);

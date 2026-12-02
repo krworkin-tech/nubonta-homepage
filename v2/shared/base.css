@@ -110,14 +110,14 @@ em { font-style: italic; }
 @media (max-width: 959px) { .split { grid-template-columns: 1fr; row-gap: var(--space-48); } }
 
 .band { position: relative; padding-block: var(--section-y); background: var(--bg); color: var(--fg); isolation: isolate; }
-.band--charcoal { --bg: var(--color-charcoal); --fg: var(--color-white); --fg-muted: var(--color-taupe);
-  --line: color-mix(in srgb, var(--color-taupe) 40%, transparent); --surface: var(--color-graphite); --focus: var(--color-white); }
-.band--graphite { --bg: var(--color-graphite); --fg: var(--color-white); --fg-muted: var(--color-taupe);
-  --line: color-mix(in srgb, var(--color-taupe) 40%, transparent); --surface: var(--color-charcoal); --focus: var(--color-white); }
+.band--charcoal { --bg: var(--color-charcoal); --fg: var(--color-white); --fg-muted: var(--color-stone);
+  --line: color-mix(in srgb, var(--color-stone) 40%, transparent); --surface: var(--color-graphite); --focus: var(--color-white); }
+.band--graphite { --bg: var(--color-graphite); --fg: var(--color-white); --fg-muted: var(--color-stone);
+  --line: color-mix(in srgb, var(--color-stone) 40%, transparent); --surface: var(--color-charcoal); --focus: var(--color-white); }
 .band--white { --bg: var(--color-white); --fg: var(--color-charcoal); --fg-muted: var(--color-muted-on-light);
-  --line: color-mix(in srgb, var(--color-taupe) 60%, transparent); --surface: var(--color-stone); --focus: var(--color-charcoal); }
+  --line: color-mix(in srgb, var(--color-stone) 60%, transparent); --surface: var(--color-stone); --focus: var(--color-charcoal); }
 .band--stone { --bg: var(--color-stone); --fg: var(--color-charcoal); --fg-muted: var(--color-muted-on-light);
-  --line: color-mix(in srgb, var(--color-taupe) 80%, transparent); --surface: var(--color-white); --focus: var(--color-charcoal); }
+  --line: color-mix(in srgb, var(--color-stone) 80%, transparent); --surface: var(--color-white); --focus: var(--color-charcoal); }
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 var(--space-24); border-radius: var(--radius-pill); font: 500 var(--fs-16)/1.5rem var(--font-sans); text-decoration: none; white-space: nowrap; transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out); }
@@ -164,14 +164,14 @@ body.theme-final .tagline em { font-style: italic; }
 /* ---------- arch (from the "n" monogram) + lattice ---------- */
 .arch { position: relative; width: var(--arch-w, 15rem); aspect-ratio: 3 / 4; margin-inline: auto; }
 .arch__window { position: absolute; inset: 0; background: var(--arch-fill, var(--color-stone)); border-radius: 999px 999px 0 0; overflow: hidden; display: grid; place-items: end center; }
-.arch__ring { position: absolute; bottom: 0; border: 1px solid var(--arch-line, var(--color-taupe)); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; transition: transform 0.7s var(--ease-out), opacity 0.7s var(--ease-out); transform-origin: 50% 100%; }
+.arch__ring { position: absolute; bottom: 0; border: 1px solid var(--arch-line, var(--color-stone)); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; transition: transform 0.7s var(--ease-out), opacity 0.7s var(--ease-out); transform-origin: 50% 100%; }
 .arch__ring:nth-of-type(1) { top: -1rem; left: -1rem; right: -1rem; opacity: 0.6; }
 .arch__ring:nth-of-type(2) { top: -2rem; left: -2rem; right: -2rem; opacity: 0.4; }
 .arch__ring:nth-of-type(3) { top: -3rem; left: -3rem; right: -3rem; opacity: 0.25; }
 .arch__ring:nth-of-type(4) { top: -4rem; left: -4rem; right: -4rem; opacity: 0.12; }
 .is-active .arch__ring:nth-of-type(1) { transform: scale(1.02); } .is-active .arch__ring:nth-of-type(2) { transform: scale(1.04); }
 .is-active .arch__ring:nth-of-type(3) { transform: scale(1.06); } .is-active .arch__ring:nth-of-type(4) { transform: scale(1.08); }
-.lattice { position: absolute; inset: 0; z-index: -1; pointer-events: none; color: var(--color-taupe); opacity: var(--lattice-opacity, 0.12);
+.lattice { position: absolute; inset: 0; z-index: -1; pointer-events: none; color: var(--color-stone); opacity: var(--lattice-opacity, 0.12);
   -webkit-mask-image: radial-gradient(120% 80% at 100% 100%, #000 0%, transparent 70%); mask-image: radial-gradient(120% 80% at 100% 100%, #000 0%, transparent 70%); }
 .lattice svg { width: 100%; height: 100%; }
 

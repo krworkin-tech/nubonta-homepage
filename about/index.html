@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v2/shared/base.css?v=20261201">
+<link rel="stylesheet" href="/v2/shared/base.css?v=20261202">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -685,10 +685,10 @@ document.addEventListener('DOMContentLoaded', function () {
 .av2h { --bg: color-mix(in srgb, var(--color-graphite) 25%, var(--color-charcoal)); background: var(--bg); position: relative; isolation: isolate; overflow: hidden; color: var(--color-white); }
 .av2h::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/v2/shared/media/textures/silk-shadow.webp") center / cover no-repeat; mix-blend-mode: multiply; }
 .av2h::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 200px 200px; }
-.av2h__crumbs { display: flex; gap: var(--space-8); color: var(--color-taupe); }
+.av2h__crumbs { display: flex; gap: var(--space-8); color: var(--color-stone); }
 .av2h__crumbs a { color: inherit; text-decoration: none; } .av2h__crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .av2h__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-64); align-items: center; }
-.av2h__eyebrow { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-taupe); margin-bottom: var(--space-12); }
+.av2h__eyebrow { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-stone); margin-bottom: var(--space-12); }
 .av2h__quote { font: 400 var(--fs-64)/4rem var(--font-serif); letter-spacing: -0.01em; text-wrap: balance; }
 .av2h__who { display: flex; align-items: center; gap: var(--space-16); margin-top: var(--space-40); }
 .av2h__who img { width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; }
@@ -982,8 +982,8 @@ document.addEventListener('DOMContentLoaded', function () {
 .akt[data-v="3"] { --bg: color-mix(in srgb, var(--color-graphite) 25%, var(--color-charcoal)); --fg: var(--color-white); background: var(--bg); color: var(--color-white); overflow: hidden; padding-top: var(--section-y); }
 .akt[data-v="3"]::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/v2/shared/media/textures/silk-shadow.webp") center / cover no-repeat; mix-blend-mode: multiply; }
 .akt[data-v="3"]::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 200px 200px; }
-.akt[data-v="3"] .akt__head .t-eyebrow { color: var(--color-taupe); }
-.akt[data-v="3"] .akt3__item .icon { color: var(--color-taupe); }
+.akt[data-v="3"] .akt__head .t-eyebrow { color: var(--color-stone); }
+.akt[data-v="3"] .akt3__item .icon { color: var(--color-stone); }
 .akt[data-v="3"] .akt3__item p { color: color-mix(in srgb, var(--color-white) 75%, transparent); }
 .akt[data-v="3"] .akt3__media { background: none; }   /* no light layer under a rounded photo on dark (site rule) */
 .akt[data-v="3"] ~ .av3c { padding-top: 0; }
@@ -1017,7 +1017,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .av3c::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 200px 200px; }
 .av3c__grid { display: grid; row-gap: var(--space-48); }   /* centred title + line, then the 4 cards in one row (user 2026-11-24; split version in _backup-2026-11-24-round1/70-av3-causes-split.html) */
 .av3c__head { display: grid; justify-items: center; row-gap: var(--space-24); text-align: center; }
-.av3c__head .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-taupe); margin-bottom: calc(var(--space-12) * -1); }
+.av3c__head .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-stone); margin-bottom: calc(var(--space-12) * -1); }
 .av3c__title { white-space: nowrap; }   /* 48/52 like every section title (t-heading-serif), one line */
 .av3c__title > span { display: inline; }
 .av3c__title em { font-style: italic; }
@@ -1077,7 +1077,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .review { flex: none; width: 26rem; display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-32); border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out); }
 /* hover: the card turns Charcoal, text goes white; stars stay Copper (user 2026-11-23: every rating star is Copper) */
 .review:hover { background: var(--color-charcoal); color: var(--color-white); box-shadow: inset 0 0 0 1px var(--color-charcoal); }
-.review:hover .review__by span { color: var(--color-taupe); }
+.review:hover .review__by span { color: var(--color-stone); }
 .review:hover .review__stars { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath fill='%23AB825E' d='M8 0l2.35 4.76 5.25.77-3.8 3.7.9 5.23L8 11.99l-4.7 2.47.9-5.23L.4 5.53l5.25-.77z'/%3E%3C/svg%3E"); }
 .review__stars { height: var(--space-16); width: calc(var(--space-16) * 5 + var(--space-4) * 4);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath fill='%23AB825E' d='M8 0l2.35 4.76 5.25.77-3.8 3.7.9 5.23L8 11.99l-4.7 2.47.9-5.23L.4 5.53l5.25-.77z'/%3E%3C/svg%3E") left / 1.25rem var(--space-16) repeat-x; }
@@ -1235,7 +1235,7 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
 .nl { --nl-fg: var(--color-white); --nl-muted: color-mix(in srgb, var(--color-white) 76%, transparent); --nl-eyebrow: var(--color-stone);
   --nl-btn-bg: var(--color-copper); --nl-btn-fg: var(--color-white); --nl-btn-hover: color-mix(in srgb, var(--color-copper) 85%, var(--color-white));
   --nl-edge: color-mix(in srgb, var(--color-white) 12%, transparent); --nl-field-edge: transparent; --nl-grain: 0.07; }
-.nl[data-nl-theme="graphite"] { --nl-dark: var(--color-graphite); --nl-muted: color-mix(in srgb, var(--color-white) 80%, transparent); --nl-eyebrow: var(--color-taupe);
+.nl[data-nl-theme="graphite"] { --nl-dark: var(--color-graphite); --nl-muted: color-mix(in srgb, var(--color-white) 80%, transparent); --nl-eyebrow: var(--color-stone);
   --nl-btn-bg: var(--color-white); --nl-btn-fg: var(--color-charcoal); --nl-btn-hover: var(--color-stone); }
 .nl[data-nl-theme="stone"], .nl[data-nl-theme="soft"], .nl[data-nl-theme="white"], .nl[data-nl-theme="copper"] {
   --nl-fg: var(--color-charcoal); --nl-muted: color-mix(in srgb, var(--color-charcoal) 80%, transparent); --nl-eyebrow: var(--nl-muted);
