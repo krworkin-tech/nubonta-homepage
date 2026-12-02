@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared/base.css?v=20261202u">
+<link rel="stylesheet" href="shared/base.css?v=20261202v">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -3311,6 +3311,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
   }
   function add(it, stay) {
     it.qty = it.qty || 1; it.m = +it.m || 1; it.variant = it.variant || '';
+    if (/^shared\//.test(it.img || '')) it.img = BASE + it.img.slice(7);   /* the product page passes shared/... paths: on the live PDP they live in /v2/shared/ */
     var hit = items.filter(function (x) { return same(x, it); })[0];
     if (hit) hit.qty += it.qty; else items.push(it);
     save();

@@ -402,6 +402,7 @@
   }
   function add(it, stay) {
     it.qty = it.qty || 1; it.m = +it.m || 1; it.variant = it.variant || '';
+    if (/^shared\//.test(it.img || '')) it.img = BASE + it.img.slice(7);   /* the product page passes shared/... paths: on the live PDP they live in /v2/shared/ */
     var hit = items.filter(function (x) { return same(x, it); })[0];
     if (hit) hit.qty += it.qty; else items.push(it);
     save();
