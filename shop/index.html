@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v2/shared/base.css?v=20261202w">
+<link rel="stylesheet" href="/v2/shared/base.css?v=20261202y">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -21,7 +21,7 @@ window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/v2/shared/base.js?v=20261202w"></script>
+<script defer src="/v2/shared/base.js?v=20261202y"></script>
 <script>document.documentElement.classList.add('nb-preview');</script>
 </head>
 <body class="theme-final theme-v2" id="top">
@@ -966,7 +966,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
         <button class="bs__tab" type="button" role="tab" id="sh-tab-longevity" aria-controls="sh-panel" aria-selected="false" data-f="longevity" tabindex="-1">Longevity</button>
       </div>
       <div class="sh__right">
-        <p class="t-body sh__count"><span data-sh-count>13</span> products</p>
+        <p class="t-body sh__count"><span data-sh-count>14</span> products</p>
         <div class="sh__sort"><label for="sh-sort">Sort by</label><select id="sh-sort" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
       </div>
     </div>
@@ -1082,7 +1082,19 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
           </div>
           <button class="bs-add" type="button" data-name="Magnesium Bisglycinate"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Magnesium Bisglycinate</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
         </li>
-        <li data-sub="1" data-kind="formula" data-order="9" data-price="34.20" class="bs-card" data-goals="longevity">
+        <li data-sub="1" data-kind="formula" data-order="9" data-price="27.00" class="bs-card" data-goals="longevity" data-minerals="1">
+          <div class="bs-card__media">
+            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/daily-minerals-2026-12-02.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-daily-minerals-2026-12-02.webp" alt="" loading="lazy"></a>
+            <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
+          </div>
+          <div class="bs-card__info">
+            <h3 class="t-title-sm"><a href="#">Daily Minerals</a></h3>
+            <p class="t-body muted bs-card__facts">Electrolyte powder &middot; Zero sugar &middot; 3 flavors</p>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Flavor</span><span class="sco__box" data-dd-anchor><select data-o="minerals" data-short aria-label="Flavor"><option value="unflavored" data-dd="Unflavored" data-l="Unflavored" data-s="Unflavored">Unflavored</option><option value="raspberry" data-dd="Raspberry Lemonade" data-l="Raspberry Lemonade" data-s="Raspberry">Raspberry Lemonade</option><option value="peach" data-dd="Peach Mango" data-l="Peach Mango" data-s="Peach Mango">Peach Mango</option></select></span></label><label class="sco__f"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$30.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$27.00</p></div>
+          </div>
+          <button class="bs-add" type="button" data-name="Daily Minerals"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Daily Minerals</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+        </li>
+        <li data-sub="1" data-kind="formula" data-order="10" data-price="34.20" class="bs-card" data-goals="longevity">
           <div class="bs-card__media">
             <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/omega3.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-omega3.webp" alt="" loading="lazy"></a>
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
@@ -1228,6 +1240,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+/* 2026-12-02: on phones the narrow product card shows "Raspberry" in the closed Daily Minerals field ("Raspberry Lemonade" is 162px in a 120px box);
+   the open list keeps the full names (data-dd) */
+(function () {
+  var mq = window.matchMedia('(max-width: 767px)');
+  function lab() { document.querySelectorAll('select[data-short] option').forEach(function (o) { o.textContent = mq.matches ? o.dataset.s : o.dataset.l; }); }
+  lab(); if (mq.addEventListener) mq.addEventListener('change', lab);
+})();
 </script>
 
 <!-- ===== section: 80-reviews.html ===== -->
