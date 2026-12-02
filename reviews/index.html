@@ -656,6 +656,8 @@ html[data-blog-v="1"] .bll .bl-cards { padding-top: var(--space-64); }
 @media (max-width: 767px) { .rv-face { width: 5rem; height: 5rem; } .rv-play { width: 2.25rem; height: 2.25rem; left: calc(50% + 1.25rem); top: calc(50% + 0.75rem); } .rv-play svg { width: 0.875rem; height: 0.875rem; } }
 .rv-stars.rv-lead-stars { width: 7.5rem; height: 1.25rem; margin-right: var(--space-12); vertical-align: -0.1875rem;
   background: linear-gradient(90deg, var(--color-copper) var(--fill), color-mix(in srgb, var(--color-copper) 25%, transparent) var(--fill)); }
+/* phones (user 2026-12-01): stars on their own line, the rating sentence under them in one line (it wrapped "1,015 reviews." under the stars) */
+@media (max-width: 767px) { .rv-stars.rv-lead-stars { display: block; margin: 0 0 var(--space-8); } }
 /* user 2026-11-27: on wide screens the title covered the left woman's face: the photo starts further right (30%) and a little smaller, so all three faces sit right of the title */
 @media (min-width: 1600px) { .bl-banner::before { left: 30% !important; right: -10% !important; } }
 </style>
