@@ -888,10 +888,6 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>So, why choose between joint comfort and radiant skin when you can support both?</p>
 <h3>FORTIGEL<sup class="bl-reg">&reg;</sup> and VERISOL<sup class="bl-reg">&reg;</sup>: Best Collagen Peptides<br class="bl-br"> for Women Over 40</h3>
 <p>That&rsquo;s exactly why we developed <strong><a href="/pdp/v1/">Nubonta Collagen Peptides Total Body Formula</a></strong>&mdash;a collagen supplement that contains both FORTIGEL<sup class="bl-reg">&reg;</sup> and VERISOL<sup class="bl-reg">&reg;</sup> in their clinically-validated doses.</p>
-<aside class="blp-prod" aria-label="Product"><div class="blp-prod__media"><img src="/v2/shared/media/products/collagen-total-pouch.webp" alt="" width="900" height="900" loading="lazy"></div><div>
-<p class="blp-prod__tag">Mentioned in this article</p>
-<p class="blp-prod__name">Collagen Peptides</p>
-<p class="t-body blp-prod__line">Total Body Formula<span class="blp-prod__more"> &middot; FORTIGEL<sup class="bl-reg">&reg;</sup>, VERISOL<sup class="bl-reg">&reg;</sup>, FORTIBONE<sup class="bl-reg">&reg;</sup></span></p></div><a class="btn btn--dark btn--sm" href="/pdp/v1/" aria-label="Shop Collagen Peptides">Shop now</a></aside>
 <p>But we didn&rsquo;t stop there. We added two additional specialized peptides to provide comprehensive support for all the ways collagen affects your body as you age:</p>
 <ul><li><strong>FORTIGEL<sup class="bl-reg">&reg;</sup> (5g)</strong> - May support joint cartilage health and comfort</li><li><strong>VERISOL<sup class="bl-reg">&reg;</sup> (2.5g)</strong> - May provide beauty-from-within benefits for skin, hair, and nails</li><li><strong>FORTIBONE<sup class="bl-reg">&reg;</sup> (5g)</strong> - May support bone mineral density and strength</li><li><strong>TENDON SUPPORT MATRIX (0.5g)</strong> - May target tendons and ligaments for connective tissue support</li></ul>
 <p>Plus, <strong><a href="/pdp/v1/">Nubonta Collagen Peptides Total Body Formula</a></strong> meets all the quality standards you should look for in a collagen supplement.</p>
@@ -1044,167 +1040,6 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </style>
 
-<!-- ===== section: 45-post-shop.html ===== -->
-<!-- Blog article: "Shop the article" (v2 structure 2026-11-23). EXACT copy of the PDP pairing section (88-pdp-pairs: same styles + script) with the homepage bestsellers top row (Collagen, Annatrol, OsteoFrax, Creatine + HMB, copied from sections/22-bestsellers). Reuse rule: keep in step with the homepage. -->
-<!-- Section: pairs well with (single-product page, 2026-11-03). The cards are EXACT copies of the homepage v2 bestseller cards
-     (22-bestsellers: same markup and styles, hover photo, "Add to bag"; user: reused elements must match the homepage). Only the filter tabs are left out,
-     and Collagen Peptides is left out because this is its page. padding-top 0 (white after white). PLACEHOLDER PRICES as on the homepage. -->
-<style>
-.bs { padding-top: 0; }   /* white after the FAQ */
-.bs { --bs-paper: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); --bs-radius: 1rem; }   /* soft beige (a neutral grey was tested 2026-10-29 and rolled back) */
-.bs__all--bottom { display: none; }
-.bs__head { display: flex; justify-content: space-between; align-items: end; gap: var(--gutter); margin-bottom: var(--space-48); }
-.bs__head .t-eyebrow { margin-bottom: var(--space-12); font-size: var(--fs-16); line-height: 1.5rem; }
-
-
-.bs__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-48); }
-.bs-card[hidden] { display: none; }
-
-.bs-card__media { position: relative; aspect-ratio: 1 / 1; border-radius: var(--bs-radius); background: var(--bs-paper); overflow: hidden; }
-.bs-card__media > a { position: absolute; inset: 0; display: grid; place-items: center; }
-.bs-card__img { width: 62%; height: 62%; object-fit: contain; filter: drop-shadow(0 1.375rem 1.25rem color-mix(in srgb, var(--color-charcoal) 22%, transparent)); transition: transform 0.8s var(--ease-out), opacity 0.4s; }
-.bs-card__alt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 0.6s var(--ease-out), transform 1.2s var(--ease-out); }
-.bs-card:hover .bs-card__img, .bs-card:focus-within .bs-card__img { transform: translateY(-0.625rem) scale(1.03); }
-.bs-card:hover .bs-card__alt { opacity: 1; transform: none; }
-
-.bs-card__badges { position: absolute; top: var(--space-12); left: var(--space-12); z-index: 2; display: flex; gap: var(--space-4); }
-.bs-card__badge { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--space-12); border-radius: var(--radius-pill); background: var(--color-white); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
-.bs-card__badge--dark { background: var(--color-copper); color: var(--color-white); }   /* v2: copper tags (user 2026-10-30): a deliberate exception to 'copper = the n only'; white on copper is 3.45:1 */
-
-/* v2 cards (user 2026-10-30): square 1:1 image like the product pages, smaller product, button UNDER the card.
-   The card is a column so every button sits on the same line along a row. */
-.bs-card { display: flex; flex-direction: column; }
-.bs-card__info { flex: 1; }
-.bs-add { display: flex; align-items: center; justify-content: center; gap: var(--space-8); width: 100%; height: 3rem; margin-top: var(--space-16); border-radius: var(--radius-pill); background: var(--color-charcoal); color: var(--color-white); font: 500 var(--fs-16)/1.5rem var(--font-sans); transition: background-color 0.2s; }
-.bs-add:hover { background: var(--color-graphite); }
-.bs-add .icon { font-size: var(--fs-20); stroke-width: 1.5; margin-left: -0.125em; }   /* the plus-circle sits 1/8 inside its box: optical centring */
-.bs-add > span { display: inline-flex; align-items: center; gap: var(--space-8); }
-.bs-add .is-done-label, .bs-add.is-done .is-idle-label { display: none; }
-.bs-add.is-done .is-done-label { display: inline-flex; }
-
-
-.bs-card__info sup { font: 400 0.45em/1 var(--font-sans); vertical-align: 1.1em; margin-left: 0.05em; }
-
-.bs-card__info { margin-top: var(--space-16); display: grid; gap: 0.125rem; }
-.bs-card__info h3 a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out); }
-.bs-card__info h3 a:hover { background-size: 100% 1px; }
-.bs-card__facts { min-height: 3rem; }
-.bs-card__buy { margin-top: var(--space-12); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-12); row-gap: var(--space-4); }
-.bs-card__price { font: 500 var(--fs-20)/1.75rem var(--font-sans); }
-.bs-card__was { font: 400 var(--fs-20)/1.75rem var(--font-sans); color: var(--color-muted-on-light); text-decoration: line-through; }   /* old price, struck through (user 2026-10-30) */
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  .bs-card__img, .bs-card__alt, .bs-add { transition: none; }
-}
-/* tablet and mobile: minimal, not designed yet */
-@media (max-width: 1023px) {
-  .bs__head { flex-direction: column; align-items: start; }
-  .bs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-/* phones (designed at 375px, user 2026-10-30): 48px section spacing, nothing under 14px */
-@media (max-width: 767px) {   /* phones: same as the homepage bestseller cards (user 2026-11-24, rule: reused elements match the homepage) */
-  .bs__head { margin-bottom: var(--space-32); gap: var(--space-16); flex-direction: column; align-items: center; text-align: center; }
-  .bs__head > div:first-child { width: 100%; }
-  .bs__all--top { display: none !important; }
-  .bs__all--bottom { display: flex; justify-content: center; margin-top: var(--space-32); }
-  .bs__head .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; }
-  .bs__grid { column-gap: var(--space-12); row-gap: var(--space-32); }
-  .bs-card__badges { top: var(--space-8); left: var(--space-8); }
-  .bs-card__info { margin-top: var(--space-8); text-align: center; grid-template-rows: auto 1fr auto; }
-  .bs-card__info h3 { font-size: var(--fs-22, 1.375rem); line-height: 1.75rem; }
-  .bs-card__facts { display: none; }
-  .bs-card__buy { margin-top: var(--space-4); column-gap: var(--space-8); justify-content: center; align-self: end; }
-  .bs-card__price, .bs-card__was { font-size: var(--fs-18); line-height: 1.5rem; }
-  .bs-add { height: 2.75rem; margin-top: calc(var(--space-12) - 2px); font-size: var(--fs-16); }
-}
-/* sold-out state (client 2026-11-17: launch with D3K2 shown as sold out): Charcoal "Sold out" tag replaces the offer tag,
-   the button greys out and is disabled. Add class is-soldout to the card, the tag, and disabled + the label to the button. */
-.bs-card__badge--soldout { background: var(--color-charcoal); color: var(--color-white); }
-.bs-add:disabled, .bs-add:disabled:hover { background: color-mix(in srgb, var(--color-charcoal) 8%, var(--color-white)); color: var(--color-muted-on-light); cursor: not-allowed; }
-</style>
-
-<section class="band band--white bs" id="related" aria-labelledby="bs-title">
-  <div class="container">
-    <div class="bs__head" data-reveal>
-      <div>
-        <p class="t-eyebrow muted bs__eyebrow">Shop the article</p>
-        <h2 class="t-heading-serif" id="bs-title">Made to be taken every&nbsp;day.</h2>
-      </div>
-      <a class="link-arrow bs__all--top" href="/#bestsellers">Shop all formulas<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-    <ul class="bs__grid">
-        <li class="bs-card" data-goals="bone prevention" data-reveal>
-          <div class="bs-card__media">
-            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/collagen-bone-pouch.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-collagen.webp" alt="" loading="lazy"></a>
-            <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
-          </div>
-          <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="#">Collagen Peptides</a></h3>
-            <p class="t-body muted bs-card__facts">Bioactive &middot; Total Body &middot; Grass-fed &middot;<br>Bone Health &middot; Clean &middot; Premium</p>
-            <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div>
-          </div>
-          <button class="bs-add" type="button" data-name="Collagen Peptides"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Collagen Peptides</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
-        </li>
-        <li class="bs-card" data-goals="bone longevity practitioner" data-reveal>
-          <div class="bs-card__media">
-            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/annatrol-2026-12-01.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-annatrol.webp" alt="" loading="lazy"></a>
-            <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
-          </div>
-          <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="#">Annatrol<sup>&reg;</sup></a></h3>
-            <p class="t-body muted bs-card__facts">Annatto tocotrienols + GG &middot;<br>100% plant-based &middot; 60 liquid capsules</p>
-            <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$54.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$48.60</p></div>
-          </div>
-          <button class="bs-add" type="button" data-name="Annatrol"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Annatrol</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
-        </li>
-        <li class="bs-card" data-goals="bone practitioner" data-reveal>
-          <div class="bs-card__media">
-            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/osteofrax.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-osteofrax.webp" alt="" loading="lazy"></a>
-            <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">New</span></div>
-          </div>
-          <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="#">OsteoFrax<sup>&trade;</sup></a></h3>
-            <p class="t-body muted bs-card__facts">OsteoCaf&trade; + Calzbone&reg; &middot; D3/K2 (MenaQ7&reg;) &middot; 120 vegetarian capsules</p>
-            <div class="bs-card__buy"><p class="bs-card__price">$64.00</p></div>
-          </div>
-          <button class="bs-add" type="button" data-name="OsteoFrax"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> OsteoFrax</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
-        </li>
-        <li class="bs-card" data-goals="prevention longevity" data-reveal>
-          <div class="bs-card__media">
-            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/creatine-plus.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-creatine.webp" alt="" loading="lazy"></a>
-            <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
-          </div>
-          <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="#">Creatine + HMB</a></h3>
-            <p class="t-body muted bs-card__facts">5g Creavitalis&reg; &middot; 3g myHMB&reg; &middot; Vegan, sugar-free</p>
-            <div class="bs-card__buy"><p class="bs-card__was"><span class="sr-only">Was </span>$52.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$46.80</p></div>
-          </div>
-          <button class="bs-add" type="button" data-name="Creatine + HMB"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Creatine + HMB</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
-        </li>
-    </ul>
-    <div class="bs__all--bottom"><a class="link-arrow" href="/#bestsellers">Shop all formulas<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>   <!-- phones: the link sits under the cards (user 2026-11-25) -->
-    <p class="sr-only" aria-live="polite" data-live></p>
-  </div>
-</section>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  var root = document.getElementById('related'); if (!root) return;
-  /* quick add: bumps the header bag count (no real cart in this prototype), same as the homepage */
-  var g = window.gsap, bag = document.querySelector('[data-bag] [data-count]'), bagBtn = bag && bag.parentElement, live = root.querySelector('[data-live]');
-  root.querySelectorAll('.bs-add').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (bag) { var n = (parseInt(bag.textContent, 10) || 0) + 1; bag.textContent = n; bag.dataset.count = n; bagBtn.setAttribute('aria-label', 'Bag, ' + n + (n === 1 ? ' item' : ' items')); }
-      if (g && bag) g.fromTo(bag, { scale: 1.5 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
-      b.classList.add('is-done'); live.textContent = b.dataset.name + ' added to your bag.';
-      clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('is-done'); }, 1600);
-    });
-  });
-});
-</script>
-
 <!-- ===== section: 50-post-end.html ===== -->
 <!-- Blog article, end (STRUCTURE pass 2026-11-23): author box, sources (folded), the post's medical + FDA disclaimer (small),
      then 3 related posts (same cards as the blog index). Author bio is MY placeholder. -->
@@ -1282,122 +1117,57 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
-<!-- ===== section: 890-newsletter.html ===== -->
-<!-- Section: newsletter banner (v2). Rebuilt 2026-10-30 from the user's Figma "Newsletter panel" (file DjmEwWXNBuwJqIU2xXULRI, node 6625:2138).
-     White band (padding-top 0: it follows the white FAQ) holding a rounded dark photo panel: woman with the Collagen pouch on the right,
-     a #161615 (footer dark) gradient from the left under the copy (eyebrow, 48px serif title, 20px intro), then a white pill email field + copper Subscribe, fine print.
-     Copper button with white text = the user's design (same exception as the copper card tags; 3.45:1, below 4.5:1).
-     Phones: photo on top, the gradient runs top to bottom, stacked field and button. PLACEHOLDER: no newsletter backend yet (the form does nothing). -->
-<style>
-/* the banner hangs over the top of the footer (like healthybonesco.com): the section has no bottom padding, the card is pulled down
-   by --ft-overlap and sits above the footer, and the footer adds the same amount to its top padding (900-footer reads the variable) */
-body:has(#newsletter) { --ft-overlap: 8rem; }
-.nl { position: relative; z-index: 1; padding-bottom: 0; display: flow-root; padding-top: 0;   /* white after the white FAQ: the FAQ's 96px bottom padding is the gap */   /* flow-root: the white band ends 8rem above the card bottom, so the card overlaps the footer */ --nl-dark: color-mix(in srgb, var(--color-graphite) 25%, var(--color-charcoal)); }   /* #161615, the footer's dark (user 2026-10-30) */
-
-/* Charcoal confirmed by the client 2026-11-17; the review-link colour switcher was removed (copy in _backup-2026-11-17-copy/890-newsletter-with-switcher.html). Theme variables kept below.
-   colour themes (2026-10-30): every theme sets the same variables; --nl-dark is the panel + gradient colour whatever its lightness.
-   Contrast (WCAG): text 4.8-19:1 everywhere, field edge 3:1+; the Charcoal theme keeps the user's copper button (3.45:1, below 4.5). */
-.nl { --nl-fg: var(--color-white); --nl-muted: color-mix(in srgb, var(--color-white) 76%, transparent); --nl-eyebrow: var(--color-stone);
-  --nl-btn-bg: var(--color-copper); --nl-btn-fg: var(--color-white); --nl-btn-hover: color-mix(in srgb, var(--color-copper) 85%, var(--color-white));
-  --nl-edge: color-mix(in srgb, var(--color-white) 12%, transparent); --nl-field-edge: transparent; --nl-grain: 0.07; }
-.nl[data-nl-theme="graphite"] { --nl-dark: var(--color-graphite); --nl-muted: color-mix(in srgb, var(--color-white) 80%, transparent); --nl-eyebrow: var(--color-stone);
-  --nl-btn-bg: var(--color-white); --nl-btn-fg: var(--color-charcoal); --nl-btn-hover: var(--color-stone); }
-.nl[data-nl-theme="stone"], .nl[data-nl-theme="soft"], .nl[data-nl-theme="white"], .nl[data-nl-theme="copper"] {
-  --nl-fg: var(--color-charcoal); --nl-muted: color-mix(in srgb, var(--color-charcoal) 80%, transparent); --nl-eyebrow: var(--nl-muted);
-  --nl-btn-bg: var(--color-charcoal); --nl-btn-fg: var(--color-white); --nl-btn-hover: var(--color-graphite);
-  --nl-edge: color-mix(in srgb, var(--color-charcoal) 12%, transparent); --nl-field-edge: color-mix(in srgb, var(--color-charcoal) 55%, transparent); --nl-grain: 0; }
-.nl[data-nl-theme="stone"] { --nl-dark: var(--color-stone); }
-.nl[data-nl-theme="soft"] { --nl-dark: color-mix(in srgb, var(--color-stone) 40%, var(--color-white)); }
-.nl[data-nl-theme="white"] { --nl-dark: var(--color-white); --nl-muted: color-mix(in srgb, var(--color-charcoal) 70%, transparent); }
-.nl[data-nl-theme="copper"] { --nl-dark: var(--color-copper); --nl-muted: color-mix(in srgb, var(--color-charcoal) 88%, transparent); --nl-eyebrow: var(--color-charcoal); --nl-field-edge: transparent; }
-
-.nl__card { margin-bottom: calc(var(--ft-overlap) * -1);   /* full content width (user 2026-10-30; was 896px like the FAQ) */
-  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; padding: var(--space-64) var(--space-48) var(--space-64) var(--space-96);   /* 64 top/bottom, 96 left: the user's Figma update (2026-10-30, node 6642:3) */
-  border-radius: var(--radius-lg); background: var(--nl-dark); color: var(--nl-fg); --focus: var(--nl-fg); }
-.nl__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center; }   /* as in the Figma frame: the pouch stays clear of the button */
-.nl__card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  /* eased fade (many small steps) so there is no visible edge where it softens (user 2026-10-30) */
-  background: linear-gradient(92deg, var(--nl-dark) 30%,
-    color-mix(in srgb, var(--nl-dark) 96%, transparent) 36%, color-mix(in srgb, var(--nl-dark) 88%, transparent) 42%,
-    color-mix(in srgb, var(--nl-dark) 76%, transparent) 48%, color-mix(in srgb, var(--nl-dark) 61%, transparent) 54%,
-    color-mix(in srgb, var(--nl-dark) 45%, transparent) 60%, color-mix(in srgb, var(--nl-dark) 30%, transparent) 66%,
-    color-mix(in srgb, var(--nl-dark) 17%, transparent) 72%, color-mix(in srgb, var(--nl-dark) 8%, transparent) 78%,
-    color-mix(in srgb, var(--nl-dark) 2%, transparent) 84%, color-mix(in srgb, var(--nl-dark) 0%, transparent) 90%); }
-
-/* hairline on top of everything: the panel and the footer are the same dark, so its edge would vanish where it overlaps */
-.nl__card > .nl__edge { position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--nl-edge); pointer-events: none; }
-/* the footer's fine grain over the panel */
-.nl__card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--nl-grain); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 200px 200px; }
-
-.nl__body { width: 37.5rem; max-width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-32); }
-.nl__copy { display: grid; justify-items: start; }
-.nl__copy .t-eyebrow { color: var(--nl-eyebrow); font-size: var(--fs-16); line-height: 1.5rem; }   /* = every section eyebrow, 16/24 +0.15em (user 2026-12-01; was 20px) */
-.nl__copy h2 { margin-top: var(--space-12); font: 400 var(--fs-48)/3.25rem var(--font-serif); }   /* 48/52 like every section title (user 2026-12-01; was 48/56) */
-.nl__copy p.t-body-lg { margin-top: var(--space-16); max-width: 37.5rem; color: var(--nl-muted); }
-
-.nl__side { width: 33.75rem; max-width: 100%; display: grid; row-gap: var(--space-16); }
-.nl__form { display: flex; gap: var(--space-8); }
-.nl__form input { flex: 1; min-width: 0; height: 3.5rem; padding: 0 var(--space-24); border: 1px solid var(--nl-field-edge); border-radius: var(--radius-pill); background: var(--color-white); color: var(--color-charcoal); font: 400 var(--fs-16)/1.5rem var(--font-sans); }
-.nl__form input { padding-left: 3.25rem;   /* 20px edge + 24px icon + 8px gap to the text (user 2026-12-01) */ background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310100F' stroke-opacity='0.7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='2'/%3E%3Cpath d='m3.5 7 8.5 6 8.5-6'/%3E%3C/svg%3E") no-repeat left 1.25rem center / 1.5rem, var(--color-white); }   /* envelope icon = the Contact email field icon (user 2026-12-01) */
-.nl__form input::placeholder { color: var(--color-muted-on-light); }
-.nl__form input:focus-visible { outline: 2px solid var(--nl-fg); outline-offset: 2px; }
-.nl__btn { flex: none; min-width: 9.375rem; min-height: 3.5rem; background: var(--nl-btn-bg); color: var(--nl-btn-fg); }   /* weight 500 like every other button (Figma had 600) */
-.nl__btn .icon { margin-left: var(--space-8); }   /* same arrow as the hero CTA */
-.nl__btn:hover { background: var(--nl-btn-hover); }
-.nl__fine { font: 400 var(--fs-14)/1.25rem var(--font-sans); color: var(--nl-muted); }
-.nl__fine a { color: var(--nl-fg); text-underline-offset: 3px; }
-
-@media (max-width: 1023px) {
-  .nl__card { padding: var(--space-48); }
-  .nl__card::before { background: linear-gradient(92deg, var(--nl-dark) 40%, color-mix(in srgb, var(--nl-dark) 84%, transparent) 70%, color-mix(in srgb, var(--nl-dark) 30%, transparent) 100%); }
-}
-/* phones (designed at 375px): photo on top, copy below on Charcoal, stacked field and button */
-@media (max-width: 767px) {
-  body:has(#newsletter) { --ft-overlap: 4rem; }
-  .nl__card { display: block; min-height: 0; padding: 13rem var(--space-24) var(--space-32); }
-  .nl__photo { height: 18rem; object-position: 82% 20%; }
-  .nl__card::before { background: linear-gradient(180deg, color-mix(in srgb, var(--nl-dark) 0%, transparent) 4rem, var(--nl-dark) 18rem); }
-  .nl__body { row-gap: var(--space-24); }
-  .nl__copy .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; }
-  .nl__copy h2 { font-size: var(--fs-32); line-height: 2.25rem; margin-top: var(--space-12); }
-  .nl__form { flex-direction: column; }
-  .nl__form input { flex: none; }
-  .nl__br { display: none; }
-}
-/* phones = the homepage phone rules, here so every page matches (user 2026-12-01: other pages showed a 32px left-aligned title) */
-@media (max-width: 767px) {
-  .nl .nl__copy h2 { font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; }
-  .nl .nl__copy { justify-items: center; text-align: center; }
-  .nl .nl__body { margin-inline: auto; }
-  .nl .nl__copy p.t-body-lg { font-size: var(--fs-18); line-height: 1.75rem; }
-  .nl .nl__fine { text-align: center; }   /* the fine print under the button centred like the rest of the block (user 2026-12-01) */
-}
-</style>
-
-<section class="band band--white nl" id="newsletter" data-nl-theme="charcoal" aria-labelledby="nl-title">
-  <div class="container">
-    <div class="nl__card" data-reveal>
-      <img class="nl__photo" src="/v2/shared/media/newsletter/panel.webp" srcset="/v2/shared/media/newsletter/panel-1200.webp 1200w, /v2/shared/media/newsletter/panel.webp 2640w" sizes="(min-width: 1440px) 1320px, 100vw"
-           alt="A smiling woman holding a Nubonta Collagen Peptides pouch to her cheek" loading="lazy" decoding="async">
-      <span class="nl__edge" aria-hidden="true"></span>
-      <div class="nl__body">
-        <div class="nl__copy">
-          <p class="t-eyebrow">Newsletter</p>
-          <h2 id="nl-title">The Nubonta letter.</h2>
-          <p class="t-body-lg">Our email newsletter: bone health tips, easy recipes and the first word on new formulas, straight to your inbox.</p>
-        </div>
-        <div class="nl__side">
-          <form class="nl__form" onsubmit="event.preventDefault()">
-            <label class="sr-only" for="nl-email">Email address</label>
-            <input id="nl-email" type="email" placeholder="Your email address" autocomplete="email">
-            <button class="btn nl__btn" type="submit">Subscribe<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          </form>
-          <p class="nl__fine">By subscribing you agree to our <a href="#">Privacy Policy</a>. Unsubscribe any time.</p>
-        </div>
-      </div>
+<!-- ===== section: 880-post-promo.html ===== -->
+<!-- Blog article: promo banner for the product in the story (Figma 6211:5859, user 2026-12-02). Written by reviews/reviews_build.py (edit there). -->
+<section class="sp" aria-labelledby="sp-title">
+  <div class="sp__in">
+    <div class="sp__copy">
+      <p class="t-eyebrow sp__eyebrow">Mentioned in the article</p>
+      <h2 class="sp__title" id="sp-title">Rebuild And Restore From <br class="sp-br">The Inside Out</h2>
+      <p class="sp__text">Support your bones, skin, and joints with collagen peptides <br class="sp-br">for a stronger, healthier you.</p>
+      <a class="btn btn--dark sp__btn" href="/pdp/v1/">Shop collagen peptides<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
+    <div class="sp__artbox" aria-hidden="true"><div class="sp__art"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-total-soft-2026-12-02.svg" alt="" style="left:88.39px;top:264.4px;width:252.21px;height:77.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-hard-2026-12-02.svg" alt="" style="left:112.9px;top:288.9px;width:203.19px;height:23.2px" loading="lazy"><span class="sp-l sp-clip" style="left:195px;top:17px;width:255px;height:277px"><img src="/v2/shared/media/promo/story-promo-pouch-bone-2026-12-02.webp" alt="" style="left:0;top:-6.14%;width:119.22%;height:109.75%" loading="lazy"></span><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-bone-soft-2026-12-02.svg" alt="" style="left:211.39px;top:251.4px;width:252.21px;height:72.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-hard-2026-12-02.svg" alt="" style="left:235.9px;top:272.9px;width:203.19px;height:23.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-basic-soft-2026-12-02.svg" alt="" style="left:-32.61px;top:249.4px;width:252.21px;height:71.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-basic-hard-2026-12-02.svg" alt="" style="left:-8.1px;top:269.9px;width:203.19px;height:22.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-pouch-basic-2026-12-02.webp" alt="" style="left:-11px;top:17px;width:195px;height:268px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-pouch-total-2026-12-02.webp" alt="" style="left:101px;top:0px;width:222px;height:304px" loading="lazy"><span class="sp-l sp__badge"><img src="/v2/shared/media/promo/story-promo-badge-base-2026-12-02.svg" alt="" loading="lazy"><img class="sp__ring" src="/v2/shared/media/promo/story-promo-badge-ring-2026-12-02.svg" alt="" loading="lazy"></span></div></div>
   </div>
 </section>
+<style>
+.sp { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: 28rem; padding: var(--space-64) var(--page-margin);
+  background: linear-gradient(to top, #f3f0ed 21.9%, color-mix(in srgb, var(--color-stone) 50%, #f3f0ed)); }   /* #f3f0ed = Figma's warm white (Stone on White); top toned down to half-way to Stone (user 2026-12-02, Figma: full Stone) */
+.sp::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/v2/shared/media/promo/story-promo-texture-2026-12-02.webp") center / cover; mix-blend-mode: multiply; opacity: 0.4; }
+.sp__in { display: flex; align-items: flex-end; gap: 3.5rem; }
+.sp__artbox { order: -1; }   /* user 2026-12-02: pouches left, copy right (Figma had them the other way) */
+.sp__copy { display: flex; flex-direction: column; align-items: center; width: 42.8125rem; max-width: 100%; text-align: center; }
+.sp__eyebrow { font-size: var(--fs-16); color: var(--color-muted-on-light); }
+.sp__title { margin: var(--space-12) 0 0; font: 400 var(--fs-48)/3.25rem var(--font-serif); letter-spacing: -0.01em; color: var(--color-charcoal); }
+.sp__text { margin: var(--space-16) 0 0; max-width: 39.0625rem; font: 400 var(--fs-20)/1.75rem var(--font-sans); color: var(--color-muted-on-light); }
+.sp__btn { gap: var(--space-8); min-height: 3.5rem; margin-top: var(--space-32); font-size: var(--fs-18); }   /* text -> button 32px (user 2026-12-02; Figma 48) */
+.sp__btn .icon { width: 1.125rem; height: 1.125rem; }
+.sp__artbox { --s: 1; flex: none; width: calc(450px * var(--s)); height: calc(312px * var(--s)); }
+.sp__art { position: relative; width: 450px; height: 312px; transform: scale(var(--s)); transform-origin: 0 0; }
+.sp-l { position: absolute; display: block; max-width: none; }
+.sp-clip { overflow: hidden; }
+.sp-clip img { position: absolute; max-width: none; }
+.sp__badge { left: 345.1px; top: -35.9px; width: 149.8px; height: 150.2px; }   /* user 2026-12-02: 25% bigger than Figma (circle 100 -> 125px),
+   its centre moved 14px in (420,40 in the pouch group; Figma 434.5,36) so the ring stays inside the screen on phones. The SVG is 119.8 x 120.2 with
+   the circle centred at 58.84,60.69 (Figma's export margin), so the spin turns around that point, not the box centre. */
+.sp__badge img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sp__ring { transform-origin: 49.11% 50.51%; animation: sp-spin 24s linear infinite; }   /* text ring turns slowly, the copper n stays upright */
+@keyframes sp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sp__ring { animation: none; } }
+@media (max-width: 1100px) { .sp__in { gap: var(--space-40); } .sp__artbox { --s: 0.8; } .sp__copy { width: auto; flex: 1; } }
+@media (max-width: 900px) { .sp__in { flex-direction: column; align-items: center; gap: var(--space-48); } .sp__artbox { order: 0; } .sp__copy { width: 100%; } .sp__artbox { --s: 0.9; } }
+@media (max-width: 767px) {
+  .sp { min-height: 0; padding: var(--space-48) var(--page-margin); }
+  .sp__eyebrow { font-size: var(--fs-14); }
+  .sp__title { margin-top: var(--space-8); font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; text-wrap: balance; }
+  .sp__text { font-size: var(--fs-18); line-height: 1.75rem; }
+  .sp-br { display: none; }
+  .sp__btn { width: 100%; margin-top: var(--space-32); }
+  .sp__in { gap: var(--space-40); }
+  .sp__artbox { --s: 0.72; }
+}
+@media (max-width: 359px) { .sp__artbox { --s: 0.62; } }
+</style>
 
 </main>
 <!-- ===== section: 900-footer.html ===== -->
