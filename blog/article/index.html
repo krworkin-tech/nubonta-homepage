@@ -1038,6 +1038,13 @@ document.addEventListener('DOMContentLoaded', function () {
   .bph__by { margin-left: calc(var(--space-4) - var(--space-8)); }
   .bph__meta .bph__cat { height: 1.5rem; padding: 0 var(--space-8); font-size: var(--fs-12); line-height: 1rem; letter-spacing: 0.06em; }
 }
+/* end-of-page spacing (user 2026-12-02: "feels off"): text -> disclaimer 64px (was 96-108), share / references -> More stories /
+   You may also like 64px (was 96); phones 40 / 40. Article, recipe and story share this file. */
+.bpb { padding-bottom: var(--space-64); }
+.bpb article > :last-child, .bpb__body > :last-child { margin-bottom: 0 !important; }
+.bpe__rel { margin-top: var(--space-64) !important; }
+.bpe .blp-legal > :first-child { margin-top: 0; }   /* the disclaimer title had 8px on top: now exactly 64 under the text */
+@media (max-width: 767px) { .bpb { padding-bottom: var(--space-40); } .bpe__rel { margin-top: var(--space-40) !important; } }
 </style>
 
 <!-- ===== section: 50-post-end.html ===== -->
@@ -1125,7 +1132,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <p class="t-eyebrow sp__eyebrow">Mentioned in the article</p>
       <h2 class="sp__title" id="sp-title">Rebuild And Restore From <br class="sp-br">The Inside Out</h2>
       <p class="sp__text">Support your bones, skin, and joints with collagen peptides <br class="sp-br">for a stronger, healthier you.</p>
-      <a class="btn btn--dark sp__btn" href="/pdp/v1/">Shop collagen peptides<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--dark sp__btn" href="/pdp/v1/?formula=total">Shop collagen peptides<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="sp__artbox" aria-hidden="true"><div class="sp__art"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-total-soft-2026-12-02.svg" alt="" style="left:88.39px;top:264.4px;width:252.21px;height:77.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-hard-2026-12-02.svg" alt="" style="left:112.9px;top:288.9px;width:203.19px;height:23.2px" loading="lazy"><span class="sp-l sp-clip" style="left:195px;top:17px;width:255px;height:277px"><img src="/v2/shared/media/promo/story-promo-pouch-bone-2026-12-02.webp" alt="" style="left:0;top:-6.14%;width:119.22%;height:109.75%" loading="lazy"></span><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-bone-soft-2026-12-02.svg" alt="" style="left:211.39px;top:251.4px;width:252.21px;height:72.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-hard-2026-12-02.svg" alt="" style="left:235.9px;top:272.9px;width:203.19px;height:23.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-basic-soft-2026-12-02.svg" alt="" style="left:-32.61px;top:249.4px;width:252.21px;height:71.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-basic-hard-2026-12-02.svg" alt="" style="left:-8.1px;top:269.9px;width:203.19px;height:22.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-pouch-basic-2026-12-02.webp" alt="" style="left:-11px;top:17px;width:195px;height:268px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-pouch-total-2026-12-02.webp" alt="" style="left:101px;top:0px;width:222px;height:304px" loading="lazy"><span class="sp-l sp__badge"><img src="/v2/shared/media/promo/story-promo-badge-base-2026-12-02.svg" alt="" loading="lazy"><img class="sp__ring" src="/v2/shared/media/promo/story-promo-badge-ring-2026-12-02.svg" alt="" loading="lazy"></span></div></div>
   </div>
