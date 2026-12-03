@@ -21,7 +21,7 @@ window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="shared/base.js?v=20261203h"></script>
+<script defer src="shared/base.js?v=20261203i"></script>
 <script>document.documentElement.classList.add('nb-preview');</script>
 </head>
 <body class="theme-final theme-v2" id="top">
@@ -885,6 +885,10 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
   #bestsellers .bs-card__buy, .bs-card__buy:has(.bs-card__from) { flex-direction: column; align-items: center; justify-content: center; gap: 0; }
   .bs-card__amt { justify-content: center; }
 }
+/* Collagen flavor field (user 2026-12-03): Bone Health comes Unflavored or Chocolate Dream; the field sits above the price, the price rows still line up
+   (the card's price row is pushed to the bottom like the others). Chocolate swaps the pack shot, hover photo and links (base.js). */
+#bestsellers .bs-card__info:has(.sco) { grid-template-rows: auto 1fr auto auto; }
+#bestsellers .bs-card__info .sco { margin: var(--space-16) 0 0; }
 </style>
 
 <section class="band band--white bs" id="bestsellers" aria-labelledby="bs-title">
@@ -913,7 +917,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/v1/">Collagen Peptides</a></h3>
             <p class="t-body muted bs-card__facts">Bioactive &middot; Total Body &middot; Grass-fed &middot;<br>Bone Health &middot; Clean &middot; Premium</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Flavor</span><span class="sco__box" data-dd-anchor><select data-o="flavor" aria-label="Flavor"><optgroup label="Flavor"><option value="plain">Unflavored</option><option value="choc" data-img="shared/media/products/collagen-chocolate-pouch-2026-12-03.webp" data-alt="shared/media/lifestyle/hover-collagen-chocolate-2026-11-27.webp" data-href="/pdp/v1/?formula=chocolate">Chocolate Dream</option></optgroup></select></span></label></div><div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Collagen Peptides"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Collagen Peptides</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/v1/">Learn more<span class="sr-only"> about Collagen Peptides</span></a></div>
         </li>

@@ -21,7 +21,7 @@ window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/v2/shared/base.js?v=20261203h"></script>
+<script defer src="/v2/shared/base.js?v=20261203i"></script>
 <script>document.documentElement.classList.add('nb-preview');</script>
 </head>
 <body class="theme-final theme-v2" id="top">
@@ -839,6 +839,10 @@ document.addEventListener('DOMContentLoaded', function () {
   #bestsellers .bs-card__buy, .bs-card__buy:has(.bs-card__from) { flex-direction: column; align-items: center; justify-content: center; gap: 0; }
   .bs-card__amt { justify-content: center; }
 }
+/* Collagen flavor field (user 2026-12-03): Bone Health comes Unflavored or Chocolate Dream; the field sits above the price, the price rows still line up
+   (the card's price row is pushed to the bottom like the others). Chocolate swaps the pack shot, hover photo and links (base.js). */
+#bestsellers .bs-card__info:has(.sco) { grid-template-rows: auto 1fr auto auto; }
+#bestsellers .bs-card__info .sco { margin: var(--space-16) 0 0; }
 
 /* ===== homepage bundle cards (sections/70-bundles.html), copied as they are ===== */
 /* 2026-11-18 (user): pouch versions. Main = cut-out group on soft beige (bundle-*-group.webp, made by compositing the transparent
@@ -947,8 +951,10 @@ document.addEventListener('DOMContentLoaded', function () {
 /* ===== card options (2026-11-27): one 44px row per choice, label left, value right; the select opens the site's designed dropdown ===== */
 .sco { display: grid; grid-template-columns: 1fr; gap: var(--space-12); margin: 0.875rem 0 0.125rem; }   /* 16px from the facts and to the price (their line boxes add 2px); one field per line, like healthybonesco.com (user 2026-11-27) */
 .sco__f { display: grid; gap: var(--space-4); min-width: 0; cursor: pointer; }
+#shop .bs-card__info > .sco { grid-row: 3; align-self: end; }   /* 2026-12-03: flavor field (Daily Minerals, Bone Health Collagen) sits right above the price */
+#shop .bs-card__info > .bs-card__buy { grid-row: 4; }   /* price always in the last row, so cards with and without a field line up */
 .sco__f--wide { grid-column: 1 / -1; }
-.sco__l { color: var(--color-muted-on-light); font: 500 var(--fs-14)/1.25rem var(--font-sans); }   /* field label (like the PDP's small labels) */
+.sco__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* labels for screen readers only (2026-12-03, = homepage) */   /* field label (like the PDP's small labels) */
 .sco__box { position: relative; display: block; border: 1px solid color-mix(in srgb, var(--color-charcoal) 15%, transparent); border-radius: var(--radius-pill); background: var(--color-white); transition: border-color 0.2s, box-shadow 0.2s; }
 .sco__f:hover .sco__box { border-color: color-mix(in srgb, var(--color-charcoal) 40%, transparent); }
 .sco__box:focus-within { border-color: var(--color-charcoal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-charcoal) 10%, transparent); }
@@ -1048,7 +1054,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/v1/?formula=bone">Bone Health Collagen</a></h3>
             <p class="t-body muted bs-card__facts">Bioactive &middot; Total Body &middot; Grass-fed &middot;<br>Bone Health &middot; Clean &middot; Premium</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Flavor</span><span class="sco__box" data-dd-anchor><select data-o="flavor" aria-label="Flavor"><optgroup label="Flavor"><option value="plain">Unflavored</option><option value="choc" data-img="/v2/shared/media/products/collagen-chocolate-pouch-2026-12-03.webp" data-alt="/v2/shared/media/lifestyle/hover-collagen-chocolate-2026-11-27.webp" data-href="/pdp/v1/?formula=chocolate">Chocolate Dream</option></optgroup></select></span></label></div><div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Bone Health Collagen"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Bone Health Collagen</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/v1/?formula=bone">Learn more<span class="sr-only"> about Bone Health Collagen</span></a></div>
         </li>
@@ -1156,7 +1162,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="#">Daily Minerals</a></h3>
             <p class="t-body muted bs-card__facts">Electrolyte powder &middot; Zero sugar &middot; 3 flavors</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$30.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$27.00</p></div></div>
+            <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Flavor</span><span class="sco__box" data-dd-anchor><select data-o="minerals" data-short aria-label="Flavor"><optgroup label="Flavor"><option value="unflavored" data-dd="Unflavored" data-l="Unflavored" data-s="Unflavored">Unflavored</option><option value="raspberry" data-dd="Raspberry Lemonade" data-l="Raspberry Lemonade" data-s="Raspberry">Raspberry Lemonade</option><option value="peach" data-dd="Peach Mango" data-l="Peach Mango" data-s="Peach Mango">Peach Mango</option></optgroup></select></span></label></div><div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$30.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$27.00</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Daily Minerals"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Daily Minerals</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="#">Learn more<span class="sr-only"> about Daily Minerals</span></a></div>
         </li>

@@ -447,3 +447,15 @@
   window.NBCart = { add: add, open: open, close: close, items: function () { return items; } };
   document.addEventListener('DOMContentLoaded', function () { if (items.length) setTimeout(render, 0); });
 })();
+
+/* Card flavor field (2026-12-03): an option with data-img / data-alt / data-href swaps the card's pack shot, hover photo and links;
+   the first option brings back what the card had. Used by the Collagen (Bone Health) card on the homepage and Shop. */
+document.addEventListener('change', function (e) {
+  var s = e.target; if (!s.matches || !s.matches('.bs-card select[data-o="flavor"]')) return;
+  var card = s.closest('.bs-card'), img = card.querySelector('.bs-card__img'), alt = card.querySelector('.bs-card__alt'), links = card.querySelectorAll('a[href]');
+  if (!card._fl0) card._fl0 = { img: img && img.getAttribute('src'), alt: alt && alt.getAttribute('src'), href: [].map.call(links, function (a) { return a.getAttribute('href'); }) };
+  var o = s.options[s.selectedIndex].dataset, d = card._fl0;
+  if (img) img.setAttribute('src', o.img || d.img);
+  if (alt) alt.setAttribute('src', o.alt || d.alt);
+  [].forEach.call(links, function (a, i) { a.setAttribute('href', o.href || d.href[i]); });
+});
