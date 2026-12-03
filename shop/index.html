@@ -988,7 +988,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
         </li>
         <li data-sub="1" data-kind="formula" data-order="1" data-price="35.10" class="bs-card" data-collagen="basic" data-goals="longevity">
           <div class="bs-card__media">
-            <a href="/pdp/v1/?formula=basic" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/collagen-basic-pouch-2026-12-02.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-collagen-basic-2026-11-27.webp" alt="" loading="lazy"></a>
+            <a href="/pdp/v1/?formula=basic" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/collagen-basic-pouch-2026-12-03.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-collagen-basic-2026-11-27.webp" alt="" loading="lazy"></a>
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
           </div>
           <div class="bs-card__info">
@@ -1223,7 +1223,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var base = { img: img.getAttribute('src'), alt: alt && alt.getAttribute('src') };
     sel.addEventListener('change', function () {
       var ch = sel.value === 'choc';
-      img.setAttribute('src', ch ? base.img.replace('collagen-bone-pouch', 'collagen-chocolate-pouch') : base.img);
+      img.setAttribute('src', ch ? base.img.replace('collagen-bone-pouch-2026-12-02', 'collagen-chocolate-pouch-2026-12-03') : base.img);
       if (alt) alt.setAttribute('src', ch ? base.alt.replace('hover-collagen-bone-', 'hover-collagen-chocolate-') : base.alt);
       card.querySelectorAll('a[href*="formula="]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/formula=[a-z]+/, 'formula=' + (ch ? 'chocolate' : 'bone'))); });
     });

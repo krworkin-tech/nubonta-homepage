@@ -1020,8 +1020,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* card fields (2026-12-02): month changes the price; Collagen formula changes pack shot, hover photo, link and list price; Flavor only with Bone Health */
   var money = function (n) { return '$' + n.toFixed(2); };
-  var COLL = { total: { list: 59, img: 'collagen-total-pouch', alt: 'hover-collagen.webp' }, bone: { list: 49, img: 'collagen-bone-pouch', alt: 'hover-collagen-bone-2026-11-27.webp' },
-               basic: { list: 39, img: 'collagen-basic-pouch', alt: 'hover-collagen-basic-2026-11-27.webp' }, choc: { list: 49, img: 'collagen-chocolate-pouch', alt: 'hover-collagen-chocolate-2026-11-27.webp' } };
+  var COLL = { total: { list: 59, img: 'collagen-total-pouch-2026-12-02', alt: 'hover-collagen.webp' }, bone: { list: 49, img: 'collagen-bone-pouch-2026-12-02', alt: 'hover-collagen-bone-2026-11-27.webp' },
+               basic: { list: 39, img: 'collagen-basic-pouch-2026-12-03', alt: 'hover-collagen-basic-2026-11-27.webp' }, choc: { list: 49, img: 'collagen-chocolate-pouch-2026-12-03', alt: 'hover-collagen-chocolate-2026-11-27.webp' } };
   cards.forEach(function (card) {
     var q = card.querySelector('[data-o="qty"]'); if (!q || q.disabled) return;
     var was = card.querySelector('.bs-card__was'), now = card.querySelector('.bs-card__price');
@@ -1037,7 +1037,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var k = bone && fl.value === 'choc' ? 'choc' : fo.value, d = COLL[k];
         c.list = d.list;
         var img = card.querySelector('.bs-card__img'), alt = card.querySelector('.bs-card__alt');
-        img.setAttribute('src', img.getAttribute('src').replace(/collagen-[a-z]+-pouch/, d.img));
+        img.setAttribute('src', img.getAttribute('src').replace(/collagen-[a-z]+-pouch-[0-9-]+/, d.img));
         if (alt) alt.setAttribute('src', alt.getAttribute('src').replace(/hover-collagen[^/]*\.webp/, d.alt));
         card.querySelectorAll('a[href^="pdp.html"]').forEach(function (a) { a.setAttribute('href', 'pdp.html?formula=' + (k === 'choc' ? 'chocolate' : k)); });
       }
@@ -1239,7 +1239,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <a class="btn btn--dark" href="#">Shop the basics <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div>
               <div class="reasons__products">
-                <a class="reasons__product" href="#"><img src="/v2/shared/media/products/collagen-basic-pouch-2026-12-02.webp" alt="" width="900" height="900" loading="lazy"><strong>Collagen Peptides</strong><span class="t-small muted">Basic Formula</span></a>
+                <a class="reasons__product" href="#"><img src="/v2/shared/media/products/collagen-basic-pouch-2026-12-03.webp" alt="" width="900" height="900" loading="lazy"><strong>Collagen Peptides</strong><span class="t-small muted">Basic Formula</span></a>
                 <a class="reasons__product" href="#"><img src="/v2/shared/media/products/creatine-plus.webp" alt="" width="900" height="900" loading="lazy"><strong>Creatine+</strong><span class="t-small muted">Muscle Support</span></a>
                 <a class="reasons__product" href="#"><img src="/v2/shared/media/products/magnesium.webp" alt="" width="900" height="900" loading="lazy"><strong>Magnesium</strong><span class="t-small muted">Sleep Support</span></a>
               </div>
