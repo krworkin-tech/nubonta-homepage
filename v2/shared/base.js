@@ -216,6 +216,13 @@
    one-time 0 / 5 / 10 % for 1 / 3 / 6 months), Checkout goes nowhere.
    window.NBCart.add({ name, variant, img, list, m, plan, canSub, months }) adds an item from code (the product page uses it). ---- */
 (function () {
+  /* 3 / 6 months show 3 / 6 packs (2026-12-03, tools/make_qty_packs.py) */
+  var PACKS = ['annatrol-2026-12-01', 'collagen-basic-pouch-2026-12-03', 'collagen-bone-pouch-2026-12-02', 'collagen-chocolate-pouch-2026-12-03', 'collagen-total-pouch-2026-12-02', 'creatine-plus', 'd3k2-plus', 'd3k2', 'daily-minerals-2026-12-02', 'magnesium', 'omega3', 'osteofrax'];
+  function packPic(src, m) {
+    src = (src || '').replace(/products\/qty\/([^/]+)-[36](-bag)?\.webp$/, 'products/$1.webp');   /* a card already showing a pack: back to the one-pack picture first */
+    var k = /products\/([^/]+)\.webp$/.exec(src || ''); if (!k || m < 3 || PACKS.indexOf(k[1]) < 0) return src;
+    return src.replace(/products\/([^/]+)\.webp$/, 'products/qty/$1-' + m + '-bag.webp');   /* -bag = trimmed + centred for the bag thumbnail */
+  }
   var KEY = 'nbBag2', FREE = 129, OFF_SUB = { 1: 0.10, 3: 0.15, 6: 0.20 }, OFF_ONE = { 1: 0, 3: 0.05, 6: 0.10 };
   var cur = document.currentScript && document.currentScript.src;
   var BASE = cur && /base\.js/.test(cur) ? cur.replace(/base\.js.*$/, '') : (/\/pdp\//.test(location.pathname) ? '/v2/shared/' : 'shared/');   /* live PDP (/pdp/v1/) inlines base.js: its media lives in /v2/shared/ */   /* .../shared/ (the PDP export inlines base.js: relative) */
@@ -361,7 +368,7 @@
       list.innerHTML = '<ul class="nb-cart__items">' + items.map(function (it, i) {
         var u = priceOf(it), w = wasOf(it);
         return '<li class="nb-cart__item" data-i="' + i + '">' +
-          '<span class="nb-cart__pic"><img src="' + esc(it.img) + '" alt=""></span>' +
+          '<span class="nb-cart__pic"><img src="' + esc(packPic(it.img, it.m)) + '" alt=""></span>' +
           '<div class="nb-cart__info">' +
             '<div class="nb-cart__line"><p class="nb-cart__name">' + esc(it.name) + '</p><button class="nb-cart__remove" type="button" data-c="remove" aria-label="Remove ' + esc(it.name) + '">' + svg('trash') + '</button></div>' +
             (it.variant ? '<p class="nb-cart__muted">' + esc(it.variant) + '</p>' : '') +
@@ -417,13 +424,13 @@
     var now = card.querySelector('.bs-card__price, .bd-card__price'), was = card.querySelector('.bs-card__was, .bd-card__was');
     var num = function (el) { return el ? parseFloat(el.textContent.replace(/[^0-9.]/g, '')) : 0; };
     var price = num(now), wasP = was && !was.hidden ? num(was) : price;
-    var q = card.querySelector('[data-o="qty"]'), one = !!q && (/^o/.test(q.value) || (q.hasAttribute('data-sub') && !document.querySelector('[data-sh-sub]'))),   /* homepage cards sell one-time (like HBC); Shop keeps its switch */ m = q ? parseInt(q.value.replace('o', ''), 10) : 1;   /* o1/o3/o6 = one-time (2026-12-02) */
+    var q = card.querySelector('[data-o="qty"]'), one = card.hasAttribute('data-one') || !!q && (/^o/.test(q.value) || (q.hasAttribute('data-sub') && !document.querySelector('[data-sh-sub]'))),   /* homepage cards sell one-time (like HBC); Shop keeps its switch */ m = q ? parseInt(q.value.replace('o', ''), 10) : 1;   /* o1/o3/o6 = one-time (2026-12-02) */
     var sw = document.querySelector('[data-sh-sub]');
     var canSub = card.hasAttribute('data-sub') || price < wasP - 0.005 || !!(q && (q.querySelector('optgroup') || q.hasAttribute('data-sub')));
     var plan = canSub && !one && !(sw && sw.getAttribute('aria-checked') === 'false') ? 'sub' : 'one';
     var listM = plan === 'sub' ? wasP / m : price / (1 - OFF_ONE[m]) / m;
-    var parts = card.classList.contains('bd-card') ? ['Bundle'] : [];
-    card.querySelectorAll('.sco select').forEach(function (s) {
+    var parts = card.classList.contains('bd-card') ? ['Bundle'] : card.dataset.variant ? [card.dataset.variant] : [];
+    card.querySelectorAll('.sco select, .bd-fl select').forEach(function (s) {   /* .bd-fl = bundle flavor field (2026-12-03) */
       var f = s.closest('.sco__f'); if (s.dataset.o === 'qty' || (f && f.hidden)) return;
       parts.push((s.dataset.o === 'minerals' && card.classList.contains('bd-card') ? 'Daily Minerals: ' : '') + (s.options[s.selectedIndex].dataset.l || s.options[s.selectedIndex].text));   /* data-l = full name (phones show a short one) */   /* bundle flavor = the Daily Minerals one (2026-12-02) */
     });
