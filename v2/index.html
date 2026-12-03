@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared/base.css?v=20261202y">
+<link rel="stylesheet" href="shared/base.css?v=20261203d">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -332,7 +332,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
       <div class="ann__msgs">
         <p class="is-on"><span class="ann__long">Free US shipping on orders over $129</span><span class="ann__short">Free shipping over $129</span></p>
         <p><span class="ann__long">Subscribe &amp; save 10% on every formula</span><span class="ann__short">Subscribe &amp; save 10%</span></p>
-        <p><span class="ann__long">Healthy Bones Co. is now Nubonta. </span><span class="ann__short">We&rsquo;re now Nubonta. </span><a href="/about/"><span class="ann__long">Read the story</span><span class="ann__short">Our story</span></a></p>
+        <p><span class="ann__long">Healthy Bones Co. is now Nubonta&trade;. </span><span class="ann__short">We&rsquo;re now Nubonta&trade;. </span><a href="/about/"><span class="ann__long">Read the story</span><span class="ann__short">Our story</span></a></p>
       </div>
       <button class="ann__btn" type="button" data-ann="next" aria-label="Next announcement"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
     </div>
@@ -393,7 +393,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
     <ul class="msheet__offers" aria-label="Offers">
       <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free US shipping on orders over $129</li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Subscribe &amp; save 10% on every formula</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Healthy Bones Co. is now Nubonta</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Healthy Bones Co. is now Nubonta&trade;</li>
     </ul>
     <div class="msheet__foot">
       <a class="btn btn--ghost" href="#"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Account</a>
@@ -783,7 +783,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
 .bs-add.is-done .is-done-label { display: inline-flex; }
 
 
-.bs-card__info sup { font: 400 0.45em/1 var(--font-sans); vertical-align: 1.1em; margin-left: 0.05em; }
+.bs-card__info sup { font: inherit; font-size: 0.6em; line-height: 0; vertical-align: 0.7em; margin-left: 0.04em; }   /* serif (R) like the blog titles: 0.6em, raised (client 2026-12-03: the 0.45em Inter one looked too small) */
 
 .bs-card__info { margin-top: var(--space-16); display: grid; gap: 0.125rem; }
 .bs-card__info h3 a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out); }
@@ -903,7 +903,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">New</span></div>
           </div>
           <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="#">OsteoFrax<sup>&trade;</sup></a></h3>
+            <h3 class="t-title-sm"><a href="#">OsteoFrax&trade;</a></h3>
             <p class="t-body muted bs-card__facts">OsteoCaf&trade; + Calzbone&reg; &middot; D3/K2 (MenaQ7&reg;) &middot; 120 vegetarian capsules</p>
             <div class="sco"><label class="sco__f sco__f--wide"><span class="sco__l">Quantity</span><span class="sco__box" data-dd-anchor><select data-o="qty"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></span></label></div><div class="bs-card__buy"><p class="bs-card__price">$64.00</p></div>
           </div>
@@ -1285,7 +1285,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       </div>
 
-      <p class="reasons__note muted" data-reveal>Among people who&rsquo;ve made Nubonta part of their day, [X]% report feeling stronger and more mobile within [X] weeks. [X] out of 10 say it&rsquo;s the one routine they&rsquo;ve actually stuck with.</p>
+      <p class="reasons__note muted" data-reveal>Among people who&rsquo;ve made Nubonta&trade; part of their day, [X]% report feeling stronger and more mobile within [X] weeks. [X] out of 10 say it&rsquo;s the one routine they&rsquo;ve actually stuck with.</p>
     </div>
   </div>
 </section>
@@ -2041,9 +2041,9 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="container">
     <div class="about__grid">
       <div class="about__copy">
-        <p class="t-eyebrow muted" data-reveal>About Nubonta</p>
+        <p class="t-eyebrow muted" data-reveal>About Nubonta&trade;</p>
         <h2 class="t-heading-serif" id="about-title" data-reveal>Support the body that carries you through life.</h2>
-        <p class="t-body-lg muted" data-reveal>Nubonta is the new name of Healthy Bones Co. The same formulas and the same standards: research-supported ingredients in highly absorbable forms, made in the USA and third-party tested.</p>
+        <p class="t-body-lg muted" data-reveal>Nubonta&trade; is the new name of Healthy Bones Co. The same formulas and the same standards: research-supported ingredients in highly absorbable forms, made in the USA and third-party tested.</p>
         <a class="btn btn--dark" href="#" data-reveal>About us<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="about__photo" data-reveal="fade">
@@ -2221,7 +2221,7 @@ body:has(#newsletter) { --ft-overlap: 8rem; }
       <div class="nl__body">
         <div class="nl__copy">
           <p class="t-eyebrow">Newsletter</p>
-          <h2 id="nl-title">The Nubonta letter.</h2>
+          <h2 id="nl-title">The Nubonta&trade; letter.</h2>
           <p class="t-body-lg">Our email newsletter: bone health tips, easy recipes and the first word on new formulas, straight to your inbox.</p>
         </div>
         <div class="nl__side">
@@ -2399,7 +2399,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
     <!-- FDA disclaimer: required; restored 2026-11-18 (user asked), centred under the card, 12px legal text -->
     <p class="ft__fda">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
   </div>
-  <div class="ft__bottom"><p>&copy;2027 Nubonta. All Rights Reserved.</p></div>
+  <div class="ft__bottom"><p>&copy;2027 Nubonta&trade;. All Rights Reserved.</p></div>
 </footer>
 
 
