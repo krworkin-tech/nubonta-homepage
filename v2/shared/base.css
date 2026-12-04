@@ -148,7 +148,7 @@ em { font-style: italic; }
 .lockup__bar { width: 1px; height: 1.25rem; background: currentColor; opacity: 0.6; }
 body.theme-c, body.theme-d, body.theme-final { background: var(--color-white); color: var(--color-charcoal); }
 /* final homepage: content is 1320 wide inside 1440 (60px sides), as in the Figma frames */
-@media (min-width: 1440px) { body.theme-final { --page-margin: 3.75rem; } }
+@media (min-width: 768px) { body.theme-final { --page-margin: clamp(2rem, (100vw - 82.5rem) / 2, 3.75rem); } }   /* side margins grow smoothly from 32 to 60 so the content never passes 1320 (was a jump at 1440: 32 -> 60, content 1357 -> 1320) (user 2026-12-04) */
 /* final homepage: no italics anywhere (user decision 2026-10-29) */
 body.theme-final em, body.theme-final i { font-style: normal; }
 /* THE TAGLINE RULE (client 2026-11-23, every page, now and future): "Strengthen the structure" on line 1, "that carries your life." on line 2,
