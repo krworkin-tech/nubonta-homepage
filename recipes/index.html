@@ -572,8 +572,6 @@ document.addEventListener('DOMContentLoaded', function () {
 .bl-card__link:hover .bl-card__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .bl-card__ex { font-size: var(--fs-18); line-height: 1.75rem; color: var(--color-muted-on-light); margin-bottom: var(--space-16); }   /* 18px (user 2026-11-23) */
 .bl-card__ex { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }   /* excerpt 3 lines; 2 under a 3-line title, 4 under a 1-line title: every card about the same height (user 2026-11-24) */
-.bl-card.is-long .bl-card__ex { -webkit-line-clamp: 2; line-clamp: 2; }
-.bl-card.is-short .bl-card__ex { -webkit-line-clamp: 4; line-clamp: 4; }
 /* date above the title, read time as a pill on the photo (user 2026-11-23); pill = the homepage card badge */
 .bl-card__date { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-muted-on-light); margin-bottom: var(--space-8); }
 .bl-card__pill { position: absolute; top: var(--space-12); left: var(--space-12); display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--space-12); border-radius: var(--radius-pill); background: var(--color-copper); color: var(--color-white); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
