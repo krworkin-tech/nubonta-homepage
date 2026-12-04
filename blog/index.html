@@ -565,8 +565,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .bl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-48); }
 .bl-card[hidden] { display: none; }
 .bl-card__link { display: flex; flex-direction: column; text-decoration: none; }
-.bl-card__ph { position: relative; aspect-ratio: 16 / 9;   /* 16:9 = the article cover (user 2026-12-04). Was 4:3: each post has ONE 4:3 cover photo: cards show it whole, the featured post + article cover crop it to 15:8 (subject centred) (user 2026-11-23) */ margin-bottom: var(--space-24); }
-@media (min-width: 1024px) { .bl-card__ph { aspect-ratio: auto; height: 260px; } }   /* desktop (3 per row): thumbnails 260px tall (user 2026-12-04) */
+.bl-card__ph { position: relative; aspect-ratio: 436 / 300;   /* one shape at every size, scales with the card: 300px tall at 1440 (user 2026-12-04; was 16:9 + fixed 260/280/300 on desktop). Was 4:3: each post has ONE 4:3 cover photo: cards show it whole, the featured post + article cover crop it to 15:8 (subject centred) (user 2026-11-23) */ margin-bottom: var(--space-24); }
 .bl-card__cat { font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted-on-light); margin-bottom: var(--space-8); }
 .bl-card__title { font: 400 var(--fs-32)/2.5rem var(--font-serif);   /* 32px (user 2026-11-23) */ margin-bottom: var(--space-12); }
 .bl-card__title .bl-reg { font-size: 0.6em; line-height: 0; vertical-align: 0.7em; margin-left: 0.03em; }   /* serif (R) small and raised (self-review 2026-11-25) */

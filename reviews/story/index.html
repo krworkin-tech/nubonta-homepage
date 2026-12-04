@@ -565,8 +565,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .bl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-48); }
 .bl-card[hidden] { display: none; }
 .bl-card__link { display: flex; flex-direction: column; text-decoration: none; }
-.bl-card__ph { position: relative; aspect-ratio: 16 / 9;   /* 16:9 = the article cover (user 2026-12-04). Was 4:3: each post has ONE 4:3 cover photo: cards show it whole, the featured post + article cover crop it to 15:8 (subject centred) (user 2026-11-23) */ margin-bottom: var(--space-24); }
-@media (min-width: 1024px) { .bl-card__ph { aspect-ratio: auto; height: 260px; } }   /* desktop (3 per row): thumbnails 260px tall (user 2026-12-04) */
+.bl-card__ph { position: relative; aspect-ratio: 436 / 300;   /* one shape at every size, scales with the card: 300px tall at 1440 (user 2026-12-04; was 16:9 + fixed 260/280/300 on desktop). Was 4:3: each post has ONE 4:3 cover photo: cards show it whole, the featured post + article cover crop it to 15:8 (subject centred) (user 2026-11-23) */ margin-bottom: var(--space-24); }
 .bl-card__cat { font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted-on-light); margin-bottom: var(--space-8); }
 .bl-card__title { font: 400 var(--fs-32)/2.5rem var(--font-serif);   /* 32px (user 2026-11-23) */ margin-bottom: var(--space-12); }
 .bl-card__link:hover .bl-card__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -956,8 +955,7 @@ document.addEventListener('click', function (e) {   /* reference number -> open 
 .bph__by { margin-left: calc(var(--space-4) - var(--space-16)); color: var(--color-charcoal); font-weight: 500; }
 .bph__bar { width: 1px; height: 1rem; background: var(--color-stone); }
 .bph__rev { margin-top: 0 !important; text-align: left !important; }
-.bph__hero { aspect-ratio: 16 / 9 !important; margin-top: var(--space-32) !important; display: block !important; }
-@media (min-width: 1024px) { .bph__hero { aspect-ratio: 436 / 260 !important; } }   /* desktop: same shape as the 260px-tall thumbnail at 1440 (436 x 260) (user 2026-12-04) */
+.bph__hero { aspect-ratio: 16 / 9 !important; /* shorter than the thumbnails, 920x518 on desktop (user 2026-12-04; was 436:300) */ margin-top: var(--space-32) !important; display: block !important; }
 .bph__hero::after { display: none !important; }
 .bpe__wrap, .bpe__wrap > * { max-width: none !important; }
 .bpb__body h2, .bpb__body h3, .bpb__body h4, .bph__top h1, .bpe__rel h2, .bl-card__title { text-wrap: balance; }   /* no lone last word in headings (self-review 2026-11-25) */
