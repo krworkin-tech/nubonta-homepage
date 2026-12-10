@@ -759,6 +759,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
 
 .bs__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-48); }
 .bs-card[hidden] { display: none; }
+.bs-card[data-home-hidden] { display: none !important; }   /* 2026-12-10 (user): D3/K2 + D3/K2+ hidden on the homepage (kept in the markup: Shop copies these cards) */
 
 .bs-card__media { position: relative; aspect-ratio: 1 / 1; border-radius: var(--bs-radius); background: var(--bs-paper); overflow: hidden; }
 .bs-card__media > a { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -921,6 +922,18 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Total Body Collagen"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Total Body Collagen</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/v1/?formula=total">Learn more<span class="sr-only"> about Total Body Collagen</span></a></div>
         </li>
+        <li class="bs-card" data-sub data-home-only data-goals="bone prevention" data-reveal>
+          <div class="bs-card__media">
+            <a href="/pdp/v1/?formula=bone" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/collagen-bone-pouch-2026-12-02.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-collagen-bone-2026-11-27.webp" alt="" loading="lazy"></a>
+            <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
+          </div>
+          <div class="bs-card__info">
+            <h3 class="t-title-sm"><a href="/pdp/v1/?formula=bone">Bone Health Collagen</a></h3>
+            <p class="t-body muted bs-card__facts">Bioactive &middot; Total Body &middot; Grass-fed &middot;<br>Bone Health &middot; Clean &middot; Premium</p>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div></div>
+          </div>
+          <div class="bs-ctas"><button class="bs-add" type="button" data-name="Bone Health Collagen"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Bone Health Collagen</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/v1/?formula=bone">Learn more<span class="sr-only"> about Bone Health Collagen</span></a></div>
+        </li>
         <li class="bs-card" data-sub data-goals="bone longevity practitioner" data-reveal>
           <div class="bs-card__media">
             <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/annatrol-2026-12-01.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-annatrol-2026-12-03b.webp" alt="" loading="lazy"></a>
@@ -957,29 +970,17 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Creatine + HMB"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Creatine + HMB</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="#">Learn more<span class="sr-only"> about Creatine + HMB</span></a></div>
         </li>
-        <li class="bs-card is-soldout" data-goals="bone prevention" data-reveal>
+        <li class="bs-card" data-sub data-home-only data-goals="prevention longevity" data-reveal>
           <div class="bs-card__media">
-            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/d3k2.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-d3k2.webp" alt="" loading="lazy"></a>
-            <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--soldout">Sold out</span></div>
-          </div>
-          <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="#">D3/K2</a></h3>
-            <p class="t-body muted bs-card__facts">2,000 IU D3 &middot; K2 as MK-4<br>+ MK-7 &middot; Plus K1</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__price">$29.00</p></div></div>
-          </div>
-          <div class="bs-ctas"><button class="bs-add" type="button" data-name="D3/K2" disabled>Sold out<span class="sr-only"> D3/K2</span></button><a class="bs-more" href="#">Learn more<span class="sr-only"> about D3/K2</span></a></div>
-        </li>
-        <li class="bs-card" data-sub data-goals="bone longevity" data-reveal>
-          <div class="bs-card__media">
-            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/d3k2-plus.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-d3k2-plus.webp" alt="" loading="lazy"></a>
+            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/creatine-2026-12-01.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-creatine-white-2026-12-10.webp" alt="" loading="lazy"></a>
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
           </div>
           <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="#">D3/K2+</a></h3>
-            <p class="t-body muted bs-card__facts">30 capsules</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$34.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$30.60</p></div></div>
+            <h3 class="t-title-sm"><a href="#">Creatine</a></h3>
+            <p class="t-body muted bs-card__facts">5g Creavitalis&reg; &middot; 30 servings &middot; Vegan friendly</p>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$39.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$35.10</p></div></div>
           </div>
-          <div class="bs-ctas"><button class="bs-add" type="button" data-name="D3/K2+"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> D3/K2+</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="#">Learn more<span class="sr-only"> about D3/K2+</span></a></div>
+          <div class="bs-ctas"><button class="bs-add" type="button" data-name="Creatine"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Creatine</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="#">Learn more<span class="sr-only"> about Creatine</span></a></div>
         </li>
         <li class="bs-card" data-sub data-goals="prevention longevity" data-reveal>
           <div class="bs-card__media">
@@ -1005,6 +1006,30 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Omega-3"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Omega-3</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="#">Learn more<span class="sr-only"> about Omega-3</span></a></div>
         </li>
+        <li class="bs-card is-soldout" data-home-hidden data-goals="bone prevention" data-reveal>
+          <div class="bs-card__media">
+            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/d3k2.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-d3k2.webp" alt="" loading="lazy"></a>
+            <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--soldout">Sold out</span></div>
+          </div>
+          <div class="bs-card__info">
+            <h3 class="t-title-sm"><a href="#">D3/K2</a></h3>
+            <p class="t-body muted bs-card__facts">2,000 IU D3 &middot; K2 as MK-4<br>+ MK-7 &middot; Plus K1</p>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__price">$29.00</p></div></div>
+          </div>
+          <div class="bs-ctas"><button class="bs-add" type="button" data-name="D3/K2" disabled>Sold out<span class="sr-only"> D3/K2</span></button><a class="bs-more" href="#">Learn more<span class="sr-only"> about D3/K2</span></a></div>
+        </li>
+        <li class="bs-card" data-sub data-home-hidden data-goals="bone longevity" data-reveal>
+          <div class="bs-card__media">
+            <a href="#" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/d3k2-plus.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-d3k2-plus.webp" alt="" loading="lazy"></a>
+            <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
+          </div>
+          <div class="bs-card__info">
+            <h3 class="t-title-sm"><a href="#">D3/K2+</a></h3>
+            <p class="t-body muted bs-card__facts">30 capsules</p>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$34.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$30.60</p></div></div>
+          </div>
+          <div class="bs-ctas"><button class="bs-add" type="button" data-name="D3/K2+"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> D3/K2+</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="#">Learn more<span class="sr-only"> about D3/K2+</span></a></div>
+        </li>
       </ul>
     </div>
     <p class="sr-only" aria-live="polite" id="bs-live"></p>
@@ -1017,7 +1042,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var g = window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? window.gsap : null;
   var live = document.getElementById('bs-live');
   var panel = document.getElementById('bs-panel');
-  var cards = [].slice.call(root.querySelectorAll('.bs-card'));
+  var cards = [].slice.call(root.querySelectorAll('.bs-card:not([data-home-hidden])'));
 
   /* filter tabs: automatic activation, arrow keys, sliding pill */
   var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
@@ -1575,8 +1600,8 @@ document.addEventListener('DOMContentLoaded', function () {
 /* the tub on a Stone panel (same treatment as Standards) */
 .tc__panel { grid-column: 1 / span 6; position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-stone); isolation: isolate; }
 .tc__panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/v2/shared/media/textures/beige-light.webp") center / cover no-repeat; mix-blend-mode: multiply; opacity: 0.6; }
-.tc__panel video { position: absolute; top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 4 / 5; object-fit: contain; transform: translateX(-50%) scale(1.15);   /* box = the 4:5 frame, so the side fade reaches its edges */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }   /* hides the edge of the video frame on Stone */
+.tc__panel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }   /* 2026-12-10: stock clip (powder into a blender glass), plain fixed crop, glass centred on the first frame (user: no stabilising) (pouch turntable version: _backup-2026-12-10/60-tub-stats-before-powder-video.html) */
+.tc__panel::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; z-index: 1; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--color-charcoal) 70%, transparent), transparent); }   /* soft dark fade from the bottom so the white line reads over the glass */
 .tc__panel .video-toggle { right: var(--space-24); bottom: var(--space-24); }
 
 /* 2 x 2 glass cards: label top, numeral + caption at the bottom */
@@ -1587,6 +1612,8 @@ document.addEventListener('DOMContentLoaded', function () {
 .tc__num { font: 400 var(--fs-96)/0.78 var(--font-serif); letter-spacing: -0.03em; white-space: nowrap; padding-bottom: 0.06em; }
 .tc__num small { font-size: var(--fs-32); letter-spacing: 0; margin-left: 0.08em; color: var(--color-stone); }
 .tc__card .t-body { margin-top: var(--space-16); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; color: var(--muted); }   /* 18px (user 2026-10-30): off the type scale, like the 18px buttons */
+.tc__free { position: absolute; z-index: 2; left: 50%; bottom: var(--space-32); width: max-content; max-width: calc(100% - 10.5rem); transform: translateX(-50%); text-align: center; text-wrap: balance; font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; color: var(--color-white); }   /* 2026-12-10 (user): inside the photo box, bottom centre, on its line with the pause button (side room = 24 + 44 button + 16 on each side); white over the bottom fade */
+@media (max-width: 767px) { .tc__free { bottom: var(--space-16); max-width: calc(100% - 3rem); font-size: var(--fs-16); line-height: 1.5rem; } .tc__panel .video-toggle { top: var(--space-16); right: var(--space-16); bottom: auto; } }   /* phones: the pause button moves to the top-right corner so the line has the bottom to itself */
 
 @media (max-width: 1199px) {
   .tc__title { grid-column: 1 / span 8; }
@@ -1635,10 +1662,11 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
 
     <div class="tc__panel" data-nb-video data-reveal="fade">
-      <video autoplay muted loop playsinline preload="metadata" poster="/v2/shared/media/video/pouch-turntable-poster.webp" aria-label="The Collagen Peptides Total Body pouch turning">
-        <source src="/v2/shared/media/video/pouch-turntable-transparent.webm" type="video/webm">
-        <source src="/v2/shared/media/video/pouch-turntable-on-stone.mp4" type="video/mp4">   <!-- 2026-11-19: user Blender pouch render (5s turntable, ProRes 4444 alpha master in Desktop/3d render pouch/final); tub video files kept -->
+      <video autoplay muted loop playsinline preload="metadata" poster="/v2/shared/media/video/powder-glass-2026-12-10b-poster.webp" aria-label="A scoop of collagen powder being added to a smoothie">
+        <source src="/v2/shared/media/video/powder-glass-2026-12-10b.webm" type="video/webm">
+        <source src="/v2/shared/media/video/powder-glass-2026-12-10b.mp4" type="video/mp4">   <!-- 2026-12-10: Envato stock clip (Desktop/Nubonta/Video/adding-powder-to-smoothie...mov), full 7.7 s clip as it is, 1200x1000 -->
       </video>
+      <p class="tc__free">Free from added sugar, gluten, dairy and GMOs.</p>
       <button class="video-toggle" type="button" aria-label="Pause video"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
     </div>
 
@@ -1646,7 +1674,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <li class="tc__card" data-reveal><p class="tc__label">Per scoop</p><div><p class="tc__num"><span data-count="13">13</span><small>g</small></p><p class="t-body">Bioactive collagen peptides in every scoop.*</p></div></li>
       <li class="tc__card" data-reveal><p class="tc__label">Fortibone&reg;</p><div><p class="tc__num"><span data-count="5">5</span><small>g</small></p><p class="t-body">Per serving, studied for bone health.*</p></div></li>
       <li class="tc__card" data-reveal><p class="tc__label">Fortigel&reg;</p><div><p class="tc__num"><span data-count="5">5</span><small>g</small></p><p class="t-body">Per serving, for joints and connective tissue.*</p></div></li>
-      <li class="tc__card" data-reveal><p class="tc__label">Added sugar</p><div><p class="tc__num"><span data-count="0">0</span><small>g</small></p><p class="t-body">Also free from dairy, gluten and GMOs.</p></div></li>
+      <li class="tc__card" data-reveal><p class="tc__label">Verisol&reg;</p><div><p class="tc__num"><span>2.5</span><small>g</small></p><p class="t-body">Per serving, studied for skin and nails.*</p></div></li>
     </ul>
   </div>
 </section>

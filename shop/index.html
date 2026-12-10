@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .bl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-48); }
 .bl-card[hidden] { display: none; }
 .bl-card__link { display: flex; flex-direction: column; text-decoration: none; }
-.bl-card__ph { position: relative; aspect-ratio: 4 / 3;   /* each post has ONE 4:3 cover photo: cards show it whole, the featured post + article cover crop it to 15:8 (subject centred) (user 2026-11-23) */ margin-bottom: var(--space-24); }
+.bl-card__ph { position: relative; aspect-ratio: 424 / 260;   /* one shape at every size, scales with the card: 424 x 260 = the Figma card (1320 content, 3 columns), images exported at 1272 x 780 (user 2026-12-04; tried 300) (user 2026-12-04; was 16:9 + fixed 260/280/300 on desktop). Was 4:3: each post has ONE 4:3 cover photo: cards show it whole, the featured post + article cover crop it to 15:8 (subject centred) (user 2026-11-23) */ margin-bottom: var(--space-24); }
 .bl-card__cat { font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted-on-light); margin-bottom: var(--space-8); }
 .bl-card__title { font: 400 var(--fs-32)/2.5rem var(--font-serif);   /* 32px (user 2026-11-23) */ margin-bottom: var(--space-12); }
 .bl-card__title .bl-reg { font-size: 0.6em; line-height: 0; vertical-align: 0.7em; margin-left: 0.03em; }   /* serif (R) small and raised (self-review 2026-11-25) */
@@ -573,6 +573,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .bl-card__ex { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }   /* excerpt 3 lines; 2 under a 3-line title, 4 under a 1-line title: every card about the same height (user 2026-11-24) */
 .bl-card.is-long .bl-card__ex { -webkit-line-clamp: 2; line-clamp: 2; }
 .bl-card.is-short .bl-card__ex { -webkit-line-clamp: 4; line-clamp: 4; }
+.bl-card__ex { display: none; }   /* blog cards: title only, no excerpt (user 2026-12-04) */
 /* date above the title, read time as a pill on the photo (user 2026-11-23); pill = the homepage card badge */
 .bl-card__date { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-muted-on-light); margin-bottom: var(--space-8); }
 .bl-card__pill { position: absolute; top: var(--space-12); left: var(--space-12); display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--space-12); border-radius: var(--radius-pill); background: var(--color-copper); color: var(--color-white); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -713,6 +714,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 .bs__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-48); }
 .bs-card[hidden] { display: none; }
+.bs-card[data-home-hidden] { display: none !important; }   /* 2026-12-10 (user): D3/K2 + D3/K2+ hidden on the homepage (kept in the markup: Shop copies these cards) */
 
 .bs-card__media { position: relative; aspect-ratio: 1 / 1; border-radius: var(--bs-radius); background: var(--bs-paper); overflow: hidden; }
 .bs-card__media > a { position: absolute; inset: 0; display: grid; place-items: center; }
