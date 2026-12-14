@@ -1846,6 +1846,8 @@ input:checked + .fc__row { --ring: inset 0 0 0 2px var(--color-charcoal); backgr
   .cmp { max-height: none; }
   .cmp__in { max-height: calc(92vh - 3.5rem); max-height: calc(92dvh - 3.5rem); padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px)); }
 }
+/* phones: the slim bar is fully round like its Buy now button, with an even 8px ring around the button (user 2026-12-14; was 24px corners) */
+@media (max-width: 767px) { .pb-bar { border-radius: var(--radius-pill); padding: var(--space-8) var(--space-8) var(--space-8) var(--space-24); } }
 </style>
 
 <section class="band band--white pb" id="product" aria-labelledby="pb-title" data-buy>
