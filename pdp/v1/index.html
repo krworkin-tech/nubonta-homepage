@@ -1837,6 +1837,15 @@ input:checked + .fc__row { --ring: inset 0 0 0 2px var(--color-charcoal); backgr
 @media (max-width: 767px) { .pb__title + .pb__rating { margin-top: var(--space-8); } }
 /* phones: formula tags 8px under the formula name (user 2026-12-14, was 16) */
 @media (max-width: 767px) { .pb__desc + .pb__ftags { margin-top: 0; } }
+/* fix (user 2026-12-14: on phones the bottom of the sheet could not be reached): "max-height: inherit" on .cmp__in gave a %
+   of a box with no set height, so it never scrolled; the inner box now gets its own height from the screen (dvh = the visible
+   screen on phones, with the browser bars) and scrolls inside */
+.cmp { max-height: none; }
+.cmp__in { max-height: calc(100vh - 2rem - 7rem); max-height: calc(100dvh - 2rem - 7rem); -webkit-overflow-scrolling: touch; }
+@media (max-width: 767px) {
+  .cmp { max-height: none; }
+  .cmp__in { max-height: calc(92vh - 3.5rem); max-height: calc(92dvh - 3.5rem); padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px)); }
+}
 </style>
 
 <section class="band band--white pb" id="product" aria-labelledby="pb-title" data-buy>
