@@ -3986,14 +3986,14 @@ var SOLD_OUT = { 'basic': true, 'unflav': true, 'choc-3': true, 'choc-6': true }
     if (t && t.name === 'h-formula' && t.value === 'bone') setTimeout(function () {
       if (!flavorOut('bone', val('h-flavor', 'unflav'))) return;
       var ok = [].filter.call(document.querySelectorAll('input[name="h-flavor"]'), function (i) { return !flavorOut('bone', i.value); })[0];
-      if (ok) ok.closest('label').click();
+      if (ok) { ok.closest('label').click(); ok.blur(); }
     }, 0);
     setTimeout(apply, 0);
   });
   document.addEventListener('click', function () { setTimeout(apply, 0); });
   document.addEventListener('DOMContentLoaded', function () {
     /* the page opens with the Starter pack (1 month) chosen (user 2026-12-17) */
-    setTimeout(function () { var s = document.querySelector('input[name="h-qty"][value="1"]'); if (s && !s.checked) s.closest('label').click(); apply(); }, 0);
+    setTimeout(function () { var s = document.querySelector('input[name="h-qty"][value="1"]'); if (s && !s.checked) { s.closest('label').click(); s.blur(); } apply();   /* blur: no keyboard focus ring on a pick the page made itself */ }, 0);
   });
 })();
 </script>
