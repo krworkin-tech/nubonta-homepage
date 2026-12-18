@@ -931,6 +931,13 @@ main section.cr-gal .pb__shot.cr-extra { aspect-ratio: 4 / 5; }
   .an-duo4__row p { margin-top: var(--space-8); font-size: var(--fs-16); line-height: 1.5rem; }
   .an-duo4__end { margin-top: var(--space-24); font-size: var(--fs-16); line-height: 1.5rem; }
 }
+
+/* tighter (Kris 2026-12-18): 64 from the story above, title -> first nutrient 48 like "The aging advice..." title -> photo */
+.an-duo4 { margin-top: var(--space-64); }
+.an-duo4__list { margin-top: var(--space-48); }
+.an-duo4__row:first-child { padding-top: 0; }
+.an-duo4__row:last-child { padding-bottom: 0; }
+@media (max-width: 767px) { .an-duo4 { margin-top: var(--space-48); } .an-duo4__list { margin-top: var(--space-32); } }
 </style>
 <section class="cr-hero an-hero" aria-labelledby="cr-t" style="--hero-bg:url('/annatrol-6-reasons/media/hero-bg.webp');--hero-bg-phone:url('/annatrol-6-reasons/media/hero-bg-phone.webp')">
 <div class="cr-hero__pic" role="img" aria-label="A woman holding a jar of Nubonta Annatrol"></div>
