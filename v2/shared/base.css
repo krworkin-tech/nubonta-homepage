@@ -390,3 +390,10 @@ html.nb-cart-open { overflow: hidden; }
 /* TM glyph in serif text (client hot fix 2026-12-03): Nimbus draws a wide TM; this face gives serif text Inter's TM instead
    (only U+2122), at 90% so its top meets the Nimbus capitals. Same latin Inter file Google Fonts already serves the site. */
 @font-face { font-family: "Nubonta TM"; src: url(https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+2122; size-adjust: 90%; }
+
+/* every button with an arrow: the arrow slides 4px right on hover/keyboard focus, same as the About CTA (Kris 2026-12-18); bag/user icons stay still */
+.btn .icon:has(use[href="#i-arrow"]) { transition: transform 0.3s var(--ease-out); }
+.btn:hover .icon:has(use[href="#i-arrow"]), .btn:focus-visible .icon:has(use[href="#i-arrow"]) { transform: translateX(0.25rem); }
+@media (prefers-reduced-motion: reduce) { .btn .icon:has(use[href="#i-arrow"]) { transition: none; } }
+/* newsletter "Subscribe" button: no arrow (Kris 2026-12-18) */
+.nl__btn .icon { display: none; }
