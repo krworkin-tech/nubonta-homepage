@@ -938,6 +938,15 @@ main section.cr-gal .pb__shot.cr-extra { aspect-ratio: 4 / 5; }
 .an-duo4__row:first-child { padding-top: 0; }
 .an-duo4__row:last-child { padding-bottom: 0; }
 @media (max-width: 767px) { .an-duo4 { margin-top: var(--space-48); } .an-duo4__list { margin-top: var(--space-32); } }
+
+/* disclaimers = the blog article's blp-legal look (Kris 2026-12-20): 14/20 grey, headings same 14px but 500 charcoal, 8 between lines, 16 before the 2nd heading */
+main section.cr-legal .cr-legal__h { font: 500 var(--fs-14)/1.25rem var(--font-sans) !important; color: var(--color-charcoal); letter-spacing: 0; }
+main section.cr-legal p { font-size: var(--fs-14); line-height: 1.25rem; }
+main section.cr-legal .cr-legal__h + p, main section.cr-legal p + p { margin-top: var(--space-8); }
+main section.cr-legal p + .cr-legal__h { margin-top: var(--space-16); }
+/* left-aligned like the blog article, References row: title left, + at the far right */
+main section.cr-legal .cr-legal__in { text-align: left; }
+main section.cr-legal .cr-refs summary { justify-content: space-between; }
 </style>
 <section class="cr-hero an-hero" aria-labelledby="cr-t" style="--hero-bg:url('/annatrol-6-reasons/media/hero-bg.webp');--hero-bg-phone:url('/annatrol-6-reasons/media/hero-bg-phone.webp')">
 <div class="cr-hero__pic" role="img" aria-label="A woman holding a jar of Nubonta Annatrol"></div>

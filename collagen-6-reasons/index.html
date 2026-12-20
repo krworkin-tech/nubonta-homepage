@@ -777,6 +777,15 @@ img.cr-rv__av { object-fit: cover; width: 3rem; height: 3rem; }
   main section.cr-gal .pb__shot img.pb__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 }
 main section.cr-gal .pb__shot.cr-extra { aspect-ratio: 4 / 5; }
+
+/* disclaimers = the blog article's blp-legal look (Kris 2026-12-20): 14/20 grey, headings same 14px but 500 charcoal, 8 between lines, 16 before the 2nd heading */
+main section.cr-legal .cr-legal__h { font: 500 var(--fs-14)/1.25rem var(--font-sans) !important; color: var(--color-charcoal); letter-spacing: 0; }
+main section.cr-legal p { font-size: var(--fs-14); line-height: 1.25rem; }
+main section.cr-legal .cr-legal__h + p, main section.cr-legal p + p { margin-top: var(--space-8); }
+main section.cr-legal p + .cr-legal__h { margin-top: var(--space-16); }
+/* left-aligned like the blog article, References row: title left, + at the far right */
+main section.cr-legal .cr-legal__in { text-align: left; }
+main section.cr-legal .cr-refs summary { justify-content: space-between; }
 </style>
 <section class="cr-hero" aria-labelledby="cr-t" style="--hero-bg:url('/collagen-6-reasons/media/hero-bg-full.webp');--hero-bg-phone:url('/collagen-6-reasons/media/hero-bg-full-phone.webp')">
 <div class="cr-hero__pic" role="img" aria-label="Three Nubonta Collagen Peptides pouches on a stone counter in morning light"></div>
