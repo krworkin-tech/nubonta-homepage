@@ -1,10 +1,10 @@
 /* Nubonta shared base: tokens, reset, type roles, layout, buttons, arch + lattice, reveal states.
    Brand rules: see CLAUDE.md. Never hard-code a color or font size here or in sections: use tokens. */
 
-@font-face { font-family: "Nimbus Roman"; src: url("../assets/fonts/NimbusRomNo9L-Reg.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Nimbus Roman"; src: url("../assets/fonts/NimbusRomNo9L-RegIta.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Nimbus Roman"; src: url("../assets/fonts/NimbusRomNo9L-Med.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Nimbus Roman"; src: url("../assets/fonts/NimbusRomNo9L-MedIta.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Nimbus Roman"; src: url("../assets/fonts/NimbusRomNo9L-Reg-2026-12-21.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nimbus Roman"; src: url("../assets/fonts/NimbusRomNo9L-RegIta-2026-12-21.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Nimbus Roman"; src: url("../assets/fonts/NimbusRomNo9L-Med-2026-12-21.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nimbus Roman"; src: url("../assets/fonts/NimbusRomNo9L-MedIta-2026-12-21.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
 
 :root {
   --color-charcoal: #10100F;

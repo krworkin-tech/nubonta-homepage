@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v2/shared/base.css?v=20261203f">
+<link rel="stylesheet" href="/v2/shared/base.css?v=20261221">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -937,14 +937,14 @@ document.addEventListener('DOMContentLoaded', function () {
   .bd-more { height: 2.75rem; }
   .bd-fl { margin-top: var(--space-12); }
 }
-/* price row (user 2026-12-03) = the bestseller cards: left aligned "From" + struck old price + new price; phones: "From" on its own line above the price, centred */
+/* price row (user 2026-12-03) = the bestseller cards: left aligned "From" + struck old price + new price; phones: the same single row (user 2026-12-17) */
 .bd-card__info .bd-card__buy { justify-content: flex-start; column-gap: var(--space-8); }
 .bd-card__amt { justify-content: start; }
 .bd-card__from { color: var(--color-muted-on-light); font: 400 var(--fs-20)/1.75rem var(--font-sans); }   /* same size as the price, grey like the old price (user 2026-12-03) */
 @media (max-width: 767px) {
   .bd-card__from { display: inline; font-size: var(--fs-18); line-height: 1.5rem; }
-  .bd-card__info .bd-card__buy { flex-direction: column; align-items: center; justify-content: center; gap: 0; }
-  .bd-card__amt { justify-content: center; }
+  .bd-card__info .bd-card__buy { flex-wrap: nowrap; justify-content: flex-start; }
+  .bd-card__amt { flex-wrap: nowrap; justify-content: start; column-gap: var(--space-8); }
 }
 
 /* ===== homepage phone rule (19-phone-rules): price + button on one line along a row ===== */
