@@ -1481,6 +1481,10 @@ html.nb-video-2 .o-page-vsl-annatrol .o-video-frame .o-play-info__snd img { posi
    "Make sure your sound is ON" 18/28 on every screen (was 16/24) */
 .o-page-vsl-annatrol.o-f-nubonta .o-hero-vsl-annatrol .o-vsl-press-play + * :is(p, #nb-sp) { font-size: var(--fs-18) !important; line-height: 1.75rem !important; }
 @media (max-width: 767px) { .o-page-vsl-annatrol.o-f-nubonta .o-hero-vsl-annatrol .o-vsl-press-play + * :is(p, #nb-sp) { font-size: var(--fs-16) !important; line-height: 1.5rem !important; } }   /* 16 on phones (Kris) */
+
+/* Top bar = Copper background, all copy white incl. "Must watch:" (Kris 2026-12-21, chosen after the ?bar=copper test) */
+html .o-page-vsl-annatrol.o-f-nubonta .o-topbar--pink { background: var(--color-copper) !important; }
+html .o-page-vsl-annatrol.o-f-nubonta .o-topbar__title, html .o-page-vsl-annatrol.o-f-nubonta .o-topbar__title * { color: var(--color-white) !important; }
 </style>
 <div class="o-page-vsl-annatrol o-f-nubonta">
  	<section class="o-topbar--pink">
