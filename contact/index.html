@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v2/shared/base.css?v=20261221">
+<link rel="stylesheet" href="/v2/shared/base.css?v=20261221b">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -21,7 +21,7 @@ window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/v2/shared/base.js?v=20261203i"></script>
+<script defer src="/v2/shared/base.js?v=20261221"></script>
 <script>document.documentElement.classList.add('nb-preview');</script>
 </head>
 <body class="theme-final theme-v2" id="top">
@@ -850,7 +850,7 @@ input.cf-in.cf-in--ic[aria-invalid="true"] { background: url("data:image/svg+xml
     <div class="cf-field"><label class="cf-label" for="ctc-e-reason">Contact reason<span class="cf-star" aria-hidden="true">*</span></label><select class="cf-in cf-in--select" id="ctc-e-reason" name="reason" required aria-describedby="ctc-e-reason-err"><option value="" disabled selected>Choose a reason</option><option>Order status</option><option>Returns / exchanges</option><option>Help choosing a product</option><option>Product question</option><option>Website question</option><option>Product suggestion</option><option>General question</option></select><p class="cf-err" id="ctc-e-reason-err" hidden><svg class="cf-err__ic" aria-hidden="true"><use href="#ctc-alert"/></svg><span>Choose what your message is about.</span></p></div>
     <div class="cf-field" data-order hidden><label class="cf-label" for="ctc-e-order">Order number <span class="cf-opt">(optional)</span></label><input class="cf-in" id="ctc-e-order" name="order" type="text" autocomplete="off" placeholder="#1001"></div>
     <div class="cf-field"><label class="cf-label" for="ctc-e-msg">Message<span class="cf-star" aria-hidden="true">*</span></label><textarea class="cf-in cf-in--area" id="ctc-e-msg" name="message" rows="5" placeholder="How can we help?" required aria-describedby="ctc-e-msg-err"></textarea><p class="cf-err" id="ctc-e-msg-err" hidden><svg class="cf-err__ic" aria-hidden="true"><use href="#ctc-alert"/></svg><span>Tell us a little about how we can help.</span></p></div>
-    <button class="btn btn--dark cf-send" type="submit">Send message</button>
+    <button class="btn btn--dark cf-send" type="submit">Send message<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </div>
   <div class="cf-done" role="status" tabindex="-1" hidden><svg class="cf-done__ic" aria-hidden="true"><use href="#ctc-ok"/></svg><h2 class="cf-title">Thank you<span data-cf-first></span>. Message received.</h2><p>We&rsquo;ll reply to <strong data-cf-mail></strong> within 48 hours.</p><button class="btn btn--ghost cf-again" type="button">Send another message</button></div>
 </form>
@@ -947,7 +947,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .fqb__br { display: none; }
 .fqb__short { display: none; }   /* desktop keeps "Our team is happy to help."; phones show the shorter one-line copy (user 2026-11-24) */
 @media (max-width: 767px) { .fqb__long { display: none; } .fqb__short { display: inline; } }   /* phones: "Our team is happy to help." on its own line */
-.fqb__contact .btn .icon { margin-left: var(--space-8); }
+.fqb__contact .btn .icon { }
 @media (max-width: 767px) { .fqb__a { padding-right: 0; } .fqb__contact { flex-direction: column; } }
 /* phones (designed at 375px, user 2026-10-30): 48px section spacing, nothing under 14px */
 @media (max-width: 767px) {

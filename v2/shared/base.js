@@ -361,7 +361,7 @@
     if (!n) {
       list.innerHTML = '<div class="nb-cart__empty"><span class="nb-cart__emptyicon">' + svg('bag') + '</span>' +
         '<p class="nb-cart__emptytitle">Your bag is empty.</p><p class="nb-cart__muted">Start with the formulas people take every day.</p>' +
-        '<a class="btn btn--dark" href="' + shopHref() + '">Shop bestsellers</a></div>';
+        '<a class="btn btn--dark" href="' + shopHref() + '">Shop bestsellers<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>';
     } else {
       var names = items.map(function (it) { return it.name; });
       var pairs = PAIRS.map(function (p, k) { return [p, k]; }).filter(function (x) { return names.indexOf(x[0].name) < 0; }).slice(0, 2);

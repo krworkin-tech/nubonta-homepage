@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v2/shared/base.css?v=20261221">
+<link rel="stylesheet" href="/v2/shared/base.css?v=20261221b">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -21,7 +21,7 @@ window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/v2/shared/base.js?v=20261203i"></script>
+<script defer src="/v2/shared/base.js?v=20261221"></script>
 <script>document.documentElement.classList.add('nb-preview');</script>
 </head>
 <body class="theme-final theme-v2" id="top">
@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .bl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-48); }
 .bl-card[hidden] { display: none; }
 .bl-card__link { display: flex; flex-direction: column; text-decoration: none; }
-.bl-card__ph { position: relative; aspect-ratio: 4 / 3;   /* each post has ONE 4:3 cover photo: cards show it whole, the featured post + article cover crop it to 15:8 (subject centred) (user 2026-11-23) */ margin-bottom: var(--space-24); }
+.bl-card__ph { position: relative; aspect-ratio: 424 / 260;   /* one shape at every size, scales with the card: 424 x 260 = the Figma card (1320 content, 3 columns), images exported at 1272 x 780 (user 2026-12-04; tried 300) (user 2026-12-04; was 16:9 + fixed 260/280/300 on desktop). Was 4:3: each post has ONE 4:3 cover photo: cards show it whole, the featured post + article cover crop it to 15:8 (subject centred) (user 2026-11-23) */ margin-bottom: var(--space-24); }
 .bl-card__cat { font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted-on-light); margin-bottom: var(--space-8); }
 .bl-card__title { font: 400 var(--fs-32)/2.5rem var(--font-serif);   /* 32px (user 2026-11-23) */ margin-bottom: var(--space-12); }
 .bl-card__title .bl-reg { font-size: 0.6em; line-height: 0; vertical-align: 0.7em; margin-left: 0.03em; }   /* serif (R) small and raised (self-review 2026-11-25) */
@@ -573,6 +573,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .bl-card__ex { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }   /* excerpt 3 lines; 2 under a 3-line title, 4 under a 1-line title: every card about the same height (user 2026-11-24) */
 .bl-card.is-long .bl-card__ex { -webkit-line-clamp: 2; line-clamp: 2; }
 .bl-card.is-short .bl-card__ex { -webkit-line-clamp: 4; line-clamp: 4; }
+.bl-card__ex { display: none; }   /* blog cards: title only, no excerpt (user 2026-12-04) */
 /* date above the title, read time as a pill on the photo (user 2026-11-23); pill = the homepage card badge */
 .bl-card__date { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-muted-on-light); margin-bottom: var(--space-8); }
 .bl-card__pill { position: absolute; top: var(--space-12); left: var(--space-12); display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--space-12); border-radius: var(--radius-pill); background: var(--color-copper); color: var(--color-white); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -834,7 +835,7 @@ html[data-blog-v="1"] .fq2.fqp { padding-top: var(--space-64); }
 @keyframes fqb-in { from { opacity: 0; transform: translateY(-0.5rem); } }
 .fqb__contact { display: flex; justify-content: center; align-items: center; gap: var(--space-24); margin-top: var(--space-64); }
 .fqb__contact p { color: var(--color-muted-on-light); }
-.fqb__contact .btn .icon { margin-left: var(--space-8); }
+.fqb__contact .btn .icon { }
 /* answers: HBC's own paragraphs and lists */
 .fqb__a > * + * { margin-top: var(--space-12); }
 .fqb__a ul, .fqb__a ol { display: grid; gap: var(--space-8); padding-left: var(--space-24); }

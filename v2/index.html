@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared/base.css?v=20261221">
+<link rel="stylesheet" href="shared/base.css?v=20261221b">
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
 /* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
@@ -21,7 +21,7 @@ window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="shared/base.js?v=20261203i"></script>
+<script defer src="shared/base.js?v=20261221"></script>
 <script>document.documentElement.classList.add('nb-preview');</script>
 </head>
 <body class="theme-final theme-v2" id="top">
@@ -615,8 +615,8 @@ document.addEventListener('DOMContentLoaded', function () {
 .hero2 .hero2__title em { font-style: italic; color: var(--color-copper); }   /* .hero2 prefix: beats the site-wide "no italics" rule (body.theme-final em) */   /* the tagline rule (client 2026-11-20): "life" always italic; Copper as in the Figma design */
 .hero2__sub { margin-top: var(--space-8); font: 400 var(--fs-24)/2rem var(--font-sans); color: var(--color-stone); }
 .hero2__ctas { display: flex; flex-wrap: wrap; gap: var(--space-24); margin-top: var(--space-48); }
-.hero2__ctas .btn { min-height: 4rem; padding-inline: var(--space-32); font-size: var(--fs-20); line-height: 1.5rem; }
-.hero2__ctas .icon { margin-left: var(--space-8); }
+.hero2__ctas .btn { }
+.hero2__ctas .icon { }
 .hero2__act { display: grid; width: max-content; }
 @media (min-width: 1024px) { .hero2__act .hero2__icons { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr; gap: 0; justify-items: center; } }   /* 4 equal columns: the icons are centred under the buttons (label widths differ a lot) */   /* buttons + icons share one width (user 2026-11-27: the icons sat right of the buttons) */
 .hero2__icons { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 2.5rem; }   /* 40px under the buttons, spread across exactly the buttons' width (was 21px in, Figma) */
@@ -649,7 +649,7 @@ document.addEventListener('DOMContentLoaded', function () {
   .hero2__sub { font-size: var(--fs-18); line-height: 1.625rem; }   /* 18px (user 2026-11-23, was 16) */
   .hero2__rating { gap: var(--space-8); font-size: var(--fs-14); white-space: nowrap; } .hero2__rating img { width: 5.75rem; }   /* one line at 375 */
   .hero2__ctas { flex-direction: column; align-self: stretch; gap: var(--space-16); }
-  .hero2__ctas .btn { width: 100%; min-height: 3.5rem; font-size: var(--fs-16); }
+  .hero2__ctas .btn { width: 100%; }
   .hero2__icons { gap: var(--space-8); }
   .hero2__icons li > img:first-child { width: 2.75rem; height: 2.75rem; }
   .hero2__icons .lbl { height: 1.25rem; }
@@ -675,8 +675,8 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
     <div class="hero2__act">
     <div class="hero2__ctas h2-in">
-      <a class="btn btn--light" href="#bestsellers">Shop bestsellers<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--ghost" href="#reasons-title">Find your path</a>
+      <a class="btn btn--light btn--lg" href="#bestsellers">Shop bestsellers<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost btn--lg" href="#reasons-title">Find your path</a>
     </div>
     <ul class="hero2__icons h2-in" aria-label="Our standards">
       <li><img src="shared/media/hero/hero3-icon-1.svg" alt="" width="56" height="56"><img class="lbl" src="shared/media/hero/hero3-label-1.svg" alt="Science-backed ingredients" width="104" height="25"></li>
@@ -1134,7 +1134,7 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 .reasons__copy { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; row-gap: var(--space-32); }
 .reasons__copy h3 { font: 400 var(--fs-32)/2.25rem var(--font-serif); margin-bottom: var(--space-8); }
-.reasons__copy .btn .icon { margin-left: var(--space-8); }   /* CTA is a dark pill button, not an underlined link (user 2026-10-30) */
+.reasons__copy .btn .icon { }   /* CTA is a dark pill button, not an underlined link (user 2026-10-30) */
 
 .reasons__products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-8); }
 .reasons__product {
@@ -1206,7 +1206,7 @@ document.addEventListener('DOMContentLoaded', function () {
   .reasons__copy { display: contents; }
   .reasons__copy > div { order: 1; }
   .reasons__products { order: 2; }
-  .reasons__copy > .btn { order: 3; width: 100%; }
+  .reasons__copy > .btn { order: 3; width: 100%; align-self: start; }   /* keep the button at its own 56px (the grid row stretched it to 57.3) */
   .reasons__note { font-size: var(--fs-16); line-height: 1.5rem; }
 }
 </style>
@@ -1595,7 +1595,7 @@ document.addEventListener('DOMContentLoaded', function () {
 @media (max-width: 767px) { .tc__title .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; } }
 .tc__side { grid-column: 9 / -1; display: grid; justify-items: start; row-gap: var(--space-24); }
 .tc__side p { color: color-mix(in srgb, var(--color-white) 86%, transparent); }
-.tc__side .btn .icon { margin-left: var(--space-8); }
+.tc__side .btn .icon { }
 
 /* the tub on a Stone panel (same treatment as Standards) */
 .tc__panel { grid-column: 1 / span 6; position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-stone); isolation: isolate; }
@@ -2092,7 +2092,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .about__copy { display: grid; justify-items: start; row-gap: var(--space-24); max-width: 32rem; }
 .about__copy .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; margin-bottom: calc(var(--space-12) * -1); }   /* row gap 24 - 12 = 12px eyebrow -> title like every section head (user 2026-12-01; was 16) */
 .about__copy .btn { margin-top: var(--space-16); }
-.about__copy .btn .icon { margin-left: var(--space-8); transition: transform 0.3s var(--ease-out); }
+.about__copy .btn .icon { transition: transform 0.3s var(--ease-out); }
 .about__copy .btn:hover .icon { transform: translateX(0.25rem); }
 .about__photo { position: relative; aspect-ratio: 5 / 4; border-radius: var(--radius-lg); overflow: hidden; }
 .about__photo img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: center 30%; }
@@ -2161,7 +2161,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .fqb__br { display: none; }
 .fqb__short { display: none; }   /* desktop keeps "Our team is happy to help."; phones show the shorter one-line copy (user 2026-11-24) */
 @media (max-width: 767px) { .fqb__long { display: none; } .fqb__short { display: inline; } }   /* phones: "Our team is happy to help." on its own line */
-.fqb__contact .btn .icon { margin-left: var(--space-8); }
+.fqb__contact .btn .icon { }
 @media (max-width: 767px) { .fqb__a { padding-right: 0; } .fqb__contact { flex-direction: column; } }
 /* phones (designed at 375px, user 2026-10-30): 48px section spacing, nothing under 14px */
 @media (max-width: 767px) {

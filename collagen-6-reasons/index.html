@@ -171,11 +171,27 @@ body.theme-final em, body.theme-final i { font-style: normal; }
    "life" always italic. Mark it up as <… class="tagline"><span>Strengthen the structure</span> <span>that carries your <em>life.</em></span></…> */
 body.theme-final .tagline > span { display: block; white-space: nowrap; }
 body.theme-final .tagline em { font-style: italic; }
-.btn--sm { min-height: 2.75rem; padding: 0 var(--space-16); font-size: var(--fs-14); }
-/* big CTAs at 18px on desktop/tablet, v1 and v2 (user 2026-10-30); phones keep 16px in their 56px full-width pills */
-@media (min-width: 768px) { .btn:not(.btn--sm) { min-height: 3.5rem; padding-inline: var(--space-32); font-size: calc(var(--fs-16) + 0.125rem); } }   /* 56px tall, 32px sides (user 2026-10-30) */
-/* phones: every button full width and taller, 56px (user 2026-10-30) */
-@media (max-width: 767px) { .btn { width: 100%; min-height: 3.5rem; } }
+/* ---------- BUTTON SYSTEM (user 2026-12-21): every page, now and in future ----------
+   SIZES (one class decides; sections never set their own button height / padding / font size):
+     .btn--sm  Small   44px tall, 16px text, 20px sides                  (inside cards, compact rows, product chips)
+     .btn      Medium  56px tall, 18px text, 32px sides; phones 16px text (the default: section CTAs, forms, page ends)
+     .btn--lg  Large   64px tall, 20px text, 40px sides; phones 56px, 18px (heroes and the main action at the top of a page)
+     Phones: Medium and Large go full width; Small keeps its own width.
+   VARIANTS:
+     Primary   .btn--dark (black, on light) / .btn--light (white, on dark bands): ALWAYS ends with the arrow
+               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+     Secondary .btn--ghost (outline): NEVER an arrow.
+   COPY: sentence case on every CTA (only the first letter capital; names with (R) / TM keep theirs), never all caps unless asked.
+   SPECIAL, outside this system (keep as they are): Add to bag / Add bundle / Learn more on product cards (.bs-add, .bd-add, .bs-more),
+     the PDP Buy now buttons (.pb__add, slim bar), bag Checkout, newsletter Subscribe (no arrow), phone-menu Account / Bag, carousel arrows. */
+.btn { gap: var(--space-8); min-height: 3.5rem; padding: 0 var(--space-32); font-size: var(--fs-18, 1.125rem); }
+.btn--sm { min-height: 2.75rem; padding: 0 1.25rem; font-size: var(--fs-16); }
+.btn--lg { min-height: 4rem; padding: 0 var(--space-40, 2.5rem); font-size: var(--fs-20); }
+@media (max-width: 767px) {
+  .btn { width: 100%; padding-inline: var(--space-24); font-size: var(--fs-16); }
+  .btn--lg { min-height: 3.5rem; font-size: var(--fs-18, 1.125rem); }
+  .btn--sm { width: auto; min-height: 2.75rem; padding-inline: 1.25rem; }
+}
 
 /* ---------- arch (from the "n" monogram) + lattice ---------- */
 .arch { position: relative; width: var(--arch-w, 15rem); aspect-ratio: 3 / 4; margin-inline: auto; }
@@ -493,7 +509,7 @@ window.NB_SV = 2;</script>
 .cr-item__img { flex: none; display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 0.5rem; background: #F3F0ED; }
 .cr-item__img img { width: auto; height: 3.875rem; }   /* all 3 pouches trimmed and shown at the same height */
 .cr-item__name { flex: 1; }
-.cr-buy.btn { margin-top: var(--space-32); width: 100%; height: 4rem; gap: var(--space-8); font-size: var(--fs-20); font-weight: 500; }
+.cr-buy.btn { margin-top: var(--space-32); width: 100%; }   /* size = .btn--lg (button system 2026-12-21) */
 .cr-buy.btn .icon { width: 1.125rem; height: 1.125rem; }
 
 /* the 6 reasons: photo + copy, sides alternate down the page; 96px between reasons, 64px photo to copy */
@@ -581,7 +597,6 @@ window.NB_SV = 2;</script>
   .cr-item__slide { gap: var(--space-12); }
   .cr-item__img { width: 4rem; height: 4rem; }
   .cr-item__img img { height: 3.125rem; }
-  .cr-buy.btn { height: 3.5rem; font-size: var(--fs-18); }
   .cr-reasons { padding-top: var(--space-48); }
   .cr-reason { row-gap: var(--space-24); }
   .cr-reason + .cr-reason { margin-top: var(--space-48); }
@@ -801,7 +816,7 @@ main section.cr-legal .cr-refs summary { justify-content: space-between; }
 <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Benefits start at 1 month and get better with 3+ months*</li>
 <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One simple scoop each day</li></ul>
 <div class="cr-item"><div class="cr-item__slide is-on"><span class="cr-item__img"><img src="/collagen-6-reasons/media/hero-thumb-total.webp" alt="" width="50" height="62"></span><span class="cr-item__name">Total Body Formula – Collagen Peptides</span><span class="cr-item__price">From $53.10</span></div></div>
-<a class="btn btn--light cr-buy" href="#product">Buy now<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="btn btn--light btn--lg cr-buy" href="#product">Buy now<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div></div></section>
 <!-- ===== section: 21-press.html ===== -->
 <!-- Section: as seen in. The press logos from the healthybonesco.com footer (white SVGs, shown in Charcoal on White here),
@@ -848,7 +863,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
 <article class="cr-reason"><div class="cr-reason__pic" data-reveal="fade"><img src="/collagen-6-reasons/media/reason-5.webp" srcset="/collagen-6-reasons/media/reason-5.webp 660w" sizes="(min-width: 1024px) 40rem, 100vw" alt="A woman reading research at her laptop" width="660" height="500" loading="lazy"></div>
 <div class="cr-reason__copy" data-reveal><p class="cr-tag">Reason 5</p><h2 class="cr-reason__t">Backed by Science, Not Hype</h2><div class="cr-reason__body"><p>Our formula is supported by published human studies on all four peptides, with gold-standard trials showing benefits for bone density, skin, joint comfort, and connective tissue strength.</p><p>Nubonta™ Collagen Peptides is:</p><ul class="cr-list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Grass Fed &amp; Pasture Raised</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Non-GMO</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>No Sugar, No Fillers</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Lab Tested for Purity &amp; Potency</span></li></ul></div></div></article>
 <article class="cr-reason cr-reason--flip"><div class="cr-reason__pic" data-reveal="fade"><img src="/collagen-6-reasons/media/reason-6.webp" srcset="/collagen-6-reasons/media/reason-6-700.webp 700w, /collagen-6-reasons/media/reason-6.webp 1320w" sizes="(min-width: 1024px) 40rem, 100vw" alt="A group of smiling women in their 60s and 70s" width="1320" height="1000" loading="lazy"></div>
-<div class="cr-reason__copy" data-reveal><p class="cr-tag">Reason 6</p><h2 class="cr-reason__t">Loved by Our Community</h2><div class="cr-reason__body"><p>Thousands of women and men in their 50s, 60s, 70s and beyond trust Nubonta™ Collagen Peptides as part of their bone health plan.</p></div><a class="btn btn--dark cr-reason__btn" href="#product">Get Collagen Peptides<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
+<div class="cr-reason__copy" data-reveal><p class="cr-tag">Reason 6</p><h2 class="cr-reason__t">Loved by Our Community</h2><div class="cr-reason__body"><p>Thousands of women and men in their 50s, 60s, 70s and beyond trust Nubonta™ Collagen Peptides as part of their bone health plan.</p></div><a class="btn btn--dark cr-reason__btn" href="#product">Get collagen peptides<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 </div></section>
 <!-- ===== section: 20-pdp-buy.html ===== -->
 <!-- PDP v1 buy section (2026-11-18, pushed live): pouch only, generated by pdp-cta/cta_build.py (edit there, then run it and build.py).
@@ -2769,7 +2784,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
     if (!n) {
       list.innerHTML = '<div class="nb-cart__empty"><span class="nb-cart__emptyicon">' + svg('bag') + '</span>' +
         '<p class="nb-cart__emptytitle">Your bag is empty.</p><p class="nb-cart__muted">Start with the formulas people take every day.</p>' +
-        '<a class="btn btn--dark" href="' + shopHref() + '">Shop bestsellers</a></div>';
+        '<a class="btn btn--dark" href="' + shopHref() + '">Shop bestsellers<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>';
     } else {
       var names = items.map(function (it) { return it.name; });
       var pairs = PAIRS.map(function (p, k) { return [p, k]; }).filter(function (x) { return names.indexOf(x[0].name) < 0; }).slice(0, 2);
