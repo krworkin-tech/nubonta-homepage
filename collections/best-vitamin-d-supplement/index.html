@@ -1030,7 +1030,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
    guide text = the blog article grid (920px), FAQ = homepage FAQ, centred title included, disclaimers = .blp-legal */
 .seo { --line: color-mix(in srgb, var(--color-charcoal) 15%, transparent); --bl-paper: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); }
 main .bl-top2.seo-top { padding-top: var(--space-64); }
-.seo-top .bl-top2__lead { max-width: 57.5rem; font-size: var(--fs-18); line-height: 1.75rem; text-wrap: pretty; }   /* long intro: 18px, not 20 like the short ones; 4 rows (Kris 2026-12-22) */
+.seo-top .bl-top2__lead { max-width: none; font-size: var(--fs-18); line-height: 1.75rem; text-wrap: pretty; }   /* long intro: 18px, not 20 like the short ones; full width, as long as the line under it: no max-width cuts (Tomislav 2026-12-22) */
 @media (max-width: 767px) { .seo-top .bl-top2__lead { font-size: var(--fs-16); line-height: 1.625rem; } }
 
 /* products */
@@ -1075,7 +1075,7 @@ main .bl-top2.seo-top { padding-top: var(--space-64); }
   .seo-one__main { border-radius: var(--radius-card); }
   .seo-one__t { font-size: var(--fs-48); line-height: 3.25rem; }   /* = the product page title. Hierarchy (Kris 2026-12-22): title 16 price 24 text 48 button */
   .seo-one__buy { margin-top: var(--space-16); }
-  .seo-one__x { margin-top: var(--space-24); text-wrap: balance; }   /* 18px (Kris 2026-12-22) */
+  .seo-one__x { margin-top: var(--space-24); }   /* 18px (Kris 2026-12-22) */
   .seo-one .btn { margin-top: var(--space-48); }
 }
 
@@ -1098,8 +1098,8 @@ main .bl-top2.seo-top { padding-top: var(--space-64); }
 .seo-text, .seo .blp-legal, .seo-faq .fqb__list { max-width: 57.5rem; margin-inline: auto; }
 .seo-guide { padding-block: var(--space-96) var(--space-48); }
 .seo-text { font: 400 var(--fs-18)/1.875rem var(--font-sans); }
-.seo-text h2 { font: 400 var(--fs-40)/3rem var(--font-serif); letter-spacing: -0.005em; margin: var(--space-48) 0 var(--space-12); text-wrap: balance; }
-.seo-text h3 { font: 400 var(--fs-28, 1.75rem)/2.25rem var(--font-serif); margin: var(--space-24) 0 var(--space-8); text-wrap: balance; }
+.seo-text h2 { font: 400 var(--fs-40)/3rem var(--font-serif); letter-spacing: -0.005em; margin: var(--space-48) 0 var(--space-12); text-wrap: pretty; }
+.seo-text h3 { font: 400 var(--fs-28, 1.75rem)/2.25rem var(--font-serif); margin: var(--space-24) 0 var(--space-8); text-wrap: pretty; }
 .seo-text p { margin-bottom: var(--space-16); text-wrap: pretty; }
 .seo-text ul { list-style: disc; padding-left: var(--space-24); margin: var(--space-16) 0; }
 .seo-text li { padding-left: var(--space-4, 0.25rem); margin-bottom: var(--space-8); text-wrap: pretty; }
