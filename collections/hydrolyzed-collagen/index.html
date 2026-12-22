@@ -1030,7 +1030,8 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
    guide text = the blog article grid (920px), FAQ = homepage FAQ, centred title included, disclaimers = .blp-legal */
 .seo { --line: color-mix(in srgb, var(--color-charcoal) 15%, transparent); --bl-paper: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); }
 main .bl-top2.seo-top { padding-top: var(--space-64); }
-.seo-top .bl-top2__lead { max-width: 64.375rem; text-wrap: pretty; }   /* 1030px grid: 4 rows on the Vitamin D page (Kris 2026-12-22) */
+.seo-top .bl-top2__lead { max-width: 57.5rem; font-size: var(--fs-18); line-height: 1.75rem; text-wrap: pretty; }   /* long intro: 18px, not 20 like the short ones; 4 rows (Kris 2026-12-22) */
+@media (max-width: 767px) { .seo-top .bl-top2__lead { font-size: var(--fs-16); line-height: 1.625rem; } }
 
 /* products */
 .seo-shop { scroll-margin-top: 4rem; }   /* "Shop now" jump lands below the sticky menu */
@@ -1148,6 +1149,30 @@ main .bl-top2.seo-top { padding-top: var(--space-64); }
   .seo .blp-legal { margin-top: var(--space-40); }
   .seo-faq { padding-block: var(--space-32) var(--space-48); }
   .seo-faq .fqb__head { margin-bottom: var(--space-32); }
+}
+
+/* FIT IN ONE SCREEN (Kris 2026-12-22: "the button is barely visible above the fold, on laptops it disappears"; "fit it all inside").
+   The photo follows the screen height: --top = where the block starts + 24px below it; / 1.2 because the small photos under it take about a fifth. */
+@media (min-width: 1024px) {
+  .seo-one { --top: 30.125rem; grid-template-columns: minmax(0, clamp(18rem, (100svh - var(--top)) / 1.2, 33.6rem)) minmax(0, 32.375rem); }
+}
+@media (min-width: 1024px) and (max-height: 1100px) {
+  .seo:has(.seo-one) .bl-top2.seo-top { padding-top: var(--space-32); }
+  .seo:has(.seo-one) .bl-top2__lead { margin-top: var(--space-12); }
+  .seo:has(.seo-one) .bl-top2__rule { margin-top: var(--space-24); }
+  .seo-shop:has(.seo-one) { padding-top: var(--space-24); }
+  .seo-one { --top: 25.8125rem; }
+}
+@media (min-width: 1024px) and (max-height: 767px) {   /* small laptops: 1366 x 768 and 1536 x 864 screens */
+  .seo:has(.seo-one) .bl-top2.seo-top { padding-top: var(--space-24); }
+  .seo:has(.seo-one) .bl-top2__title { font-size: var(--fs-48); line-height: 3.25rem; }
+  .seo .seo-top .bl-top2__lead { font-size: var(--fs-16); line-height: 1.5rem; }   /* the same on all three pages */
+  .seo:has(.seo-one) .bl-top2__rule { margin-top: var(--space-16); }
+  .seo-one { --top: 21.75rem; align-items: start; }
+  .seo-one__t { font-size: var(--fs-40); line-height: 2.75rem; }
+  .seo-one__buy { margin-top: var(--space-8); }
+  .seo-one__x { margin-top: var(--space-12); font-size: var(--fs-16); line-height: 1.5rem; }
+  .seo-one .btn { margin-top: var(--space-24); }
 }
 </style>
 <main id="main" class="seo">
