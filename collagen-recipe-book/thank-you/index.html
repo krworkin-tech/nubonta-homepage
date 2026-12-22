@@ -591,6 +591,10 @@ input.cf-in.cf-in--ic[aria-invalid="true"] { background: url("data:image/svg+xml
 .rb .cf-body, .rb__btns { grid-template-columns: minmax(0, 1fr); }   /* a long button label can't push the fields past the card */
 .rb__btns { display: grid; gap: var(--space-12); }
 
+/* Kris's PDF icon (2026-12-22, his marked screenshot): hangs over the book's bottom right corner; follows the photo's own maths.
+   In the photo: book's right edge at --x + 7.13% of --w, its bottom edge 80.2% down. Icon's centre = 7.49% / 78.5% */
+.rb__pdf { --pdf: max(1.75rem, var(--w) * 0.0165); position: absolute; width: var(--pdf); height: auto; pointer-events: none; filter: drop-shadow(0 4px 8px rgb(0 0 0 / .45));
+  left: calc(var(--x) + var(--w) * 0.0749 - var(--pdf) * 0.5); top: calc(max(100% - var(--h), 50% - var(--h) * 0.5246) + var(--h) * 0.785 - var(--pdf) * 0.615); }
 @media (min-width: 1024px) { .rb__stage { display: none; } .rb__grid { max-width: none; margin: 0; padding: 0 0 0 calc(100cqw - var(--x) - var(--w) * 0.0713); grid-template-columns: var(--card); } }
 @media (min-width: 1024px) and (max-width: 1279px) { .rb { --card: 28rem; --gap: 4rem; } }
 @media (max-width: 1023px) {
@@ -615,6 +619,7 @@ input.cf-in.cf-in--ic[aria-invalid="true"] { background: url("data:image/svg+xml
 <div class="rb__btns"><a class="btn btn--dark" href="/collagen-recipe-book/nubonta-collagen-recipe-guide.pdf" download="Nubonta Collagen Recipe Guide.pdf">Download recipes eBook<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="btn btn--ghost" href="/pdp/v1/?formula=total">Get premium collagen peptides</a></div></div>
 <div class="rb__stage" role="img" aria-label="The Nubonta Collagen Recipe Guide on a slate counter"></div>
+    <img class="rb__pdf" src="/collagen-recipe-book/pdf-icon.webp?v=2" width="195" height="240" alt="PDF">
 </div></section>
 </main>
 <!-- ===== section: 900-footer.html ===== -->
