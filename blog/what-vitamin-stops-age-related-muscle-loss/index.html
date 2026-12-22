@@ -1075,6 +1075,7 @@ document.addEventListener('DOMContentLoaded', function () {
   .sbp-side > .sbp-box:not(.sbp-prod) { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
+  .sbp-head .bph__hero { border-radius: var(--radius-md); }   /* 16px on phones, was 32 (Kris 2026-12-22) */
   .sbp-grid { row-gap: var(--space-48); }
   .sbp-side { grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }   /* phones: products one under another (Kris tried two in a row 2026-12-22, went back) */
   .sbp-banner { margin: var(--space-32) 0; border-radius: var(--radius-card); }
