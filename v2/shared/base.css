@@ -413,3 +413,10 @@ html.nb-cart-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .btn .icon:has(use[href="#i-arrow"]) { transition: none; } }
 /* newsletter "Subscribe" button: no arrow (Kris 2026-12-18) */
 .nl__btn .icon { display: none; }
+
+/* black buttons: hover is a clearly lighter black (white text 11.3:1), and the keyboard ring is always visible on light pages.
+   One place for every black button, so page styles do not need their own (Kris 2026-12-23) */
+:root { --color-charcoal-hover: #3A3B38; }
+.btn.btn--dark:not(:disabled):hover, .bs-add:not(:disabled):hover, .bd-add:not(:disabled):hover,
+.nb-cart .nb-cart__add:not(:disabled, .nb-cart__pair *):hover, .nb-cart .nb-cart__plus:not(:disabled):hover { background: var(--color-charcoal-hover); }
+.btn--dark:focus-visible, .bs-add:focus-visible, .bd-add:focus-visible { outline-color: var(--focus, var(--color-charcoal)); }

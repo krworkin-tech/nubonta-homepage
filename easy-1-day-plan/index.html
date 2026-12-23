@@ -142,6 +142,12 @@ em { font-style: italic; }
 .btn--light:hover { background: var(--color-stone); }
 .btn--dark { background: var(--color-charcoal); color: var(--color-white); }
 .btn--dark:hover { background: var(--color-graphite); }
+/* black buttons: hover is a clearly lighter black (white text 11.3:1), and the keyboard ring is always visible on light pages.
+   One place for every black button, so page styles do not need their own (Kris 2026-12-23) */
+:root { --color-charcoal-hover: #3A3B38; }
+.btn.btn--dark:not(:disabled):hover, .bs-add:not(:disabled):hover, .bd-add:not(:disabled):hover,
+.nb-cart .nb-cart__add:not(:disabled, .nb-cart__pair *):hover, .nb-cart .nb-cart__plus:not(:disabled):hover { background: var(--color-charcoal-hover); }
+.btn--dark:focus-visible, .bs-add:focus-visible, .bd-add:focus-visible { outline-color: var(--focus, var(--color-charcoal)); }
 .btn--ghost { border: 1px solid currentColor; color: inherit; }
 .btn--ghost:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 .link-arrow { display: inline-flex; align-items: center; gap: var(--space-8); font: 500 var(--fs-16)/1.5rem var(--font-sans); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: var(--space-4); }
@@ -1181,7 +1187,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .ed-rows .d { font: 400 var(--fs-18)/1.5625rem var(--font-sans); color: var(--color-charcoal); white-space: nowrap; }
 /* product buttons */
 .ed .ed-rows .ed-pill { flex: 0 0 auto; width: auto; min-width: 0; background: var(--color-charcoal); color: var(--color-white); }
-.ed .ed-rows .ed-pill:hover, .ed .ed-rows .ed-pill:focus-visible { background: var(--color-graphite); }
+.ed .ed-rows .ed-pill:hover, .ed .ed-rows .ed-pill:focus-visible { background: var(--color-charcoal-hover); }
 /* arrows = the homepage's: always visible, 8px after the label, slide 4px right on hover (rule at the end) (Kris 2026-12-18) */
 .ed .btn .icon:has(use[href="#i-arrow"]) { }
 /* text links: underline fades away */
