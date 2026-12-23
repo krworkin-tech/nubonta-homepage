@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nubonta | Basic Page Template</title>
+<meta name="description" content="Template for the basic Nubonta pages: policies, information and ingredient pages.">
+<meta name="theme-color" content="#10100F">
+<link rel="icon" href="/v2/assets/logo/favicon-2026-11-20.svg" type="image/svg+xml">
+<link rel="icon" href="/v2/assets/logo/favicon-2026-11-20-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/v2/assets/logo/apple-touch-icon-2026-11-20.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v2/shared/base.css?v=20261221b">
+<script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
+   version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
+/* 2026-12-01 (client): Version 2 everywhere, so the site version is always 2 and ?sv= links are no longer needed. */
+window.NB_SV = 2;</script>
+<script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="/v2/shared/base.js?v=20261221"></script>
+<script>document.documentElement.classList.add('nb-preview');</script>
+</head>
+<body class="theme-final theme-v2" id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
+<!-- ===== section: 00-icons.html ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14Z"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-molecule" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="12" cy="18" r="2"/><path d="m8 6.3 8 1.4M7 8l4 8M17 10l-4 6.5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-scoop" viewBox="0 0 24 24"><path d="M3 13h11a5.5 5.5 0 0 1-11 0Z"/><path d="M14 13l7-6"/><path d="M6 10.5c1-1.5 3.5-1.5 5 0"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="m7 10.6 3-2.2M14 8.4l3 2.2M17 13.4l-3 2.2M10 15.6l-3-2.2"/></symbol>
+  <symbol id="i-bone" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M8.14 10.4H15.86A2.2 2.2 0 1 1 18.66 12A2.2 2.2 0 1 1 15.86 13.6H8.14A2.2 2.2 0 1 1 5.34 12A2.2 2.2 0 1 1 8.14 10.4Z"/></symbol>
+  <symbol id="i-nosugar" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3.5H14V7.6c0-1 .4-1.6 1.7-1.6h1.8V2.9A23 23 0 0 0 15 2.7c-2.7 0-4.4 1.6-4.4 4.6v2.2H7.5V13h3.1v8"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.5"/></symbol>
+</svg>
+
+<!-- ===== section: 10-header.html ===== -->
+<!-- MENU 1 ONLY (2026-11-27, live). Menu 2 + switch: local menu.html only. Was: MENU TRIAL (2026-11-27), written by menu/menu_build.py (edit there): the header of v2/sections/10-header.html with 2 menu versions
+     (Version 1 simple like healthybonesco.com, Version 2 fancy with wide sheets) + a "Menu N" pill bottom-left (?menu=2). Local only:
+     used by menu.html and shop.html; the shared header (live pages) is untouched. -->
+<style>
+.ann { background: var(--color-charcoal); color: var(--color-white); font: 400 var(--fs-16)/1.5rem var(--font-sans); --focus: var(--color-white); }
+.ann__inner { max-width: var(--container); margin-inline: auto; padding-inline: var(--page-margin); height: 2.5rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.ann__ctrl { display: flex; align-items: center; gap: var(--space-4); }
+.ann__btn { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; transition: background-color 0.2s; }
+.ann__btn:hover { background: color-mix(in srgb, var(--color-white) 12%, transparent); }
+.ann__btn .icon { font-size: var(--fs-20); }
+.ann__btn .icon--flip { transform: scaleX(-1); }
+.ann__msgs { position: relative; width: 30rem; height: 1.5rem; line-height: 1.5rem; overflow: hidden; text-align: center; }
+.ann__msgs p { position: absolute; inset: 0; transition: transform 0.6s var(--ease-out), opacity 0.4s; }
+.ann__msgs p:not(.is-on) { opacity: 0; transform: translateY(100%); }
+.ann__msgs p.is-out { opacity: 0; transform: translateY(-100%); }
+.ann__msgs a { text-underline-offset: 3px; }
+.ann__right { justify-self: end; color: var(--color-white); }
+
+.hdr { position: sticky; top: 0; z-index: 100; background: var(--color-white); color: var(--color-charcoal); border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 14%, transparent); transition: transform 0.5s var(--ease-out), box-shadow 0.3s; --focus: var(--color-charcoal); }
+.hdr.is-scrolled { box-shadow: 0 1px 2px color-mix(in srgb, var(--color-charcoal) 8%, transparent), 0 0.5rem 1.5rem -0.75rem color-mix(in srgb, var(--color-charcoal) 25%, transparent); }
+.hdr.is-hidden { transform: translateY(-101%); }
+.hdr__inner { max-width: var(--container); margin-inline: auto; padding-inline: var(--page-margin); height: 4.5rem; display: flex; align-items: center; column-gap: var(--space-16); }   /* v2: logo left, links + icons right */
+.hdr__menu { display: flex; align-items: center; gap: var(--space-4); }
+.hdr__link { position: relative; display: inline-flex; align-items: center; height: 2.75rem; padding: 0 var(--space-12); font: 500 calc(var(--fs-16) + 0.125rem)/1.75rem var(--font-sans); text-decoration: none; }   /* 18px (was 20, user 2026-10-30) */
+.hdr__link::after { content: ""; position: absolute; left: var(--space-12); right: var(--space-12); bottom: var(--space-8); height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease-out); }
+.hdr__link:hover::after { transform: scaleX(1); }
+.hdr__logo { display: inline-flex; padding: var(--space-8); order: -1; margin-left: calc(var(--space-8) * -1); margin-right: auto; }
+.hdr__logo img { height: 1.75rem; width: auto; }   /* 28px (was 20, user 2026-10-30) */
+.hdr__tools { display: flex; align-items: center; gap: var(--space-4); margin-right: calc(var(--space-8) * -1); }
+.hdr__tool { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: inherit; transition: background-color 0.2s; }
+.hdr__tool:hover { background: color-mix(in srgb, var(--color-charcoal) 6%, transparent); }
+.hdr__tool .icon { font-size: calc(var(--fs-24) + 0.125rem); }   /* 26px (was 24, user 2026-10-30) */
+.hdr__count { position: absolute; top: 0.25rem; right: 0.125rem; min-width: 1.125rem; height: 1.125rem; padding: 0 0.3125rem; border-radius: var(--radius-pill); background: var(--color-charcoal); color: var(--color-white); font: 500 var(--fs-12)/1.125rem var(--font-sans); text-align: center; transition: transform 0.3s var(--ease-out); }
+.hdr__count[data-count="0"] { transform: scale(0); }
+
+.ann__short { display: none; }
+.hdr__burger { display: none; }
+
+/* mobile menu: full-screen white sheet */
+.msheet { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; background: var(--color-white); color: var(--color-charcoal); --focus: var(--color-charcoal); overflow-y: auto; overscroll-behavior: contain; }
+.msheet[hidden] { display: none; }
+.msheet__top { flex: none; display: flex; justify-content: space-between; align-items: center; height: 4rem; padding-inline: var(--page-margin); border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 14%, transparent); }
+.msheet__top .hdr__logo img { height: 1.5rem; }
+.msheet__body { flex: 1; display: flex; flex-direction: column; padding: var(--space-8) var(--page-margin) var(--space-32); }
+.msheet__nav a { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 14%, transparent); font: 400 var(--fs-32)/2.5rem var(--font-serif); text-decoration: none; }
+.msheet__nav .icon { font-size: var(--fs-24); stroke-width: 1.25; }
+.msheet__links { display: grid; row-gap: var(--space-4); margin-top: var(--space-24); }
+.msheet__links a { display: flex; align-items: center; min-height: 2.75rem; font: 400 calc(var(--fs-16) + 0.125rem)/1.75rem var(--font-sans); text-decoration: none; }
+.msheet__offers { display: grid; row-gap: var(--space-12); margin-top: auto; padding: var(--space-24); border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); }
+.msheet__offers li { display: flex; align-items: center; gap: var(--space-12); font: 400 var(--fs-16)/1.5rem var(--font-sans); }
+.msheet__offers .icon { font-size: var(--fs-20); }
+.msheet__foot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); margin-top: var(--space-24); }
+.msheet__foot .btn { gap: var(--space-8); }
+.msheet__foot .icon { font-size: var(--fs-20); }
+.msheet__close { order: 2; margin-right: calc(var(--space-12) * -1); }
+.msheet__top > span { display: none; }
+.msheet__top .hdr__logo { margin-right: 0; }
+.msheet__body .msheet__nav { order: 0; }   /* 2026-11-27: the bar rule nav[aria-label="Main"] { order: 2 } (tablet/phone) also caught this nav and put the main links under the offers box */
+html.menu-open { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) { .hdr, .ann__msgs p { transition: none; } }
+@media (min-width: 1024px) { .msheet { display: none !important; } }
+/* tablet and mobile (designed at 375px) */
+@media (max-width: 1023px) {
+  .ann__inner { grid-template-columns: 1fr; justify-items: center; }
+  .ann__inner > span, .ann__right { display: none; }
+  .ann__ctrl { width: 100%; justify-content: space-between; gap: 0; }
+  .ann__inner { height: 2.75rem; }
+  .ann__btn { width: 2.75rem; height: 2.75rem; }
+  .ann__msgs { flex: 1; width: auto; }
+  .ann__long { display: none; }
+  .ann__short { display: inline; }
+  .hdr__menu, .hdr__tool--account { display: none; }
+  .hdr__inner { height: 4rem; }
+  .hdr__logo { padding-block: var(--space-12); }   /* 48px tap area */
+  .hdr__logo img { height: 1.5rem; }   /* 24px on phones */
+  .hdr__inner { column-gap: 0; }
+  nav[aria-label="Main"] { order: 2; }
+  .hdr__burger { display: grid; margin-right: calc(var(--space-12) * -1); }
+  .hdr__tools { margin-right: 0; gap: 0; }
+}
+
+/* ===== MENU VERSIONS (2026-11-27, menu/menu_build.py): Version 1 simple (HBC-like, 6 links), Version 2 fancy (4 links, wide sheets) ===== */
+html:not([data-menu-v="2"]) .nav-v2, html[data-menu-v="2"] .nav-v3, html:not([data-menu-v="2"]) .mnav-v2, html[data-menu-v="2"] .mnav-v3 { display: none !important; }   /* Menu 1 = .nav-v3 (HBC-style), Menu 2 = .nav-v2 */
+.hdd { position: relative; }
+.hdd__btn { gap: var(--space-4); cursor: pointer; }
+.hdd__btn::after { right: calc(var(--space-12) + 0.875rem); }
+/* 2026-11-27 (user: "spacing feels off"): the arrow shape only fills the middle 8px of its 16px box, so the arrow sat 8px from its word and the
+   next item looked 40px away (36 elsewhere). Now: word -> arrow 6px, arrow -> next item 36px, like every other gap in the bar. */
+.hdr__menu .hdd__btn { gap: 0.125rem; }
+.hdr__menu .hdd__btn .hdd__chev { margin-right: -0.25rem; }
+.hdd__chev { font-size: var(--fs-16); transition: transform 0.35s var(--ease-out); }
+.hdd__btn[aria-expanded="true"] .hdd__chev { transform: rotate(180deg); }
+.hdd__btn[aria-expanded="true"]::after { transform: scaleX(1); }
+.hdd__h { margin-bottom: var(--space-12); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted-on-light); }
+/* Version 1: small list cards under the link (HBC style) */
+.hdd__list { position: absolute; top: calc(100% + var(--space-12)); left: 0; z-index: 2; min-width: 14rem; padding: var(--space-24); border-radius: var(--radius-md); background: var(--color-white); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-charcoal) 10%, transparent), 0 1rem 2.5rem -0.5rem rgb(0 0 0 / 0.16); }
+.hdd__list--2 { display: grid; grid-template-columns: auto auto; column-gap: var(--space-48); }
+/* Menu 1 round 2 (2026-11-27, user: "optimize v1"): Shop = Products | Bundles | Shop by goal (the Shop page filters), one "Shop all" line under them;
+   dropdown links 18px; the page you're on is underlined in the bar */
+.hdd__list--3 .hdd__h { white-space: nowrap; }
+.hdd__list--3 { display: grid; grid-template-columns: repeat(3, auto); column-gap: var(--space-48); padding: var(--space-32); }
+.hdd__foot { grid-column: 1 / -1; justify-self: start; margin-top: var(--space-24); padding-top: var(--space-16); border-top: 1px solid color-mix(in srgb, var(--color-charcoal) 12%, transparent); width: 100%; }
+.nav-v1 .hdd__list a:not(.hdd__all) { font-size: var(--fs-18, 1.125rem); line-height: 1.75rem; }
+.hdr__link[aria-current="page"]::after, .hdd__btn.is-current::after { transform: scaleX(1); }
+/* Menu 1 round 3 (user: "everything is squished"): more air in the Shop list and between the bar links on wide screens */
+.hdd__list--3 { column-gap: var(--space-64); padding: var(--space-40) var(--space-48) var(--space-32); }
+.nav-v1 .hdd__list ul { gap: var(--space-8); }
+.nav-v1 .hdd__list .hdd__h { margin-bottom: var(--space-16); }
+.nav-v1 .hdd__list:not(.hdd__list--3) { padding: var(--space-32) var(--space-40); }
+@media (min-width: 1280px) { .nav-v1, .nav-v3 { gap: var(--space-12); } }
+@media (max-width: 1279px) { .hdd__list--3 { column-gap: var(--space-40); padding: var(--space-32); } }   /* fits inside a 1024px screen */
+/* Menu 3 (HBC-like): one narrow list; "Bundles" opens a side list on hover / focus / click */
+.hdd__list--hbc { min-width: 17rem; padding: var(--space-16) 0; }
+.hdd__list--hbc > ul { gap: 0; }
+.hdd__list--hbc a, .hdd__subbtn { display: flex !important; align-items: center; justify-content: space-between; width: 100%; min-height: 2.75rem; padding: 0 var(--space-24); font: 400 var(--fs-18, 1.125rem)/1.75rem var(--font-sans) !important; text-decoration: none; text-align: left; color: inherit; background: none !important; transition: background-color 0.2s !important; }
+.hdd__list--hbc a:hover, .hdd__subbtn:hover, .hdd__sub:hover > .hdd__subbtn, .hdd__sub.is-open > .hdd__subbtn { background-color: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)) !important; }
+.hdd__list--hbc > ul > li:first-child { border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 10%, transparent); margin-bottom: var(--space-8); padding-bottom: var(--space-8); }
+.hdd__list--hbc > ul > .hdd__sub { border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 10%, transparent); margin-bottom: var(--space-8); padding-bottom: var(--space-8); }
+.hdd__chevr { font-size: var(--fs-16); }
+.hdd__sub { position: relative; }
+.hdd__list .hdd__fly { display: none; position: absolute; top: calc(var(--space-16) * -1); left: 100%; min-width: 16rem; padding: var(--space-16) 0; border-radius: var(--radius-md); background: var(--color-white); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-charcoal) 10%, transparent), 0 1rem 2.5rem -0.5rem rgb(0 0 0 / 0.16); }
+@media (hover: hover) { .hdd__list .hdd__sub:hover > .hdd__fly { display: block; } }
+.hdd__list .hdd__sub.is-open > .hdd__fly { display: block; }   /* hover, or click / keyboard (is-open); no :focus-within, which kept it open after a click (user 2026-11-27) */
+.mfold .mfold--sub summary { justify-content: flex-start; gap: var(--space-8); min-height: 2.75rem; border-bottom: 0; font: 400 var(--fs-18, 1.125rem)/1.75rem var(--font-sans); }
+.mfold .mfold--sub summary .hdd__chev { font-size: var(--fs-16); }
+.mfold--sub .mfold__list { padding-left: var(--space-16); }
+.hdd__list[hidden], .mm[hidden] { display: none; }
+.hdd__list ul { display: grid; gap: var(--space-4); }
+.hdd__list a:not(.hdd__all), .mm__links a, .mfold__list a { display: inline-flex; align-items: center; min-height: 2.25rem; font: 400 var(--fs-16)/1.5rem var(--font-sans); text-decoration: none; white-space: nowrap; background: linear-gradient(currentColor, currentColor) left calc(100% - 0.375rem) / 0 1px no-repeat; transition: background-size 0.35s var(--ease-out); }
+.hdd__list a:not(.hdd__all):hover, .mm__links a:hover, .mfold__list a:hover { background-size: 100% 1px; }
+.hdd__all { margin-top: var(--space-16); font-weight: 500; }
+.hdd__all .icon { margin-left: var(--space-8); }
+/* Version 2: wide sheet hanging under the header (Oura / Seed), page dims behind */
+.hdd--mega { position: static; }
+.mm { position: absolute; top: calc(100% + var(--space-12)); left: var(--page-margin); right: var(--page-margin); z-index: 2; max-width: calc(var(--container) - 2 * var(--page-margin)); margin-inline: auto; border-radius: var(--radius-lg); background: var(--color-white); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-charcoal) 8%, transparent), 0 1.5rem 4rem -1rem rgb(0 0 0 / 0.25); }
+.mm__in { display: grid; gap: var(--space-40); padding: var(--space-40); }
+.mm__in--shop { grid-template-columns: 13rem auto 17rem; justify-content: space-between; }   /* smaller tiles: columns spread evenly */
+.mm__in--learn { grid-template-columns: repeat(3, minmax(0, 1fr)) 13rem; }
+.mm__in--about { grid-template-columns: repeat(2, minmax(0, 1fr)) 13rem; }
+.mm__side { display: flex; flex-direction: column; }
+.mm__goals { display: grid; gap: var(--space-4); }
+.mm__goals a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); min-height: 2.75rem; font: 400 var(--fs-24)/2rem var(--font-serif); text-decoration: none; }
+.mm__goals .icon { font-size: var(--fs-16); opacity: 0; transform: translateX(-0.5rem); transition: opacity 0.3s, transform 0.35s var(--ease-out); }
+.mm__goals a:hover .icon, .mm__goals a:focus-visible .icon { opacity: 1; transform: none; }
+.mm__cta { margin-top: auto; align-self: start; }
+.mm__tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 10rem)); gap: var(--space-16); align-content: start; }   /* 160px tiles (user 2026-11-27: "bigger but not by much"; were 136, first ~200) */
+.mm__prods [data-goals][hidden] { display: none; }
+.motion .mm__prods [data-goals]:not([hidden]) { animation: hdd-in 0.35s var(--ease-out); }
+.mm-tile { display: grid; gap: var(--space-8); text-decoration: none; }
+.mm-tile__img { aspect-ratio: 1; border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); overflow: hidden; }
+.mm-tile__img { display: grid; place-items: center; }
+.mm-tile__img img { width: 62%; height: 62%; object-fit: contain; filter: drop-shadow(0 0.75rem 0.75rem color-mix(in srgb, var(--color-charcoal) 22%, transparent)); transition: transform 0.6s var(--ease-out); }   /* = the homepage product cards: product at 62% of its box + soft shadow (user 2026-11-27: the products filled the box) */
+.mm-tile:hover .mm-tile__img img { transform: scale(1.05); }
+.mm-tile__name { font: 500 var(--fs-16)/1.5rem var(--font-sans); }
+.mm__goals a[aria-current="true"] .icon { opacity: 1; transform: none; }
+.mm__side .mm__goals a { border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 12%, transparent); }   /* side lists = big serif rows with a hairline (user: FAQ / Contact felt lost and small) */
+.mm-card { display: grid; align-content: start; gap: var(--space-4); text-decoration: none; }
+.mm-card__img { display: block; aspect-ratio: 4 / 3; margin-bottom: var(--space-12); border-radius: var(--radius-md); overflow: hidden; background: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); }
+.mm-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
+.mm-card:hover .mm-card__img img { transform: scale(1.04); }
+.mm-card--pack .mm-card__img img { object-fit: contain; padding: 9% 15%; transition: opacity 0.25s var(--ease-out), transform 0.8s var(--ease-out); }
+.mm-card--pack .mm-card__img img.is-swap { opacity: 0; }
+.mm__bundle .mm-card__l { min-height: 3rem; }   /* room for 2 lines: the panel does not jump while bundles are hovered */
+.mm__bundle .mm-card__t { min-height: 2rem; }
+.mm__links a[aria-current="true"] { background-size: 100% 1px; }
+.mm-card--wide .mm-card__img { aspect-ratio: 16 / 9; }
+.mm-card__t { font: 400 var(--fs-24)/2rem var(--font-serif); }
+.mm-card__l { color: var(--color-muted-on-light); font: 400 var(--fs-16)/1.5rem var(--font-sans); text-wrap: balance; }   /* lines written to fit one line; if one wraps, no lone last word */
+.mm-card__go { display: inline-flex; align-items: center; gap: var(--space-8); justify-self: start; margin-top: var(--space-8); font: 500 var(--fs-16)/1.5rem var(--font-sans); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }   /* says where the card goes (user: "We were Healthy Bones Co." gave no hint) */
+.mm-card__go .icon { font-size: var(--fs-16); transition: transform 0.35s var(--ease-out); }
+.mm-card:hover .mm-card__go .icon { transform: translateX(0.25rem); }
+.mm__bundle .mm__links { margin-top: var(--space-12); }
+.mm__bundle .mm__links a { font-size: var(--fs-18, 1.125rem); line-height: 1.75rem; }
+.mm__bundle .mm__links a { gap: var(--space-8); }
+.mm__bundle .mm__links .icon { font-size: var(--fs-16); transition: transform 0.35s var(--ease-out); }
+.mm__bundle .mm__links a:hover .icon, .mm__bundle .mm__links a:focus-visible .icon { transform: translateX(0.25rem); }   /* each bundle has its own arrow; no "Shop all bundles" button (user 2026-11-27) */
+.mm__links { display: grid; gap: var(--space-4); }
+.hdr-scrim { position: fixed; inset: 0; z-index: 90; background: rgb(16 16 15 / 0.25); opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease-out); }
+html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
+.motion .hdd__list:not([hidden]), .motion .mm:not([hidden]) { animation: hdd-in 0.35s var(--ease-out); }
+@keyframes hdd-in { from { opacity: 0; transform: translateY(-0.5rem); } }
+/* phones: fold-open rows in the full-screen sheet (both versions) */
+.msheet__body .msheet__nav { order: 0; }   /* the bar's nav[aria-label=Main] { order: 2 } (tablet/phone rule) also caught this nav and put it under the offers */
+.mnav-v1 > li > a, .mnav-v2 > li > a, .mfold summary { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 14%, transparent); font: 400 var(--fs-32)/2.5rem var(--font-serif); text-decoration: none; cursor: pointer; list-style: none; }
+.mfold summary::-webkit-details-marker { display: none; }
+.mfold summary .hdd__chev { font-size: var(--fs-24); }
+.mfold[open] summary .hdd__chev { transform: rotate(180deg); }
+.mnav-v1 .icon, .mnav-v2 .icon { stroke-width: 1.25; }
+.mnav-v1 > li > a .icon, .mnav-v2 > li > a .icon { font-size: var(--fs-24); }
+.mfold__body { display: grid; gap: var(--space-8); padding: var(--space-16) 0 var(--space-24); border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 14%, transparent); }
+.mfold__body .hdd__h { margin: var(--space-8) 0 0; }
+.msheet__nav .mfold__body a { border-bottom: 0; justify-content: flex-start; }
+.msheet__nav .mm-tile, .msheet__nav .mm-card { display: grid; min-height: 0; }
+.msheet__nav .mfold__body .hdd__all { justify-content: flex-start; gap: var(--space-8); min-height: 2.75rem; margin-top: var(--space-8); font: 500 var(--fs-18, 1.125rem)/1.75rem var(--font-sans); }
+.msheet__nav .mfold__body .hdd__all .icon { font-size: var(--fs-16); margin: 0; }
+.mfold__list--go a { gap: var(--space-8); }
+.mfold__list--go .icon { font-size: var(--fs-16); }
+.msheet__nav .mfold__body .mfold__btn { align-self: start; justify-content: center; min-height: 2.75rem; margin-top: var(--space-8); border: 1px solid currentColor; font: 500 var(--fs-16)/1.5rem var(--font-sans); }
+.mfold .mm-tile__img { border-radius: var(--radius-sm); }   /* the sheet's big-link style is only for the top rows */
+.mfold__list { display: grid; }
+.mfold__list a { min-height: 2.75rem; font-size: var(--fs-18, 1.125rem); }
+.mfold .mm__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mfold .mm-card { grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-16); align-items: center; }
+.mfold .mm-card__img { grid-row: span 3; margin: 0; aspect-ratio: 1; }
+.mfold .mm-card__t, .mfold .mm-card__l, .mfold .mm-card__go { grid-column: 2; }
+.mm__chips { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-bottom: var(--space-8); }
+.mm__chips a { display: inline-flex; align-items: center; height: 2.75rem; padding: 0 var(--space-16); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); font: 500 var(--fs-16)/1.5rem var(--font-sans); text-decoration: none; }
+@media (max-width: 1279px) {
+  .mm__in { gap: var(--space-32); padding: var(--space-32); }
+  .mm__in--shop { grid-template-columns: 11rem auto 15rem; }
+  .mm__bundle .mm-card__t { min-height: 4rem; }   /* 2 lines here, so the hovered bundle names don't move the panel */
+  .mm__in--shop .mm__tiles { grid-template-columns: repeat(4, minmax(0, 9rem)); }
+  .mm__in--learn { grid-template-columns: repeat(3, minmax(0, 1fr)) 10rem; }
+  .mm__in--about { grid-template-columns: repeat(2, minmax(0, 1fr)) 10rem; }
+}
+/* ===== phone menu round 2 (2026-11-27) ===== */
+.msheet .msheet__nav { margin-bottom: var(--space-32); }   /* the offers box never touches the last row */
+.msheet .mnav > li > a, .msheet .mnav > li > .mfold > summary { min-height: 3.5rem; padding: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 12%, transparent); font: 400 var(--fs-24)/2rem var(--font-serif); }
+.msheet .mnav .icon { font-size: var(--fs-20); color: var(--color-muted-on-light); }
+.msheet .mnav > li > .mfold[open] > summary { border-bottom-color: transparent; }
+.msheet .mnav .mfold__body { display: block; padding: 0 0 var(--space-24); border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 12%, transparent); }
+.msub__h { margin: var(--space-16) 0 var(--space-4); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted-on-light); }
+.msub { display: grid; }
+.msheet__nav .msub a { display: flex; align-items: center; min-height: 2.75rem; border: 0; font: 400 var(--fs-18, 1.125rem)/1.75rem var(--font-sans); }
+.msheet__nav .msub__all { display: inline-flex; align-items: center; gap: var(--space-8); min-height: 2.75rem; margin-top: var(--space-4); border: 0; font: 600 var(--fs-18, 1.125rem)/1.75rem var(--font-sans); }
+.msheet__nav .msub__all .icon { font-size: var(--fs-16); color: inherit; }
+.mscroll { display: flex; gap: var(--space-8); margin: 0 calc(var(--page-margin) * -1); padding: var(--space-4) var(--page-margin) var(--space-8); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--page-margin); scrollbar-width: none; }
+.mscroll::-webkit-scrollbar { display: none; }
+.mscroll > li { flex: none; scroll-snap-align: start; }
+.msheet__nav .mchips a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 var(--space-16); border: 0; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); font: 500 var(--fs-16)/1.5rem var(--font-sans); white-space: nowrap; }
+.mtiles { gap: var(--space-12); }
+.msheet__nav .mtile { display: grid; gap: var(--space-8); width: 7.5rem; border: 0; font: 500 var(--fs-16)/1.5rem var(--font-sans); }
+.mtile__img { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); }
+.mtile__img img { width: 62%; height: 62%; object-fit: contain; filter: drop-shadow(0 0.5rem 0.5rem color-mix(in srgb, var(--color-charcoal) 20%, transparent)); }
+.msheet__nav .mrow { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-16); min-height: 4.5rem; padding: var(--space-8) 0; border: 0; }
+.mrow img { width: 3.5rem; height: 3.5rem; border-radius: var(--radius-sm); object-fit: cover; }
+.mrow b { display: block; font: 400 var(--fs-20)/1.75rem var(--font-serif); }
+.mrow small { display: block; font: 400 var(--fs-16)/1.5rem var(--font-sans); color: var(--color-muted-on-light); }
+.msheet .mnav .mfold__body > .mrow:first-child { margin-top: var(--space-4); }
+/* version pill (design preview only, bottom-left): Menu 1 / Menu 2 */
+.mvsw { position: absolute; top: calc(100% + var(--space-24)); left: var(--page-margin); z-index: 2; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); border-radius: var(--radius-pill); background: var(--color-white); color: var(--color-charcoal); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-charcoal) 15%, transparent), 0 0.5rem 1.5rem rgb(0 0 0 / 0.12); }   /* floats under the header on the left, like the Hero / Version pill on the right (user 2026-11-27); takes no room in the bar */
+.hdr.is-hidden .mvsw { opacity: 0; pointer-events: none; }
+.mvsw button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+.mvsw button:hover { background: var(--color-white); }
+.mvsw button:focus-visible { outline: 2px solid var(--color-charcoal); outline-offset: 1px; }
+.mvsw .icon { font-size: var(--fs-16); }
+.mvsw [data-mstep="-1"] .icon { transform: scaleX(-1); }
+.mvsw output { min-width: 4rem; text-align: center; font: 500 var(--fs-14)/1.25rem var(--font-sans); white-space: nowrap; }
+.hdr__inner { position: relative; }
+.mvsw .mvsw__now { display: none; }
+/* 2026-11-27 (user screenshot): on desktop the switch sits INSIDE the bar at the far right, in the free margin right of the icons,
+   lined up with the page's Hero / Version pill (24px from the edge); it never moves the menu. Where the margin is too narrow for
+   the pill (script sets data-mode="compact"), it becomes one round number button 8px from the edge. Phones/tablets: under the header, left. */
+@media (min-width: 1024px) {
+  .mvsw { top: 50%; left: auto; right: var(--space-24); transform: translateY(-50%); }
+  .mvsw[data-mode="compact"] { right: var(--space-8); padding: 0; gap: 0; box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-charcoal) 15%, transparent); }
+  .mvsw[data-mode="compact"] > [data-mstep]:not(.mvsw__now), .mvsw[data-mode="compact"] output { display: none; }
+  .mvsw[data-mode="float"] { top: calc(100% + var(--space-24)); left: auto; right: 13.25rem; transform: none; }   /* no room in the bar: on the Hero / Version pill's line, just left of it (the hero's HBC tag is on the left) */
+  .mvsw[data-mode="compact"] .mvsw__now { display: grid; width: 2.25rem; height: 2.25rem; font: 600 var(--fs-14)/1 var(--font-sans); }
+}
+@media (max-width: 767px) { .mvsw { top: calc(100% + var(--space-8)); left: var(--space-8); gap: 0; padding: 0.125rem; } .mvsw button { width: 1.75rem; height: 1.75rem; } .mvsw output { min-width: 3.5rem; } }   /* phones: same size as the Hero pill (top-left instead of top-right) */
+
+.mvsw { display: none !important; }   /* Menu 1 only: no version switch */
+</style>
+
+<div class="ann" role="region" aria-label="Announcements">
+  <div class="ann__inner">
+    <span></span>
+    <div class="ann__ctrl">
+      <button class="ann__btn" type="button" data-ann="prev" aria-label="Previous announcement"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <div class="ann__msgs">
+        <p class="is-on"><span class="ann__long">Free US shipping on orders over $129</span><span class="ann__short">Free shipping over $129</span></p>
+        <p><span class="ann__long">Subscribe &amp; save 10% on every formula</span><span class="ann__short">Subscribe &amp; save 10%</span></p>
+        <p><span class="ann__long">Healthy Bones Co. is now Nubonta&trade;. </span><span class="ann__short">We&rsquo;re now Nubonta&trade;. </span><a href="/about/"><span class="ann__long">Read the story</span><span class="ann__short">Our story</span></a></p>
+      </div>
+      <button class="ann__btn" type="button" data-ann="next" aria-label="Next announcement"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <span class="ann__right">Formerly Healthy Bones Co.</span>
+  </div>
+</div>
+
+<header class="hdr" id="header">
+  <div class="hdr__inner">
+    <nav aria-label="Main">
+      <button class="hdr__tool hdr__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <ul class="hdr__menu nav-v3">
+        <li class="hdd"><button class="hdr__link hdd__btn" type="button" aria-expanded="false" aria-controls="dd3-shop">Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <div class="hdd__list hdd__list--hbc" id="dd3-shop" hidden>
+            <ul>
+              <li><a href="/shop/">All products</a></li>
+              <li class="hdd__sub"><button class="hdd__subbtn" type="button" aria-expanded="false" aria-controls="dd3-bundles">Bundles<svg class="icon hdd__chevr" aria-hidden="true"><use href="#i-right"/></svg></button>
+                <ul class="hdd__fly" id="dd3-bundles"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul></li>
+              <li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&reg;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">Creatine</a></li><li><a href="#">D3/K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="hdr__link" href="/about/">About</a></li>
+        <li class="hdd"><button class="hdr__link hdd__btn" type="button" aria-expanded="false" aria-controls="dd3-learn">Learn<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <div class="hdd__list hdd__list--hbc" id="dd3-learn" hidden><ul><li><a href="/blog/">Blog</a></li><li><a href="/recipes/">Recipes</a></li></ul></div>
+        </li>
+        <li><a class="hdr__link" href="/reviews/">Reviews</a></li>
+        <li><a class="hdr__link" href="/faq/">FAQ</a></li>
+        <li><a class="hdr__link" href="/contact/">Contact</a></li>
+      </ul>
+
+    </nav>
+    <a class="hdr__logo" href="/" aria-label="Nubonta, home"><img src="/v2/assets/logo/nubonta-wordmark-charcoal.svg" alt="" width="120" height="20"></a>
+    <div class="hdr__tools">
+      <button class="hdr__tool" type="button" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <a class="hdr__tool hdr__tool--account" href="#" aria-label="Account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></a>
+      <button class="hdr__tool" type="button" aria-label="Bag, 0 items" data-bag><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="hdr__count" data-count="0" aria-hidden="true">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="msheet" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="msheet__top">
+    <button class="hdr__tool msheet__close" type="button" aria-label="Close menu" data-menu-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <a class="hdr__logo" href="/" aria-label="Nubonta, home"><img src="/v2/assets/logo/nubonta-wordmark-charcoal.svg" alt="" width="120" height="20"></a>
+    <span></span>
+  </div>
+  <div class="msheet__body">
+    <nav class="msheet__nav" aria-label="Main">
+      <ul class="mnav mnav-v3">
+        <li><details class="mfold"><summary>Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><a class="msub__all" href="/shop/">Shop all products<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="msub__h">Bundles</p><ul class="msub"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul><p class="msub__h">Products</p><ul class="msub"><li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="#">Annatrol&reg;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">Creatine</a></li><li><a href="#">D3/K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li></ul></div></details></li>
+        <li><a href="/about/">About<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+        <li><details class="mfold"><summary>Learn<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><ul class="msub"><li><a href="/blog/">Blog</a></li><li><a href="/recipes/">Recipes</a></li></ul></div></details></li>
+        <li><a href="/reviews/">Reviews<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/faq/">FAQ<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/contact/">Contact<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+      </ul>
+
+    </nav>
+    <ul class="msheet__offers" aria-label="Offers">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free US shipping on orders over $129</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Subscribe &amp; save 10% on every formula</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Healthy Bones Co. is now Nubonta&trade;</li>
+    </ul>
+    <div class="msheet__foot">
+      <a class="btn btn--ghost" href="#"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Account</a>
+      <a class="btn btn--dark" href="#"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Bag</a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* announcement bar */
+  var bar = document.querySelector('.ann'); if (!bar) return;
+  var msgs = [].slice.call(bar.querySelectorAll('.ann__msgs p'));
+  var i = 0, hold = false;
+  function go(n) {
+    var prev = msgs[i]; i = (n + msgs.length) % msgs.length;
+    prev.classList.remove('is-on'); prev.classList.add('is-out');
+    setTimeout(function () { prev.classList.remove('is-out'); }, 600);
+    msgs[i].classList.add('is-on');
+    msgs.forEach(function (m, k) { m.inert = k !== i; });
+  }
+  msgs.forEach(function (m, k) { m.inert = k !== 0; });
+  bar.querySelector('[data-ann="prev"]').addEventListener('click', function () { go(i - 1); });
+  bar.querySelector('[data-ann="next"]').addEventListener('click', function () { go(i + 1); });
+  ['mouseenter', 'focusin'].forEach(function (e) { bar.addEventListener(e, function () { hold = true; }); });
+  ['mouseleave', 'focusout'].forEach(function (e) { bar.addEventListener(e, function () { hold = false; }); });
+  if (!reduce) setInterval(function () { if (!hold) go(i + 1); }, 5000);
+
+  /* header: shadow once scrolled, hide on scroll down, show on scroll up */
+  var hdr = document.getElementById('header'), lastY = 0;
+  addEventListener('scroll', function () {
+    var y = scrollY;
+    hdr.classList.toggle('is-scrolled', y > 40);
+    if (Math.abs(y - lastY) < 12) return;            /* ignore tiny scroll jitter (trackpads), which made the white header flash in and out */
+    hdr.classList.toggle('is-hidden', !hdr.contains(document.activeElement) && y > 600 && y > lastY);
+    lastY = y;
+  }, { passive: true });
+
+
+  /* ===== menu versions (2026-11-27): dropdowns (both versions), version pill ===== */
+  var root = document.documentElement, qv = new URLSearchParams(location.search).get('menu');
+  root.dataset.menuV = '1';   /* no ?menu= -> the site version of the client link (2026-11-27) */
+  var pill = document.createElement('div'); pill.className = 'mvsw'; pill.setAttribute('role', 'group'); pill.setAttribute('aria-label', 'Menu version (design preview)');
+  pill.innerHTML = '<button type="button" data-mstep="-1" aria-label="Previous menu version"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><output aria-live="polite"></output><button type="button" class="mvsw__now" data-mstep="1"></button><button type="button" data-mstep="1" aria-label="Next menu version"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
+  hdr.appendChild(pill);
+  var tools = hdr.querySelector('.hdr__tools');
+  function placePill() {   /* full pill when the right margin has room for it, else the round number button */
+    pill.removeAttribute('data-mode'); if (innerWidth < 1024) return;
+    var free = document.documentElement.clientWidth - 24 - tools.getBoundingClientRect().right - 16;
+    if (pill.offsetWidth <= free) return;
+    if (document.documentElement.clientWidth - 16 - tools.getBoundingClientRect().right >= 36) pill.setAttribute('data-mode', 'compact'); else pill.setAttribute('data-mode', 'float');   /* no room at all: under the header, left (like phones) */
+  }
+  placePill(); addEventListener('resize', placePill); if (document.fonts) document.fonts.ready.then(placePill);
+  var out = pill.querySelector('output'); var now = pill.querySelector('.mvsw__now'); function label() { out.textContent = 'Menu ' + root.dataset.menuV; now.textContent = root.dataset.menuV; now.setAttribute('aria-label', 'Menu version ' + root.dataset.menuV + ', switch to the other one'); } label();
+  pill.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mstep]'); if (!b) return;
+    closeAll(); root.dataset.menuV = root.dataset.menuV === '2' ? '1' : '2'; label();
+    var u = new URL(location.href); if (root.dataset.menuV === '2') u.searchParams.set('menu', '2'); else u.searchParams.delete('menu'); history.replaceState(null, '', u);
+  });
+  var here = location.pathname.split('/').pop() || 'index.html';   /* mark the page you're on (bar link, or its dropdown button) */
+  hdr.querySelectorAll('.hdr__menu a').forEach(function (a) {
+    if ((a.getAttribute('href') || '') !== here) return;   /* exact page only (not shop.html?goal= or #anchors) */
+    a.setAttribute('aria-current', 'page'); var dd = a.closest('.hdd'); if (dd) dd.querySelector('.hdd__btn').classList.add('is-current');
+  });
+  hdr.querySelectorAll('.hdd__subbtn').forEach(function (sb) {   /* Menu 3: Bundles side list also opens on click / tap */
+    var li = sb.parentElement;
+    function setOpen(o) { li.classList.toggle('is-open', o); sb.setAttribute('aria-expanded', o); }
+    sb.addEventListener('click', function () { setOpen(!li.classList.contains('is-open')); });
+    li.addEventListener('mouseleave', function () { setOpen(false); });
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) setOpen(false); });
+    li.addEventListener('keydown', function (e) { if (e.key === 'Escape' && li.classList.contains('is-open')) { e.stopPropagation(); setOpen(false); sb.focus(); } });
+  });
+  var scrim = document.createElement('div'); scrim.className = 'hdr-scrim'; scrim.setAttribute('aria-hidden', 'true'); document.body.appendChild(scrim);
+  var btns = [].slice.call(hdr.querySelectorAll('.hdd__btn')), timer, fine = matchMedia('(hover: hover) and (pointer: fine)');
+  function panel(b) { return document.getElementById(b.getAttribute('aria-controls')); }
+  function closeAll(except) { btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); panel(b).hidden = true; panel(b).dispatchEvent(new Event('mm-reset')); panel(b).querySelectorAll('.hdd__sub').forEach(function (x) { x.classList.remove('is-open'); x.querySelector('.hdd__subbtn').setAttribute('aria-expanded', 'false'); }); } }); root.classList.toggle('mm-open', !!(except && except.closest('.hdd--mega'))); }
+  function openDd(b) { closeAll(b); b.setAttribute('aria-expanded', 'true'); panel(b).hidden = false; }
+  btns.forEach(function (b) {
+    var item = b.closest('.hdd'), p = panel(b);
+    b.addEventListener('click', function () { if (b.getAttribute('aria-expanded') === 'true') closeAll(); else openDd(b); });
+    [b, p].forEach(function (el) {
+      el.addEventListener('mouseenter', function () { if (!fine.matches) return; clearTimeout(timer); timer = setTimeout(function () { openDd(b); }, 90); });
+      el.addEventListener('mouseleave', function () { if (!fine.matches) return; clearTimeout(timer); timer = setTimeout(function () { if (b.getAttribute('aria-expanded') === 'true') closeAll(); }, 220); });
+    });
+    item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) { b.setAttribute('aria-expanded', 'false'); p.hidden = true; root.classList.remove('mm-open'); } });
+  });
+  hdr.querySelectorAll('.mm__in--shop').forEach(function (sh) {   /* hover / focus a goal: only its formulas show (user 2026-11-27) */
+    var tiles = [].slice.call(sh.querySelectorAll('.mm__prods [data-goals]')), head = sh.querySelector('[data-goal-h]'), links = [].slice.call(sh.querySelectorAll('[data-goal]'));
+    function show(a) {
+      var g = a && a.dataset.goal, pr = sh.querySelector('.mm__prods');
+      if (g && !pr.style.minHeight) pr.style.minHeight = pr.offsetHeight + 'px';   /* the sheet keeps its height while products are filtered */
+      tiles.forEach(function (t) { t.hidden = !!g && t.dataset.goals.split(' ').indexOf(g) < 0; });
+      links.forEach(function (l) { l.setAttribute('aria-current', l === a ? 'true' : 'false'); });
+      head.textContent = g ? 'Formulas for ' + a.textContent.trim().toLowerCase() : 'All formulas';
+    }
+    links.forEach(function (a) { a.addEventListener('mouseenter', function () { show(a); }); a.addEventListener('focus', function () { show(a); }); });
+    sh.addEventListener('mouseleave', function () { show(null); });
+    sh.closest('.mm').addEventListener('mm-reset', function () { show(null); });   /* a closed panel opens on All formulas again */   /* the chosen goal stays while you move over to the products; resets only when you leave the panel */
+  });
+  hdr.querySelectorAll('[data-bundle-list]').forEach(function (ul) {   /* hover / focus a bundle: the card shows that bundle (user 2026-11-27) */
+    var col = ul.closest('.mm__bundle'), card = col.querySelector('.mm-card'), img = card.querySelector('img'), t = card.querySelector('.mm-card__t'), l = card.querySelector('.mm-card__l');
+    var base = { src: img.getAttribute('src'), t: t.innerHTML, l: l.innerHTML, href: card.getAttribute('href') }, links = [].slice.call(ul.querySelectorAll('a'));
+    links.forEach(function (a) { var pre = new Image(); pre.src = a.dataset.bimg; });
+    function set(a) {
+      var src = a ? a.dataset.bimg : base.src;
+      links.forEach(function (x) { x.setAttribute('aria-current', x === a ? 'true' : 'false'); });
+      t.innerHTML = a ? a.textContent : base.t; l.innerHTML = a ? a.dataset.bline : base.l; card.setAttribute('href', a ? a.getAttribute('href') : base.href);
+      if (img.getAttribute('src') === src) return;
+      img.classList.add('is-swap'); setTimeout(function () { img.src = src; img.classList.remove('is-swap'); }, 150);
+    }
+    links.forEach(function (a) { a.addEventListener('mouseenter', function () { set(a); }); a.addEventListener('focus', function () { set(a); }); });
+    col.addEventListener('mouseleave', function () { set(null); });
+    col.closest('.mm').addEventListener('mm-reset', function () { set(null); });   /* stays while you move up to the card to click it */
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return; var o = btns.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0];
+    if (o) { closeAll(); o.focus(); }
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.hdd')) closeAll(); });
+  scrim.addEventListener('click', function () { closeAll(); });
+  addEventListener('scroll', function () { if (hdr.classList.contains('is-hidden')) closeAll(); }, { passive: true });
+
+  /* mobile menu: full-screen sheet */
+  var sheet = document.getElementById('mobile-menu'), opener = hdr.querySelector('[data-menu-open]'); if (!sheet || !opener) return;
+  var g = !reduce && window.gsap, behind = function () { return [].filter.call(document.body.children, function (el) { return el !== sheet && el.tagName !== 'SCRIPT'; }); };
+  function open() {
+    sheet.hidden = false; opener.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('menu-open');
+    behind().forEach(function (el) { el.inert = true; });
+    sheet.querySelector('[data-menu-close]').focus();
+    if (g) {
+      g.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+      g.fromTo(sheet.querySelectorAll('.msheet__nav > ul > li, .msheet__offers, .msheet__foot'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: 'expo.out', delay: 0.05 });
+    }
+  }
+  function close(focusBack) {
+    if (sheet.hidden) return;
+    var done = function () { sheet.hidden = true; };
+    opener.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('menu-open');
+    behind().forEach(function (el) { el.inert = false; });
+    if (focusBack) opener.focus();
+    if (g) { g.to(sheet, { opacity: 0, duration: 0.2, ease: 'power2.in', onComplete: done }); setTimeout(done, 260); } else done();   /* timer: hides it even if animation frames are throttled */
+  }
+  opener.addEventListener('click', open);
+  sheet.querySelector('[data-menu-close]').addEventListener('click', function () { close(true); });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) close(false); });   /* follow the link, close the sheet */
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) close(true); });
+  matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) close(false); });
+});
+</script>
+
+<style>
+/* BASIC PAGE TEMPLATE (2026-12-23): policies, accessibility, amino acid profile, benefits pages. One 920px column, the blog article's type.
+   Every element sits directly in .pg; use the ones a page needs, in any order. */
+.pgb { --line: color-mix(in srgb, var(--color-charcoal) 15%, transparent); --paper: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); padding-top: var(--space-64); }
+.pg { max-width: 57.5rem; margin-inline: auto; font-size: var(--fs-20); line-height: 2rem; overflow-wrap: break-word; }
+.pg > :last-child { margin-bottom: 0; }
+/* text */
+.pg h1 { font: 400 var(--fs-48)/3.5rem var(--font-serif); letter-spacing: -0.005em; text-wrap: pretty; }
+.pg > h2, .pg-tablehead h2 { font: 400 var(--fs-40)/3rem var(--font-serif); text-wrap: pretty; }
+.pg > h2 { margin: var(--space-48) 0 var(--space-24); }   /* gaps = the blog article: 48 above every heading and block (32 phones), 24 under h2, 16 under h3, 32 before products and questions */
+.pg > h3 { margin: var(--space-48) 0 var(--space-16); font: 400 var(--fs-32)/2.5rem var(--font-serif); text-wrap: pretty; }
+.pg > h4 { margin: var(--space-32) 0 var(--space-12); font: 400 var(--fs-24)/2rem var(--font-serif); }
+.pg > p + p { margin-top: var(--space-24); }
+.pg > .pg-date { margin: var(--space-16) 0 var(--space-40); font-size: var(--fs-18); line-height: 1.75rem; color: var(--color-muted-on-light); }
+.pg > .pg-date + p { margin-top: 0; }
+.pg strong { font-weight: 600; }
+.pg p a:not(.btn), .pg li:not(.bd-card) a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.pg p a:not(.btn):hover, .pg li:not(.bd-card) a:hover { text-decoration-thickness: 2px; }
+.pg sup { font-size: 0.7em; line-height: 0; vertical-align: super; margin-left: 1px; }   /* = .blp-ref in the blog articles */
+.pg sup a { text-decoration: none !important; color: var(--color-muted-on-light); }
+.pg sup a:hover { color: var(--color-charcoal); text-decoration: underline !important; }
+.pg sup a { padding: 0.25rem; margin: -0.25rem; }
+.pg-reg { font-size: 0.6em; line-height: 0; vertical-align: 0.7em; margin-left: 0.03em; }   /* (R) in serif headings: small and raised, like the blog */
+/* lists */
+.pg > ul:not(.pg-prods), .pg > ol { display: grid; gap: var(--space-16); padding-left: var(--space-24); }
+.pg > ul:not(.pg-prods) { list-style: disc; } .pg > ol { list-style: decimal; }
+.pg > ol { padding-left: var(--space-32); }
+.pg > p + ul, .pg > p + ol { margin-top: var(--space-24); }
+.pg > ul + p, .pg > ol + p { margin-top: var(--space-24); }
+.pg > ol > li::marker { font-weight: 600; }
+.pg li ul { display: grid; gap: var(--space-8); margin-top: var(--space-8); padding-left: var(--space-24); list-style: circle; }
+.pg em { font-style: italic; }
+.pg > ul + .pg-btn, .pg > ol + .pg-btn, .pg > p + .pg-btn { margin-top: var(--space-32); }
+/* note = the blog's "Key takeaways" box; photo = the blog's photos (.blp-fig) */
+.pg-note { margin-top: var(--space-48); padding: var(--space-32); border-radius: var(--radius-card); background: var(--paper); font-size: var(--fs-18); line-height: 1.75rem; }
+.pg-note h2 { font: 400 var(--fs-32)/2.5rem var(--font-serif); margin-bottom: var(--space-16); }
+.pg-fig { margin: var(--space-32) 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 9; }
+.pg-fig img { width: 100%; height: 100%; object-fit: cover; }
+/* table = the blog's comparison table (.blp-glance) */
+.pg-tablehead { margin: var(--space-48) 0 var(--space-24); scroll-margin-top: 6rem; }
+.pg-tablehead .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; margin-bottom: var(--space-12); color: var(--color-muted-on-light); }
+.pg-table { border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.pg-table table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--fs-16); line-height: 1.5rem; }
+.pg-table th, .pg-table td { text-align: left; padding: var(--space-16) var(--space-24); border-top: 1px solid var(--line); vertical-align: middle; }
+.pg-table thead th { border-top: 0; font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted-on-light); background: var(--paper); }
+.pg-table tbody th { font-weight: 600; }
+.pg-table td:last-child { color: var(--color-muted-on-light); }
+.pg-small { display: grid; gap: var(--space-4); margin-top: var(--space-16); font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-muted-on-light); }
+/* one product = the block of the Hydrolyzed Collagen page (.seo-one): photo left, title, price, text, button */
+.pg-one { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-64); align-items: center; margin: var(--space-48) 0; }
+.pg-one__ph { position: relative; display: block; aspect-ratio: 1; border-radius: var(--radius-card); background: var(--paper); overflow: hidden; }
+.pg-one__ph img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; filter: drop-shadow(0 1.375rem 1.25rem color-mix(in srgb, var(--color-charcoal) 22%, transparent)); }
+.pg-one__t { font: 400 var(--fs-48)/3.25rem var(--font-serif); letter-spacing: -0.01em; }
+.pg-one__buy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); margin-top: var(--space-16); font: 400 var(--fs-24)/2rem var(--font-sans); }
+.pg-one__buy s { color: var(--color-muted-on-light); } .pg-one__buy strong { font-weight: 500; }
+.pg-one__x { margin-top: var(--space-24); font-size: var(--fs-18); line-height: 1.75rem; color: var(--color-muted-on-light); }
+.pg-one .btn { width: 100%; margin-top: var(--space-48); }
+/* products = the shop cards as on the collection pages ("Choose options"), three in a row at the same size; phones one under another like the Shop's bundles */
+.pg-prods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); font-size: var(--fs-16); line-height: 1.5rem; }
+.pg > h2 + .pg-prods { margin-top: var(--space-32); }
+.bd-card { display: flex; flex-direction: column; }
+.bd-card__media { position: relative; aspect-ratio: 1 / 1; border-radius: 1rem; background: var(--paper); overflow: hidden; }
+.bd-card__media > a { position: absolute; inset: 0; display: grid; place-items: center; isolation: isolate; }
+.bd-card__stand { position: relative; display: grid; justify-items: center; width: 100%; }
+.bd-card__img { width: var(--bd-w, 70%); height: auto; object-fit: contain; transition: transform 0.8s var(--ease-out); }
+.bd-card__img[src*="ritual"] { --bd-w: 85%; margin-top: 2.6%; }
+.bd-card__img[src*="ultimate"] { --bd-w: 90%; margin-top: 12.6%; }
+.bd-card__img[src*="/products/"] { --bd-w: 62%; filter: drop-shadow(0 1.375rem 1.25rem color-mix(in srgb, var(--color-charcoal) 22%, transparent)); }   /* one product: square photo */
+.bd-card__alt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 0.6s var(--ease-out), transform 1.2s var(--ease-out); }
+.bd-card:hover .bd-card__img, .bd-card:focus-within .bd-card__img { transform: scale(1.03); }
+.bd-card:hover .bd-card__alt, .bd-card:focus-within .bd-card__alt { opacity: 1; transform: none; }
+.bd-card__badges { position: absolute; top: var(--space-12); left: var(--space-12); z-index: 2; display: flex; gap: var(--space-4); }
+.bd-card__badge { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--space-12); border-radius: var(--radius-pill); background: var(--color-copper); color: var(--color-white); font: 500 var(--fs-14)/1.25rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.bd-card__info { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: 0.125rem; margin-top: var(--space-16); }
+.bd-card__info h3 { font: 400 var(--fs-24)/2rem var(--font-serif); }
+.bd-card__info h3 a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out); }
+.bd-card__info h3 a:hover { background-size: 100% 1px; }
+.bd-card__facts { min-height: 3rem; }
+.bd-card__buy { display: flex; align-items: baseline; column-gap: var(--space-8); margin-top: var(--space-16); }
+.bd-card__amt { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-8); }
+.bd-card__from, .bd-card__was { font: 400 var(--fs-20)/1.75rem var(--font-sans); color: var(--color-muted-on-light); }
+.bd-card__was { text-decoration: line-through; }
+.bd-card__price { font: 500 var(--fs-20)/1.75rem var(--font-sans); }
+.bs-add { display: flex; align-items: center; justify-content: center; width: 100%; height: 3rem; margin-top: var(--space-16); border-radius: var(--radius-pill); background: var(--color-charcoal); color: var(--color-white); font: 500 var(--fs-16)/1.5rem var(--font-sans); text-decoration: none; transition: background-color 0.2s; }
+.bs-add:hover { background: var(--color-graphite); }
+@media (prefers-reduced-motion: reduce) { .bd-card__img, .bd-card__alt { transition: none; } }
+/* references = the blog article's fold-out list (.bpe__src) */
+.pg-refs { margin-top: var(--space-24); border-block: 1px solid var(--line); font-size: var(--fs-16); line-height: 1.5rem; }
+.pg-refs summary { display: flex; justify-content: space-between; padding: var(--space-24) 0; cursor: pointer; list-style: none; font: 500 var(--fs-18)/1.75rem var(--font-sans); }
+.pg-refs summary::-webkit-details-marker { display: none; }
+.pg-refs summary::after { content: "+"; font-weight: 400; }
+.pg-refs[open] summary::after { content: "\2212"; }
+.pg-refs ol { display: grid; gap: var(--space-12); padding: 0 0 var(--space-24) var(--space-24); list-style: decimal; color: var(--color-muted-on-light); overflow-wrap: anywhere; }
+.pg-refs li { scroll-margin-top: 7rem; }
+/* disclaimer: the blog post's */
+.pg-legal { margin-top: var(--space-64); display: grid; gap: var(--space-8); font-size: var(--fs-14); line-height: 1.25rem; color: var(--color-muted-on-light); }
+.pg-legal__h { font-weight: 500; color: var(--color-charcoal); }
+.pg-legal p + .pg-legal__h { margin-top: var(--space-8); }
+@media (max-width: 767px) {
+  .pgb { padding-top: 3.5rem; }
+  .pg { font-size: var(--fs-18); line-height: 1.75rem; }
+  .pg h1 { font-size: var(--fs-36); line-height: 2.5rem; }
+  .pg > .pg-date { margin-bottom: var(--space-24); font-size: var(--fs-16); line-height: 1.5rem; }
+  .pg > h2, .pg-tablehead h2 { font-size: var(--fs-32); line-height: 2.5rem; }
+  .pg > h2 { margin: var(--space-32) 0 var(--space-16); }
+  .pg > h3 { margin: var(--space-32) 0 var(--space-12); font-size: var(--fs-24); line-height: 2rem; }
+  .pg > h4 { font-size: var(--fs-20); line-height: 1.75rem; }
+  .pg > p + p, .pg > p + ul, .pg > p + ol, .pg > ul + p, .pg > ol + p { margin-top: var(--space-16); }
+  .pg > h2 + .pg-prods { margin-top: var(--space-24); }
+  .pg > ul + .pg-btn, .pg > ol + .pg-btn, .pg > p + .pg-btn { margin-top: var(--space-24); }
+  .pg-legal { margin-top: var(--space-40); }
+  .pg-note { margin-top: var(--space-24); padding: var(--space-24); }
+  .pg-fig { margin: var(--space-24) 0; border-radius: var(--radius-md); }
+  .pg-tablehead { margin: var(--space-32) 0 var(--space-24); }
+  .pg-tablehead .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; margin-bottom: var(--space-8); }
+  .pg-table th, .pg-table td { padding: var(--space-12) var(--space-8); }
+  .pg-table th:first-child { width: 44%; padding-left: var(--space-16); }
+  .pg-table thead th { letter-spacing: 0.05em; }
+  .pg-one { grid-template-columns: minmax(0, 1fr); gap: var(--space-24); margin: var(--space-32) 0; }
+  .pg-one__ph { border-radius: var(--radius-lg); }
+  .pg-one__t { font-size: var(--fs-36); line-height: 2.5rem; }
+  .pg-one__buy { font-size: var(--fs-20); }
+  .pg-one .btn { margin-top: var(--space-32); }
+  .pg-prods { grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
+  .bd-card__badges { top: var(--space-8); left: var(--space-8); }
+  .bd-card__info { margin-top: var(--space-12); }
+  .bd-card__facts { min-height: 0; }
+  .bd-card__buy { margin-top: var(--space-8); }
+  .bd-card__from, .bd-card__was, .bd-card__price { font-size: var(--fs-18); line-height: 1.5rem; }
+  .bs-add { height: 2.75rem; margin-top: var(--space-12); }
+}
+</style>
+<style>
+/* questions = the homepage block: centred title, first answer open, 16px answers */
+.pg-faq { margin: var(--space-96) 0; }
+.fqb__head { text-align: center; margin-bottom: var(--space-48); }
+.fqb__head .t-eyebrow { font-size: var(--fs-16); line-height: 1.5rem; color: var(--color-muted-on-light); margin-bottom: var(--space-12); }
+.fqb__list { border-top: 1px solid var(--line); }
+.fqb__item { border-bottom: 1px solid var(--line); }
+.fqb__item summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-16); padding: var(--space-24) 0; cursor: pointer; list-style: none; font: 400 var(--fs-24)/2rem var(--font-serif); }
+.fqb__item summary::-webkit-details-marker { display: none; }
+.fqb__sign { position: relative; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--color-charcoal) 25%, transparent); transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+.fqb__sign::before, .fqb__sign::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.875rem; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform 0.35s var(--ease-out); }
+.fqb__sign::after { transform: translate(-50%, -50%) rotate(90deg); }
+.fqb__item summary:hover .fqb__sign { border-color: var(--color-charcoal); }
+.fqb__item[open] .fqb__sign { background: var(--color-charcoal); color: var(--color-white); border-color: var(--color-charcoal); }
+.fqb__item[open] .fqb__sign::after { transform: translate(-50%, -50%) rotate(0deg); }
+.fqb__a { padding: 0 var(--space-64) var(--space-24) 0; color: var(--color-muted-on-light); }
+.motion .fqb__item[open] .fqb__a { animation: fqb-in 0.45s var(--ease-out); }
+@keyframes fqb-in { from { opacity: 0; transform: translateY(-0.5rem); } }
+.fqb__a p + p { margin-top: var(--space-16); }
+@media (max-width: 767px) { .pg-faq { margin: var(--space-64) 0; } .fqb__head { margin-bottom: var(--space-32); } .fqb__head .t-eyebrow { font-size: var(--fs-14); line-height: 1.25rem; } .fqb__item summary { padding: var(--space-16) 0; font-size: var(--fs-20); line-height: 1.75rem; } .fqb__a { padding: 0 0 var(--space-16); } }
+</style>
+<main id="main">
+<section class="band band--white pgb"><div class="container"><article class="pg">
+
+<!-- PAGE TITLE + DATE (every basic page) -->
+<h1>Why Nubonta Collagen Peptides?</h1>
+<p class="pg-date">Last updated: <time datetime="2026-12-23">December 23, 2026</time></p>
+
+<!-- PLAIN TEXT: paragraphs, bold, links -->
+<p>Not your average collagen. Nubonta™ Collagen Peptides Total Body Formula brings together four patented bioactive collagen peptides, chosen to support bones, joints, skin, hair, and nails.*</p>
+<p>Read below to see what is inside each scoop, the <a href="#amino">full amino acid profile</a>, and <strong>the research behind the ingredients</strong>. If you have a question, our <a href="/contact/">customer care team</a> is happy to help.</p>
+
+<!-- HEADINGS: h2, h3, h4 -->
+<h2>What is inside</h2>
+<p>Each peptide has its own job, and one scoop a day covers all four.</p>
+<h3>FORTIBONE<span class="pg-reg">®</span> for bones</h3>
+<p>FORTIBONE® has been studied in postmenopausal women at a daily amount of 5 g, the same amount you get in one scoop.<sup><a href="#ref-1" aria-label="Reference 1">1</a></sup> A follow-up study observed the same daily amount over a longer period.<sup><a href="#ref-2" aria-label="Reference 2">2</a></sup></p>
+<h3>FORTIGEL<span class="pg-reg">®</span> for joints</h3>
+<p>FORTIGEL® has been studied in young, physically active adults, also at 5 g a day.<sup><a href="#ref-3" aria-label="Reference 3">3</a></sup></p>
+<h4>Who took part</h4>
+<p>Adults between 18 and 30 years old, over 12 weeks.</p>
+
+<!-- BULLET LIST -->
+<h2>One scoop, four peptides</h2>
+<ul>
+<li><strong>5 g of FORTIBONE®:</strong> supports bone density and bone formation*</li>
+<li><strong>5 g of FORTIGEL®:</strong> supports joint health*</li>
+<li><strong>2.5 g of VERISOL®:</strong> supports hair, skin, and nails*</li>
+<li><strong>500 mg of TENDON SUPPORT MATRIX:</strong> supports ligaments and tendons*</li>
+</ul>
+
+<!-- NUMBERED LIST -->
+<h2>How to use it</h2>
+<ol>
+<li>Add one scoop to a drink you already have every day:
+<ul><li>plain water, coffee, or tea</li><li>a smoothie or a glass of milk</li></ul></li>
+<li>Stir until it dissolves. It works in hot and cold drinks.</li>
+<li>Take it every day, at the time that suits you best.</li>
+</ol>
+
+<!-- HIGHLIGHTED NOTE -->
+<div class="pg-note"><h2>Before you start</h2><p>If you are pregnant, nursing, taking medication, or have a medical condition, talk to your doctor before you start a new supplement.</p></div>
+
+<!-- PHOTO -->
+<figure class="pg-fig"><img src="/v2/shared/media/lifestyle/yoga-beach-tree-pose.webp" alt="A woman balancing in tree pose on the beach" loading="lazy"></figure>
+
+<!-- TABLE: label, title, table, notes -->
+<div class="pg-tablehead" id="amino"><p class="t-eyebrow">Technical information</p><h2>Typical amino acid composition</h2></div>
+<div class="pg-table"><table>
+<caption class="sr-only">Typical amino acid composition of Nubonta Collagen Peptides</caption>
+<thead><tr><th scope="col">Amino acid</th><th scope="col">g / 100 g**</th><th scope="col">Per 100 amino acids</th></tr></thead>
+<tbody>
+<tr><th scope="row">Alanine</th><td>8.6</td><td>10.7</td></tr>
+<tr><th scope="row">Arginine</th><td>7.3</td><td>4.5</td></tr>
+<tr><th scope="row">Aspartic acid</th><td>5.8</td><td>4.8</td></tr>
+<tr><th scope="row">Glutamic acid</th><td>10.2</td><td>7.7</td></tr>
+<tr><th scope="row">Glycine</th><td>22.2</td><td>32.6</td></tr>
+<tr><th scope="row">Histidine</th><td>1.0</td><td>0.6</td></tr>
+<tr><th scope="row">Hydroxyproline</th><td>11.9</td><td>10.0</td></tr>
+<tr><th scope="row">Isoleucine</th><td>1.4</td><td>1.1</td></tr>
+<tr><th scope="row">Leucine</th><td>2.7</td><td>2.3</td></tr>
+<tr><th scope="row">Methionine</th><td>0.9</td><td>0.7</td></tr>
+<tr><th scope="row">Phenylalanine</th><td>2.1</td><td>1.4</td></tr>
+<tr><th scope="row">Proline</th><td>12.7</td><td>12.1</td></tr>
+<tr><th scope="row">Serine</th><td>3.2</td><td>3.4</td></tr>
+<tr><th scope="row">Threonine</th><td>1.8</td><td>1.7</td></tr>
+<tr><th scope="row">Lysine</th><td>3.6</td><td>2.6</td></tr>
+<tr><th scope="row">Hydroxylysine</th><td>1.6</td><td>1.1</td></tr>
+<tr><th scope="row">Tyrosine</th><td>0.8</td><td>0.4</td></tr>
+<tr><th scope="row">Valine</th><td>2.4</td><td>2.3</td></tr>
+</tbody></table></div>
+<div class="pg-small"><p>Includes the branded ingredients FORTIBONE®, FORTIGEL®, VERISOL®, and TENDON SUPPORT MATRIX.</p><p>** Grams of amino acid per 100 g of crude protein.</p></div>
+<h3>Method</h3>
+<p><em>The amino acid composition was determined by amino acid analysis as described in Pharm. Eu. 2.2.56 (Version 8).</em></p>
+
+<!-- ONE PRODUCT, BIG (when the page is about that product; repeat for a second one) -->
+<div class="pg-one"><a class="pg-one__ph" href="/pdp/v1/?formula=total" tabindex="-1" aria-hidden="true"><img src="/v2/shared/media/products/collagen-total-pouch-2026-12-02.webp" alt="" loading="lazy"></a>
+<div><h2 class="pg-one__t">Collagen Peptides</h2><p class="pg-one__buy"><span>From</span><s><span class="sr-only">Was </span>$59.00</s><strong><span class="sr-only">Now </span>$53.10</strong><span class="bd-card__badge">10% off</span></p><p class="pg-one__x">Four patented collagen peptides in one daily scoop, for bones, joints, skin, hair, and nails.*</p><a class="btn btn--dark" href="/pdp/v1/?formula=total">Shop now<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">: Collagen Peptides</span></a></div></div>
+<!-- PRODUCT CARDS, THREE IN A ROW (the shop cards; use when the page offers a choice) -->
+<h2>Ways to get started</h2>
+<ul class="pg-prods" role="list">
+<li class="bd-card"><div class="bd-card__media"><a href="/pdp/v1/?formula=total" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/products/collagen-total-pouch-2026-12-02.webp" alt="" width="900" height="900" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/lifestyle/hover-collagen.webp" alt="" loading="lazy"></a><div class="bd-card__badges"><span class="bd-card__badge">10% off</span></div></div>
+<div class="bd-card__info"><h3><a href="/pdp/v1/?formula=total">Total Body Collagen</a></h3><p class="t-body muted bd-card__facts">Four patented collagen peptides for bones, joints, skin, hair, and&nbsp;nails.*</p><div class="bd-card__buy"><span class="bd-card__from">From</span><div class="bd-card__amt"><p class="bd-card__was"><span class="sr-only">Was </span>$59.00</p><p class="bd-card__price"><span class="sr-only">Now </span>$53.10</p></div></div></div>
+<a class="bs-add" href="/pdp/v1/?formula=total">Choose options<span class="sr-only"> for Total Body Collagen</span></a></li>
+<li class="bd-card"><div class="bd-card__media"><a href="/shop/#sh-bundles" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-ritual-group-2026-12-02b.webp" alt="" width="807" height="540" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-ritual-hover-2026-12-02.webp" alt="" loading="lazy"></a><div class="bd-card__badges"><span class="bd-card__badge">10% off</span></div></div>
+<div class="bd-card__info"><h3><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></h3><p class="t-body muted bd-card__facts">Collagen Peptides, Creatine and Daily Minerals. A simple daily ritual for bone and&nbsp;muscle.*</p><div class="bd-card__buy"><span class="bd-card__from">From</span><div class="bd-card__amt"><p class="bd-card__was"><span class="sr-only">Was </span>$136.98</p><p class="bd-card__price"><span class="sr-only">Now </span>$123.28</p></div></div></div>
+<a class="bs-add" href="/shop/#sh-bundles">Choose options<span class="sr-only"> for Bone Renewal Ritual</span></a></li>
+<li class="bd-card"><div class="bd-card__media"><a href="/shop/#sh-bundles" tabindex="-1" aria-hidden="true"><span class="bd-card__stand"><img class="bd-card__img" src="/v2/shared/media/bundles/bundle-ultimate-group-2026-12-02b.webp" alt="" width="805" height="401" loading="lazy"></span><img class="bd-card__alt" src="/v2/shared/media/bundles/bundle-ultimate-hover-2026-12-02.webp" alt="" loading="lazy"></a><div class="bd-card__badges"><span class="bd-card__badge">10% off</span></div></div>
+<div class="bd-card__info"><h3><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></h3><p class="t-body muted bd-card__facts">Six formulas, including Collagen, Creatine, Daily Minerals and Omega-3, for the complete&nbsp;routine.*</p><div class="bd-card__buy"><span class="bd-card__from">From</span><div class="bd-card__amt"><p class="bd-card__was"><span class="sr-only">Was </span>$229.00</p><p class="bd-card__price"><span class="sr-only">Now </span>$206.10</p></div></div></div>
+<a class="bs-add" href="/shop/#sh-bundles">Choose options<span class="sr-only"> for Ultimate Bone Strength</span></a></li>
+</ul>
+<!-- CONTACT DETAILS -->
+<h2>Questions about this page</h2>
+<p>If you need this information in another format, or help placing an order, get in touch:</p>
+<ul>
+<li><strong>Email:</strong> <a href="mailto:customercare@healthybonesco.com">customercare@healthybonesco.com</a></li>
+<li><strong>Phone:</strong> <a href="tel:+18887881992">+1 (888) 788-1992</a></li>
+</ul>
+
+<!-- BUTTON ON ITS OWN -->
+<p class="pg-btn"><a class="btn btn--dark" href="/contact/">Contact us<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+
+<!-- QUESTIONS -->
+<section class="pg-faq" aria-labelledby="pg-faq-t">
+<div class="fqb__head"><p class="t-eyebrow">Good to know</p><h2 class="t-heading-serif" id="pg-faq-t">Frequently asked questions</h2></div>
+<div class="fqb__list">
+<details class="fqb__item" open><summary>Can I mix it into hot drinks?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a"><p>Yes. It dissolves in hot and cold drinks, and you can stir it into soups, yogurt, and smoothies too.</p></div></details>
+<details class="fqb__item"><summary>Does it have a flavor?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a"><p>Total Body Formula is unflavored, so it blends into whatever you already drink.</p></div></details>
+<details class="fqb__item"><summary>How many servings are in one pouch?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a"><p>There are 30 servings in each pouch, one for every day of the month.</p></div></details>
+</div>
+</section>
+<!-- DISCLAIMER (any page that talks about health) -->
+<div class="pg-legal"><p class="pg-legal__h">Medical Disclaimer:</p><p>The information shared above is for informational purposes only and is not intended to provide medical or nutrition therapy advice; it does not diagnose, treat or cure any disease, condition; it is not to be used as a replacement or substitute for medical advice provided by physicians and trained medical professionals.</p><p>If you are under the care of a healthcare professional or are currently using prescription medications, you should discuss any dietary and lifestyle changes or potential dietary supplements use with your doctor. You should not discontinue any prescription medications without first consulting your doctor.</p><p class="pg-legal__h">FDA Disclaimer:</p><p>The information on this website has not been evaluated by the Food & Drug Administration or any other medical body. We do not aim to diagnose, treat, cure or prevent any illness or disease. Information is shared for educational purposes only. The content of this page is not intended to be a substitute for professional medical advice, diagnosis, or treatment. Users should not disregard, or delay in obtaining, medical advice for any medical condition they may have, and should seek the assistance of their health care professionals for any such conditions.</p><p>You must consult your doctor before acting on any content on this website, especially if you are pregnant, nursing, taking medication, or have a medical condition.</p></div>
+
+<!-- REFERENCES -->
+<details class="pg-refs"><summary>References (3)</summary><ol>
+<li id="ref-1">König D, Oesser S, Scharla S, Zdzieblik D, Gollhofer A. Specific collagen peptides improve bone mineral density and bone markers in postmenopausal women: a randomized controlled study. Nutrients. 2018;10(1):97. doi:10.3390/nu10010097.</li>
+<li id="ref-2">Zdzieblik D, Oesser S, König D. Specific bioactive collagen peptides in osteopenia and osteoporosis: long-term observation in postmenopausal women. J Bone Metab. 2021;28(3):207-213. doi:10.11005/jbm.2021.28.3.207.</li>
+<li id="ref-3">Zdzieblik D, Brame J, Oesser S, Gollhofer A, König D. The influence of specific bioactive collagen peptides on knee joint discomfort in young physically active adults: a randomized controlled trial. Nutrients. 2021;13(2):523. doi:10.3390/nu13020523.</li>
+</ol></details>
+
+</article></div></section>
+<!-- BANNER (always last): the same one as under the blog articles and recipes -->
+<section class="sp" aria-labelledby="sp-title">
+  <div class="sp__in">
+    <div class="sp__copy">
+      <p class="t-eyebrow sp__eyebrow">Mentioned on this page</p>
+      <h2 class="sp__title" id="sp-title">Rebuild And Restore From <br class="sp-br">The Inside Out</h2>
+      <p class="sp__text">Support your bones, skin, and joints with collagen peptides <br class="sp-br">for a stronger, healthier you.</p>
+      <a class="btn btn--dark sp__btn" href="/pdp/v1/?formula=total">Shop collagen peptides<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="sp__artbox" aria-hidden="true"><div class="sp__art"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-total-soft-2026-12-02.svg" alt="" style="left:88.39px;top:264.4px;width:252.21px;height:77.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-hard-2026-12-02.svg" alt="" style="left:112.9px;top:288.9px;width:203.19px;height:23.2px" loading="lazy"><span class="sp-l sp-clip" style="left:195px;top:17px;width:255px;height:277px"><img src="/v2/shared/media/promo/story-promo-pouch-bone-2026-12-02.webp" alt="" style="left:0;top:-6.14%;width:119.22%;height:109.75%" loading="lazy"></span><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-bone-soft-2026-12-02.svg" alt="" style="left:211.39px;top:251.4px;width:252.21px;height:72.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-hard-2026-12-02.svg" alt="" style="left:235.9px;top:272.9px;width:203.19px;height:23.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-basic-soft-2026-12-02.svg" alt="" style="left:-32.61px;top:249.4px;width:252.21px;height:71.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-shadow-basic-hard-2026-12-02.svg" alt="" style="left:-8.1px;top:269.9px;width:203.19px;height:22.2px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-pouch-basic-2026-12-02.webp" alt="" style="left:-11px;top:17px;width:195px;height:268px" loading="lazy"><img class="sp-l" src="/v2/shared/media/promo/story-promo-pouch-total-2026-12-02.webp" alt="" style="left:101px;top:0px;width:222px;height:304px" loading="lazy"><span class="sp-l sp__badge"><img src="/v2/shared/media/promo/story-promo-badge-base-2026-12-02.svg" alt="" loading="lazy"><img class="sp__ring" src="/v2/shared/media/promo/story-promo-badge-ring-2026-12-02.svg" alt="" loading="lazy"></span></div></div>
+  </div>
+</section>
+<style>
+.sp { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: 28rem; padding: var(--space-64) var(--page-margin);
+  background: linear-gradient(to top, #f3f0ed 21.9%, color-mix(in srgb, var(--color-stone) 50%, #f3f0ed)); }   /* #f3f0ed = Figma's warm white (Stone on White); top toned down to half-way to Stone (user 2026-12-02, Figma: full Stone) */
+.sp::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/v2/shared/media/promo/story-promo-texture-2026-12-02.webp") center / cover; mix-blend-mode: multiply; opacity: 0.4; }
+.sp__in { display: flex; align-items: flex-end; gap: 3.5rem; }
+.sp__artbox { order: -1; }   /* user 2026-12-02: pouches left, copy right (Figma had them the other way) */
+.sp__copy { display: flex; flex-direction: column; align-items: center; width: 42.8125rem; max-width: 100%; text-align: center; }
+.sp__eyebrow { font-size: var(--fs-16); color: var(--color-muted-on-light); }
+.sp__title { margin: var(--space-12) 0 0; font: 400 var(--fs-48)/3.25rem var(--font-serif); letter-spacing: -0.01em; color: var(--color-charcoal); }
+.sp__text { margin: var(--space-16) 0 0; max-width: 39.0625rem; font: 400 var(--fs-20)/1.75rem var(--font-sans); color: var(--color-muted-on-light); }
+.sp__btn { margin-top: var(--space-32); }   /* text -> button 32px (user 2026-12-02; Figma 48) */
+.sp__btn .icon { width: 1.125rem; height: 1.125rem; }
+.sp__artbox { --s: 1; flex: none; width: calc(450px * var(--s)); height: calc(312px * var(--s)); }
+.sp__art { position: relative; width: 450px; height: 312px; transform: scale(var(--s)); transform-origin: 0 0; }
+.sp-l { position: absolute; display: block; max-width: none; }
+.sp-clip { overflow: hidden; }
+.sp-clip img { position: absolute; max-width: none; }
+.sp__badge { left: 345.1px; top: -35.9px; width: 149.8px; height: 150.2px; }   /* user 2026-12-02: 25% bigger than Figma (circle 100 -> 125px),
+   its centre moved 14px in (420,40 in the pouch group; Figma 434.5,36) so the ring stays inside the screen on phones. The SVG is 119.8 x 120.2 with
+   the circle centred at 58.84,60.69 (Figma's export margin), so the spin turns around that point, not the box centre. */
+.sp__badge img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sp__ring { transform-origin: 49.11% 50.51%; animation: sp-spin 24s linear infinite; }   /* text ring turns slowly, the copper n stays upright */
+@keyframes sp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sp__ring { animation: none; } }
+@media (max-width: 1100px) { .sp__in { gap: var(--space-40); } .sp__artbox { --s: 0.8; } .sp__copy { width: auto; flex: 1; } }
+@media (max-width: 900px) { .sp__in { flex-direction: column; align-items: center; gap: var(--space-48); } .sp__artbox { order: 0; } .sp__copy { width: 100%; } .sp__artbox { --s: 0.9; } }
+@media (max-width: 767px) {
+  .sp { min-height: 0; padding: var(--space-48) var(--page-margin); }
+  .sp__eyebrow { font-size: var(--fs-14); }
+  .sp__title { margin-top: var(--space-8); font-size: var(--fs-36, 2.25rem); line-height: 2.5rem; text-wrap: balance; }
+  .sp__text { font-size: var(--fs-18); line-height: 1.75rem; }
+  .sp-br { display: none; }
+  .sp__btn { width: 100%; margin-top: var(--space-32); }
+  .sp__in { gap: var(--space-40); }
+  .sp__artbox { --s: 0.72; }
+}
+@media (max-width: 359px) { .sp__artbox { --s: 0.62; } }
+</style>
+</main>
+<!-- ===== section: 900-footer.html ===== -->
+<!-- 2026-11-27 (user: "connect all pages"): Shop / Learn links point to the real pages (Policies + Ingredients have no pages yet).
+ Section: footer. REBUILT 2026-11-17 from the user's Figma frame "footer update" (node 6872:4522), after the client's video:
+     tagline "Strengthen the structure that carries your life." (THE tagline), wordmark at a normal size, link columns like the client's
+     other sites (Shop / Learn / Policies / Connect), then a Charcoal card: Bonecoach Approved stamp, the Stronger Bones companies
+     (Nubonta, Bonecoach, OsteoIQ), the press logos running, the 4 causes; copyright bar. No copper n.
+     Same dark band as before (#161615 + silk shadow + grain). Previous footer: v2/_backup-2026-11-17-figma/900-footer.html.
+     PLACEHOLDERS: link targets (#), phone number (from the Figma frame), social handles. -->
+<style>
+.ft { position: relative; isolation: isolate; overflow: hidden; background: color-mix(in srgb, var(--color-graphite) 25%, var(--color-charcoal)); color: var(--color-white); --focus: var(--color-white); padding-top: calc(var(--space-96) + var(--ft-overlap, 0rem)); }   /* --ft-overlap: room for the newsletter banner that hangs into the footer (set in 890-newsletter) */
+.ft::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("/v2/shared/media/textures/silk-shadow.webp") center / cover no-repeat; mix-blend-mode: multiply; }
+.ft::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 200px 200px; }
+
+.ft__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.ft__brand { grid-column: 1 / span 4; display: grid; row-gap: var(--space-32); }
+.ft__logo { width: 23rem; max-width: 100%; height: auto; }   /* 369px, as in Figma */
+.ft__tagline { font: 400 var(--fs-32)/2.5rem var(--font-serif); color: var(--color-stone); }
+/* the tagline rule (client 2026-11-23): always 2 lines, "Strengthen the structure" / "that carries your life.", life in italic */
+.ft__tagline span { display: block; white-space: nowrap; }
+body .ft__tagline em { font-style: italic; }
+.ft__nav { grid-column: 5 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr); column-gap: var(--gutter); }
+.ft__nav h3 { font: 400 1.125rem/1.5rem var(--font-sans); color: var(--color-stone); margin-bottom: var(--space-12); }
+.ft__nav ul { display: grid; row-gap: var(--space-12); }
+.ft__nav ul a { font: 400 var(--fs-16)/1.5rem var(--font-sans); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease-out); }
+.ft__nav ul a:hover { background-size: 100% 1px; }
+/* Connect column */
+.ft__connect h3 { margin-bottom: var(--space-16); padding-bottom: var(--space-16); border-bottom: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent); }
+.ft__connect p { font: 400 var(--fs-16)/1.5rem var(--font-sans); }
+.ft__connect > * + * { margin-top: var(--space-16); }
+.ft__phone { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-12); font: 400 1.125rem/1.5rem var(--font-sans); text-decoration: none; }
+.ft__phone:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ft__phone span { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: var(--radius-sm); background: var(--color-charcoal); }
+.ft__phone img { width: 0.875rem; height: auto; }
+.ft__nav .ft__social { display: flex; gap: var(--space-16); }
+.ft__nav .ft__social a { display: block; border-radius: var(--radius-sm); background: none; transition: opacity 0.25s; }
+.ft__nav .ft__social a:hover { opacity: 0.7; }
+.ft__social img { display: block; width: 1.875rem; height: 1.875rem; }
+
+/* the card: Bonecoach Approved, the Stronger Bones companies, press, causes */
+.ft__card { margin-top: var(--space-48); padding: var(--space-24) 0; border-radius: var(--radius-card); background: var(--color-charcoal); display: grid; justify-items: center; row-gap: var(--space-24); text-align: center; overflow: hidden; }
+.ft__stamp { width: 5rem; height: auto; }
+.ft__card h3 { font: 500 var(--fs-16)/1.5rem var(--font-sans); letter-spacing: 0.02em; text-transform: uppercase; }
+.ft__logos { display: flex; justify-content: center; align-items: center; gap: var(--space-48); }
+.ft__logos li, .ft__logos a { display: flex; align-items: center; }   /* 2026-11-18: no inline-image baseline gap, so the 3 logos are centred on one line */
+.ft__logos img { display: block; }
+.ft__logos .ft__nb { width: 8.375rem; height: auto; }
+.ft__logos .ft__bc, .ft__logos .ft__oiq { width: 9.375rem; height: auto; }
+.ft__logos .ft__bc { transform: translateY(0.5rem); }   /* 2026-11-18 user: optical centring, Bonecoach 8px lower */
+.ft__press { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ft__press { margin-bottom: 0.375rem; }   /* user 2026-11-20: 32px from the press logos to "By supporting..." (was 26px as measured on the logos) */
+.ft__press-row { display: flex; align-items: center; gap: 4.6875rem; width: max-content; }
+.ft__press-row img { height: 2.1875rem; width: auto; opacity: 0.3; }
+.motion .ft__press-row { animation: ft-press 60s linear infinite; }
+@keyframes ft-press { to { transform: translateX(calc(-50% - 2.34375rem)); } }
+html:not(.motion) .ft__press-row { flex-wrap: wrap; justify-content: center; width: auto; row-gap: var(--space-24); padding-inline: var(--space-24); }
+html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
+.ft__causes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-48); width: min(61.25rem, 100% - 3rem); align-items: start; }
+.ft__causes li { display: grid; grid-template-rows: 3.5rem auto; justify-items: center; align-items: start; row-gap: var(--space-12); }
+.ft__causes li > img, .ft__causes li > a { align-self: center; }   /* user 2026-11-20: every logo centred in the same 56px row, captions start on one line */
+.ft__causes img { height: 3.5rem; width: auto; }
+.ft__causes .ft__sims { height: 2.5rem; }   /* user 2026-11-20 (client): too big at 56px; 40px tall like healthybonesco.com (its own 140 x 40 size) */
+.ft__causes span { font: 400 var(--fs-14)/1.25rem var(--font-sans); }
+
+.ft__fda { max-width: 48rem; margin: var(--space-32) auto 0; text-align: center; font: 400 var(--fs-12)/1rem var(--font-sans); color: color-mix(in srgb, var(--color-white) 75%, transparent); }   /* 2026-11-18: FDA line back (required) */
+.ft__bottom { margin-top: var(--space-24); padding: var(--space-12) 0; background: var(--color-charcoal); text-align: center; }
+.ft__bottom p { font: 400 var(--fs-12)/1rem var(--font-sans); }
+
+/* user 2026-11-20: spacing of the Charcoal card matched to bonecoach.com's footer box (measured at 1440: companies 60px apart, 40px from them to
+   the press logos, ~48px from the press logos to "By supporting...", causes ~270px apart). Tablets and up; phones keep their own spacing. */
+@media (min-width: 768px) {
+  .ft__logos { gap: 3.75rem; margin-bottom: var(--space-16); }   /* 24px row gap + 16 = 40px to the press logos */
+  .ft__press { margin-bottom: var(--space-24); }   /* 24 + 24 = 48px to "By supporting..." */
+  .ft__causes { width: min(67.5rem, 100% - 3rem); }   /* columns ~270px apart (were 257) */
+}
+/* user 2026-11-20: equal columns left the outer two (shorter captions) looking far out; now each column is as wide as its caption and the
+   SPACE BETWEEN them is equal (80px), so the group reads as one balanced row */
+@media (min-width: 1024px) {
+  .ft__causes { grid-template-columns: repeat(4, auto); justify-content: center; column-gap: 5rem; width: auto; }
+}
+/* 1024-1279 (user 2026-11-23, tagline rule): the 2-line tagline is ~345px wide and the 3-column brand cell was 218px, so the brand sits on its own row above the 4 link columns */
+@media (max-width: 1279px) { .ft__brand, .ft__nav { grid-column: 1 / -1; } .ft__nav { margin-top: var(--space-48); } }
+@media (max-width: 1023px) {
+  .ft__brand, .ft__nav { grid-column: 1 / -1; }
+  .ft__nav { margin-top: var(--space-48); grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-40); }
+  .ft__causes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-32); }
+}
+/* phones (designed at 375px): 48px section spacing, nothing under 14px except the copyright */
+@media (max-width: 767px) {
+  .ft { padding-top: calc(var(--space-48) + var(--ft-overlap, 0rem)); }
+  .ft__brand { row-gap: var(--space-16); }
+  .ft__logo { width: 12rem; }
+  .ft__tagline { font-size: var(--fs-24); line-height: 2rem; }
+  .ft__nav { margin-top: var(--space-32); row-gap: var(--space-32); }
+  .ft__connect { grid-column: 1 / -1; }
+  /* phones (user 2026-11-24): logo + tagline centred; the link block keeps its structure (Shop | Learn, Policies, Connect) and left-aligned text,
+     but sits as one centred block with equal space left and right */
+  .ft__brand { justify-items: center; text-align: center; }
+  .ft__nav { grid-template-columns: max-content max-content; column-gap: var(--space-64); width: max-content; max-width: 100%; margin-inline: auto; }
+  .ft__card { margin-top: var(--space-32); }
+  /* 2026-11-18 user: phone card laid out like healthybonesco.com's footer box: one centred column (stamp, heading, the 3 company logos
+     stacked, press marquee, heading, the 4 causes stacked) */
+  .ft__card { padding: var(--space-24) var(--space-16); }
+  .ft__card h3 { padding-inline: 0; }
+  .ft__logos { flex-direction: column; gap: var(--space-24); }
+  .ft__logos .ft__nb { width: 8.375rem; }
+  .ft__logos .ft__bc, .ft__logos .ft__oiq { width: 8.5rem; }
+  .ft__logos .ft__bc { transform: none; }   /* the 8px optical nudge only matters when the logos share a line */
+  .ft__press-row { gap: var(--space-40); }
+  .ft__press-row img { height: 1.5rem; }
+  .ft__press { margin-inline: calc(-1 * var(--space-16)); width: calc(100% + 2 * var(--space-16)); }
+  .ft__causes { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-32); width: 100%; }
+  .ft__causes span { max-width: 14rem; }
+  .ft__causes img { height: 2.75rem; } .ft__causes .ft__sims { height: 2rem; } .ft__causes li { grid-template-rows: 2.75rem auto; }
+}
+</style>
+
+<footer class="ft" id="footer">
+  <div class="container">
+    <div class="ft__top">
+      <div class="ft__brand">
+        <img class="ft__logo" src="/v2/assets/logo/nubonta-wordmark-white.svg" alt="Nubonta" width="369" height="75">
+        <p class="ft__tagline tagline"><span>Strengthen the structure</span> <span>that carries your <em>life.</em></span></p>
+      </div>
+
+      <nav class="ft__nav" aria-label="Footer">
+        <div><h3>Shop</h3><ul><li><a href="/shop/">All products</a></li><li><a href="/shop/#sh-bundles">Bundles</a></li><li><a href="/#bestsellers">Bestsellers</a></li><li><a href="/faq/#fq2-subscriptions">Subscribe &amp; save</a></li></ul></div>
+        <div><h3>Learn</h3><ul><li><a href="/about/">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/recipes/">Recipes</a></li><li><a href="#">Ingredients</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+        <div><h3>Policies</h3><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Returns</a></li><li><a href="#">Shipping Policies</a></li><li><a href="#">Medical Disclaimer</a></li><li><a href="#">Subscriptions</a></li><li><a href="#">Terms of service</a></li><li><a href="#">Accessibility Statement</a></li></ul></div>
+        <div class="ft__connect">
+          <h3>Connect</h3>
+          <p>If you have any questions, please get in&nbsp;touch!</p>
+          <p><a class="ft__phone" href="tel:+18887881992"><span><img src="/v2/shared/media/partners/icon-phone.svg" alt="" width="14" height="14"></span>+1 (888) 788-1992</a></p>
+          <p>Follow us on Social Media.</p>
+          <ul class="ft__social"><li><a href="#" aria-label="Nubonta on Facebook"><img src="/v2/shared/media/partners/footer-facebook.svg" alt="" width="30" height="30"></a></li><li><a href="#" aria-label="Nubonta on Instagram"><img src="/v2/shared/media/partners/footer-instagram.svg" alt="" width="30" height="30"></a></li></ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="ft__card">
+      <img class="ft__stamp" src="/v2/shared/media/partners/bonecoach-approved-stamp.png" alt="Bonecoach Approved" width="80" height="77">
+      <h3>The Stronger Bones Companies</h3>
+      <ul class="ft__logos">
+        <li><img class="ft__nb" src="/v2/assets/logo/nubonta-wordmark-white.svg" alt="Nubonta" width="134" height="27"></li>
+        <li><a href="https://bonecoach.com/"><img class="ft__bc" src="/v2/shared/media/partners/bonecoach-logo-white-large.svg" alt="Bonecoach" width="150" height="50"></a></li>
+        <li><a href="https://osteoiq.com/"><img class="ft__oiq" src="/v2/shared/media/partners/logo-osteo-iq.svg" alt="OsteoIQ" width="149" height="48"></a></li>
+      </ul>
+      <div class="ft__press" role="group" aria-label="As seen in">
+        <div class="ft__press-row"><img src="/v2/shared/media/press/cbs.svg" alt="CBS"><img src="/v2/shared/media/press/verywell.svg" alt="Verywell"><img src="/v2/shared/media/press/pbs.svg" alt="PBS"><img src="/v2/shared/media/press/nbc.svg" alt="NBC"><img src="/v2/shared/media/press/oz.svg" alt="The Dr. Oz Show"><img src="/v2/shared/media/press/abc.svg" alt="ABC"><img src="/v2/shared/media/press/fox.svg" alt="FOX"><img src="/v2/shared/media/press/elle.svg" alt="Elle"><img src="/v2/shared/media/press/iin.svg" alt="IIN"><img src="/v2/shared/media/press/forbes.svg" alt="Forbes"><img src="/v2/shared/media/press/glamour.svg" alt="Glamour"><span aria-hidden="true" style="display:contents"><img src="/v2/shared/media/press/cbs.svg" alt=""><img src="/v2/shared/media/press/verywell.svg" alt=""><img src="/v2/shared/media/press/pbs.svg" alt=""><img src="/v2/shared/media/press/nbc.svg" alt=""><img src="/v2/shared/media/press/oz.svg" alt=""><img src="/v2/shared/media/press/abc.svg" alt=""><img src="/v2/shared/media/press/fox.svg" alt=""><img src="/v2/shared/media/press/elle.svg" alt=""><img src="/v2/shared/media/press/iin.svg" alt=""><img src="/v2/shared/media/press/forbes.svg" alt=""><img src="/v2/shared/media/press/glamour.svg" alt=""></span></div>
+      </div>
+      <h3>By supporting these companies you also support</h3>
+      <ul class="ft__causes">
+        <li><img src="/v2/shared/media/partners/developing-kids.svg" alt="" width="56" height="56"><span>Meals For Hungry &amp;<br>Developing Kids</span></li>
+        <li><a href="https://mentoramillion.com/"><img src="/v2/shared/media/partners/logo-mentor-a-milion.svg" alt="Mentor a Million" width="179" height="56"></a><span>Mentorship For Children Who<br>Need Strong Role Models</span></li>
+        <li><a href="https://strengthismystory.com/"><img class="ft__sims" src="/v2/shared/media/partners/logo-sims-footer.svg" alt="Strength Is My Story" width="140" height="40"></a><span>A Mantra-Driven Movement For<br>Perseverance And Growth</span></li>
+        <li><img src="/v2/shared/media/partners/rescue-dogs.svg" alt="" width="56" height="56"><span>Forever Homes For<br>Rescue Dogs</span></li>
+      </ul>
+    </div>
+
+    <!-- FDA disclaimer: required; restored 2026-11-18 (user asked), centred under the card, 12px legal text -->
+    <p class="ft__fda">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
+  </div>
+  <div class="ft__bottom"><p>&copy;2027 Nubonta&trade;. All Rights Reserved.</p></div>
+</footer>
+
+
+</body>
+</html>
