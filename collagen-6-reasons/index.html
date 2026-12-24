@@ -143,12 +143,6 @@ em { font-style: italic; }
 .btn--light:hover { background: var(--color-stone); }
 .btn--dark { background: var(--color-charcoal); color: var(--color-white); }
 .btn--dark:hover { background: var(--color-graphite); }
-/* black buttons: hover is a clearly lighter black (white text 11.3:1), and the keyboard ring is always visible on light pages.
-   One place for every black button, so page styles do not need their own (Kris 2026-12-23) */
-:root { --color-charcoal-hover: #3A3B38; }
-.btn.btn--dark:not(:disabled):hover, .bs-add:not(:disabled):hover, .bd-add:not(:disabled):hover,
-.nb-cart .nb-cart__add:not(:disabled, .nb-cart__pair *):hover, .nb-cart .nb-cart__plus:not(:disabled):hover { background: var(--color-charcoal-hover); }
-.btn--dark:focus-visible, .bs-add:focus-visible, .bd-add:focus-visible { outline-color: var(--focus, var(--color-charcoal)); }
 .btn--ghost { border: 1px solid currentColor; color: inherit; }
 .btn--ghost:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 .link-arrow { display: inline-flex; align-items: center; gap: var(--space-8); font: 500 var(--fs-16)/1.5rem var(--font-sans); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: var(--space-4); }
@@ -436,6 +430,13 @@ html.nb-cart-open { overflow: hidden; }
 /* newsletter "Subscribe" button: no arrow (Kris 2026-12-18) */
 .nl__btn .icon { display: none; }
 
+/* black buttons: hover is a clearly lighter black (white text 11.3:1), and the keyboard ring is always visible on light pages.
+   One place for every black button, so page styles do not need their own (Kris 2026-12-23) */
+:root { --color-charcoal-hover: #3A3B38; }
+.btn.btn--dark:not(:disabled):hover, .bs-add:not(:disabled):hover, .bd-add:not(:disabled):hover,
+.nb-cart .nb-cart__add:not(:disabled, .nb-cart__pair *):hover, .nb-cart .nb-cart__plus:not(:disabled):hover { background: var(--color-charcoal-hover); }
+.btn--dark:focus-visible, .bs-add:focus-visible, .bd-add:focus-visible { outline-color: var(--focus, var(--color-charcoal)); }
+
 </style>
 <script>/* site version (2026-11-27): client link 1 = /?sv=1, link 2 = /?sv=2. Remembered for this tab, so every page opens on that
    version (hero, menu, blog / recipes / reviews / FAQ / shop tops) unless its own ?hero= / ?menu= / ?version= says otherwise; the pills still flip. */
@@ -555,7 +556,7 @@ window.NB_SV = 2;</script>
 .cr-refs[open] summary .icon { transform: rotate(45deg); }
 .cr-refs ol { padding-left: var(--space-24); list-style: decimal; display: grid; row-gap: var(--space-8); color: var(--color-muted-on-light); font-size: var(--fs-14); line-height: 1.375rem; padding-bottom: var(--space-24); }
 
-/* founder banner = Kris's Figma frame 6713:3462: 1320 x 499 card, radius 24, 64px in; Kevin 477 x 469 at x 738, y 46 (cut by the card's bottom) */
+/* founder banner = Kris's Figma frame 6713:3462: 1320 x 499 card, radius 24, 64px in; Kevin 485 x 477 at x 706, y 46 (cut by the card's bottom) */
 .cr-fd__card { position: relative; overflow: hidden; min-height: 31.1875rem; border-radius: 1.5rem; background: #151615 var(--fd-bg) center / cover no-repeat; color: var(--color-white); }
 .cr-fd__copy { position: relative; z-index: 1; max-width: 34.9375rem; padding: var(--space-64); box-sizing: content-box; }
 .cr-fd__eye { font: 500 var(--fs-16)/1.2 var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-stone); }
@@ -565,7 +566,9 @@ window.NB_SV = 2;</script>
 .cr-fd__sign img { flex: none; width: 4.375rem; height: auto; }
 .cr-fd__sign p { display: grid; font: 400 var(--fs-16)/1.4 var(--font-sans); }
 .cr-fd__sign b { font-size: var(--fs-18); font-weight: 600; }
-.cr-fd__kevin { position: absolute; left: 55.9%; bottom: -1rem; width: 29.8125rem; height: auto; filter: drop-shadow(1.25rem 0.25rem 2.3rem rgb(0 0 0 / 0.32)); }
+/* blue glow along the bottom edge (Kris 2026-12-24, Figma ellipse #132663, layer blur 173.7 = 87px here), behind the copy and Kevin */
+.cr-fd__card::before { content: ""; position: absolute; left: 50%; bottom: -13.875rem; width: max(116.67%, 60rem); height: 18.625rem; transform: translateX(-50%); border-radius: 50%; background: #132663; filter: blur(5.4375rem); pointer-events: none; }
+.cr-fd__kevin { position: absolute; left: 53.5%; bottom: -1.5rem; width: 30.3125rem; height: auto; filter: drop-shadow(1.25rem 0.25rem 2.3rem rgb(0 0 0 / 0.32)); }
 
 /* tablet */
 @media (max-width: 1023px) {
@@ -2248,7 +2251,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <blockquote class="cr-fd__q"><p>“As Bone Coach®, I recommend Nubonta™ Collagen Peptides to our stronger bones community of 280,000+ people because it contains the only specific bioactive peptides shown in clinical research to help improve bone mineral density and bone formation markers. It’s one of the foundations I suggest for staying strong, active, and independent.”</p></blockquote>
 <div class="cr-fd__sign"><img src="/v2/shared/media/partners/bonecoach-approved-stamp.png" alt="Bone Coach Approved" width="70" height="69"><p><b>Kevin Ellis, Bone Coach®</b><span>Founder of Nubonta™</span></p></div>
 </div>
-<img class="cr-fd__kevin" src="/collagen-6-reasons/media/founder-kevin.webp" alt="Kevin Ellis, the Bone Coach, smiling with his arms crossed" width="477" height="469" loading="lazy">
+<img class="cr-fd__kevin" src="/collagen-6-reasons/media/founder-kevin-2026-12-24.webp" alt="Kevin Ellis, the Bone Coach, smiling with his arms crossed" width="485" height="477" loading="lazy">
 </div></div></section>
 <section class="band band--white cr-legal" aria-label="Disclaimers and references"><div class="container cr-legal__in">
 <h2 class="cr-legal__h">Medical Disclaimer:</h2>
