@@ -577,6 +577,17 @@ window.NB_SV = 2;</script>
   .cr-hero__copy { max-width: 40.5625rem; }
   .cr-reason--flip .cr-reason__pic { order: 0; }
 }
+/* Annatrol hero, small laptops (2026-12-24, new bottle photo): the bottle stays whole and the copy stays clear of her hand */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .an-hero { background-position: calc(100vw - 1745px) center; }
+  .an-hero .cr-hero__copy { max-width: min(40.5625rem, calc(100vw - 41rem)); }
+}
+/* 1024-1199: no room side by side, so the tablet layout with a wider photo */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .an-hero { display: block; min-height: 0; padding-block: 0 var(--space-64); background: #080808; }
+  .an-hero::before { content: none; }
+  .an-hero .cr-hero__pic { display: block; aspect-ratio: 16 / 10; margin-bottom: var(--space-32); background: var(--hero-bg-phone) center top / cover no-repeat; -webkit-mask-image: linear-gradient(to bottom, #000 89%, transparent); mask-image: linear-gradient(to bottom, #000 89%, transparent); }
+}
 /* phones: 48px sections, 32px between reasons, nothing under 14px */
 @media (max-width: 1199px) {
   .cr-fd__copy { padding: var(--space-48); max-width: none; }
@@ -973,7 +984,7 @@ main section.cr-legal p + .cr-legal__h { margin-top: var(--space-16); }
 main section.cr-legal .cr-legal__in { text-align: left; }
 main section.cr-legal .cr-refs summary { justify-content: space-between; }
 </style>
-<section class="cr-hero an-hero" aria-labelledby="cr-t" style="--hero-bg:url('/annatrol-6-reasons/media/hero-bg.webp');--hero-bg-phone:url('/annatrol-6-reasons/media/hero-bg-phone.webp')">
+<section class="cr-hero an-hero" aria-labelledby="cr-t" style="--hero-bg:url('/annatrol-6-reasons/media/hero-bg-2026-12-24.webp');--hero-bg-phone:url('/annatrol-6-reasons/media/hero-bg-phone-2026-12-24.webp')">
 <div class="cr-hero__pic" role="img" aria-label="A woman holding a bottle of Nubonta Annatrol"></div>
 <div class="container"><div class="cr-hero__copy" data-reveal>
 <p class="cr-proof"><span class="cr-stars" role="img" aria-label="Rated 4.7 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg></span><span>124,829+ Trusted Customers</span></p>
