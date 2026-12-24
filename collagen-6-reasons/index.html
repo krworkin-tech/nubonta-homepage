@@ -556,19 +556,20 @@ window.NB_SV = 2;</script>
 .cr-refs[open] summary .icon { transform: rotate(45deg); }
 .cr-refs ol { padding-left: var(--space-24); list-style: decimal; display: grid; row-gap: var(--space-8); color: var(--color-muted-on-light); font-size: var(--fs-14); line-height: 1.375rem; padding-bottom: var(--space-24); }
 
-/* founder banner = Kris's Figma frame 6713:3462: 1320 x 499 card, radius 24, 64px in; Kevin 485 x 477 at x 706, y 46 (cut by the card's bottom) */
+/* founder banner = Kris's Figma frame 6713:3462: 1320 x 499 card, radius 24, 64px in; quote 602 wide = 5 full rows on Collagen (Kris 2026-12-24); Kevin 436 wide (10% smaller) at x 813, 24px from the top (Kris 2026-12-24: higher than the Figma 46) (cut by the card's bottom) */
 .cr-fd__card { position: relative; overflow: hidden; min-height: 31.1875rem; border-radius: 1.5rem; background: #151615 var(--fd-bg) center / cover no-repeat; color: var(--color-white); }
-.cr-fd__copy { position: relative; z-index: 1; max-width: 34.9375rem; padding: var(--space-64); box-sizing: content-box; }
+.cr-fd__copy { position: relative; z-index: 1; max-width: min(40.1875rem, max(50.5%, 39.0625rem) - 1.4375rem); padding: var(--space-64); box-sizing: content-box; }
 .cr-fd__eye { font: 500 var(--fs-16)/1.2 var(--font-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-stone); }
 .cr-fd__t { width: max-content; max-width: none; white-space: nowrap; margin-top: var(--space-16); font: 400 var(--fs-48)/1.1 var(--font-serif); letter-spacing: -0.01em; color: var(--color-white); }
-.cr-fd__q { margin: var(--space-24) 0 0; max-width: 33.75rem; font: 400 var(--fs-18)/1.4 var(--font-sans); color: rgb(255 255 255 / 0.88); }
+.cr-fd__q { margin: var(--space-24) 0 0; max-width: 37.625rem; font: 400 var(--fs-18)/1.4 var(--font-sans); text-wrap: balance; color: rgb(255 255 255 / 0.88); }
+@media (min-width: 1200px) { .cr-fd__card { display: grid; align-items: center; } .cr-fd__q { line-height: 1.625rem; } }   /* Collagen quote = 5 even rows (Kris 2026-12-24) */
 .cr-fd__sign { margin-top: var(--space-32); display: flex; align-items: center; gap: var(--space-12); }
 .cr-fd__sign img { flex: none; width: 4.375rem; height: auto; }
 .cr-fd__sign p { display: grid; font: 400 var(--fs-16)/1.4 var(--font-sans); }
 .cr-fd__sign b { font-size: var(--fs-18); font-weight: 600; }
 /* blue glow along the bottom edge (Kris 2026-12-24, Figma ellipse #132663, layer blur 173.7 = 87px here), behind the copy and Kevin */
 .cr-fd__card::before { content: ""; position: absolute; left: 50%; bottom: -13.875rem; width: max(116.67%, 60rem); height: 18.625rem; transform: translateX(-50%); border-radius: 50%; background: #132663; filter: blur(5.4375rem); pointer-events: none; }
-.cr-fd__kevin { position: absolute; left: 53.5%; bottom: -1.5rem; width: 30.3125rem; height: auto; filter: drop-shadow(1.25rem 0.25rem 2.3rem rgb(0 0 0 / 0.32)); }
+.cr-fd__kevin { position: absolute; left: 61.6%; top: 1.5rem; width: 27.25rem; height: auto; filter: drop-shadow(1.25rem 0.25rem 2.3rem rgb(0 0 0 / 0.32)); }
 
 /* tablet */
 @media (max-width: 1023px) {
@@ -583,7 +584,7 @@ window.NB_SV = 2;</script>
 @media (max-width: 1199px) {
   .cr-fd__copy { padding: var(--space-48); max-width: none; }
   .cr-fd__t { width: auto; white-space: normal; }
-  .cr-fd__kevin { position: relative; display: block; left: auto; bottom: auto; width: min(100%, 26rem); margin: 0 auto; }
+  .cr-fd__kevin { position: relative; display: block; left: auto; top: auto; bottom: auto; width: min(100%, 26rem); margin: 0 auto; aspect-ratio: 485 / 477; object-fit: cover; object-position: top; }
 }
 @media (max-width: 767px) {
   .cr-tag { font-size: var(--fs-14); line-height: 1.25rem; }
@@ -813,6 +814,60 @@ main section.cr-legal p + .cr-legal__h { margin-top: var(--space-16); }
 /* left-aligned like the blog article, References row: title left, + at the far right */
 main section.cr-legal .cr-legal__in { text-align: left; }
 main section.cr-legal .cr-refs summary { justify-content: space-between; }
+
+/* ===== phones: the site's phone rules on this page (Kris 2026-12-24) ===== */
+/* founder banner = the hero's phone layout: Kevin on top, edge to edge, fading into the same near-black, copy under him */
+@media (max-width: 1023px) {
+  .cr-fd { padding-top: 0; }
+  .cr-fd > .container { padding-inline: 0; margin-inline: 0; max-width: none; width: 100%; }
+  .cr-fd .cr-fd__card { display: flex; flex-direction: column; border-radius: 0; background: #080808; }
+  .cr-fd .cr-fd__card::before { z-index: 0; top: 9rem; bottom: auto; left: 50%; width: 120%; height: 12rem; filter: blur(4rem); }
+  .cr-fd .cr-fd__kevin { order: -1; z-index: 1; width: 100%; max-width: none; margin: 0 0 var(--space-32); padding-top: var(--space-24); box-sizing: border-box; aspect-ratio: 1840 / 1538; object-fit: cover; object-position: top; filter: none; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+  .cr-fd .cr-fd__copy { padding: 0 var(--page-margin) var(--space-48); }
+}
+@media (min-width: 600px) and (max-width: 1023px) { .cr-fd .cr-fd__kevin { width: 34rem; margin-inline: auto; } }
+@media (max-width: 767px) {
+  .cr-fd .cr-fd__kevin { width: 114%; margin: 0 -7% var(--space-24); aspect-ratio: 1840 / 1600; }
+  .cr-fd .cr-fd__copy { padding-bottom: var(--space-48); }
+  .cr-fd .cr-fd__eye { font-size: var(--fs-14); line-height: 1.25rem; }
+  .cr-fd .cr-fd__t { margin-top: var(--space-8); text-wrap: balance; }
+  .cr-fd .cr-fd__q { max-width: none; font-size: var(--fs-18); line-height: 1.75rem; text-wrap: pretty; }
+  .cr-fd .cr-fd__sign span { font-size: var(--fs-16); }
+  /* "As seen in" = the small label, as on the homepage (the PDP phone rule made every h2 36px) */
+  main section.press h2.press__label { font-size: var(--fs-14) !important; line-height: 1.25rem !important; }
+  /* section heads centred, 8px label to title */
+  .cr-rv__head, .an-sci .container > .cr-tag, .an-sci .container > h2 { text-align: center; }
+  .cr-rv__sum { justify-content: center; text-align: left; }
+  main section .cr-tag + h2 { margin-top: var(--space-8); }
+  /* readable text: same sizes as desktop */
+  .cr-reason .cr-reason__body, .cr-reason .cr-reason__body p, .cr-reason .cr-list li { font-size: var(--fs-18); line-height: 1.75rem; }
+  .cr-rv__sum p:not(.cr-rv__score), .cr-rv__role { font-size: var(--fs-16); line-height: 1.5rem; }
+  .cr-rv__ver { font-size: var(--fs-14); height: 1.5rem; }
+  .cr-rv__t { text-wrap: balance; }
+  .sp-ann p { text-wrap: balance; }
+  /* footer: logo + tagline centred, as on the homepage */
+  .cr-ft__logo, .cr-ft .cr-ft__tag { text-align: center; justify-self: center; }
+}
+/* RULE (Kris 2026-12-24): (R) and TM always small and raised, on every page */
+sup.rg { font: inherit; font-size: 0.6em; line-height: 0; vertical-align: 0.7em; }
+h2 sup.rg { font-size: 0.45em; vertical-align: 1em; }
+/* the tagline: "life" always italic */
+body .cr-ft .cr-ft__tag em { font-style: italic !important; }
+@media (max-width: 1023px) { .an-sci__m .an-ring { margin-inline: auto; } }
+/* phones: the gallery pictures are square, so square tiles: no words cut off at the sides */
+@media (max-width: 767px) { main section.cr-gal .pb__main .pb__shot.cr-extra { aspect-ratio: 1; height: auto; } main section.cr-gal .pb__main { grid-template-rows: none; grid-auto-rows: auto; aspect-ratio: auto; height: auto; } }
+/* balanced founder banner, desktop (Kris 2026-12-24): text left, Kevin where Kris placed him in Figma */
+@media (min-width: 1200px) {
+  .cr-fd .cr-fd__card { grid-template-columns: max-content minmax(0, 1fr); }
+  .cr-fd .cr-fd__copy { grid-column: 1; max-width: none; padding-right: 0; }
+  .cr-fd .cr-fd__q { width: 37.625rem; max-width: none; }
+  .cr-fd .cr-fd__kevin { grid-column: 2; left: 50%; right: auto; top: 3.3125rem; width: 27.25rem; transform: translateX(calc(-50% - 1.5rem)); }   /* Kris's Figma position: 778, 53, 436 x 594 on the 1320 card */
+}
+@media (min-width: 1360px) {
+  .cr-fd .cr-fd__copy { padding-left: 6rem; }
+  .cr-fd .cr-fd__kevin { transform: translateX(calc(-50% - 2.90625rem)); }
+  .cr-fd .cr-fd__q { width: 41.8125rem; font-size: var(--fs-20); line-height: 1.875rem; }
+}
 </style>
 <section class="cr-hero" aria-labelledby="cr-t" style="--hero-bg:url('/collagen-6-reasons/media/hero-bg-full.webp');--hero-bg-phone:url('/collagen-6-reasons/media/hero-bg-full-phone.webp')">
 <div class="cr-hero__pic" role="img" aria-label="Three Nubonta Collagen Peptides pouches on a stone counter in morning light"></div>
@@ -2247,11 +2302,11 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="cr-fd__card" style="--fd-bg:url('/collagen-6-reasons/media/founder-bg.webp')">
 <div class="cr-fd__copy" data-reveal>
 <p class="cr-fd__eye">Words from our founder</p>
-<h2 class="cr-fd__t" id="cr-fd-t">Created by the Bone Coach®.</h2>
-<blockquote class="cr-fd__q"><p>“As Bone Coach®, I recommend Nubonta™ Collagen Peptides to our stronger bones community of 280,000+ people because it contains the only specific bioactive peptides shown in clinical research to help improve bone mineral density and bone formation markers. It’s one of the foundations I suggest for staying strong, active, and independent.”</p></blockquote>
+<h2 class="cr-fd__t" id="cr-fd-t">Created by the Bone Coach<sup class="rg">®</sup>.</h2>
+<blockquote class="cr-fd__q"><p>“As Bone Coach®, I recommend Nubonta™ Collagen Peptides to our stronger bones community of 280,000+ people because it contains the only specific bioactive peptides shown in clinical research to help improve bone mineral density and bone formation markers. It’s one of the foundations I suggest for staying strong, active, and&nbsp;independent.”</p></blockquote>
 <div class="cr-fd__sign"><img src="/v2/shared/media/partners/bonecoach-approved-stamp.png" alt="Bone Coach Approved" width="70" height="69"><p><b>Kevin Ellis, Bone Coach®</b><span>Founder of Nubonta™</span></p></div>
 </div>
-<img class="cr-fd__kevin" src="/collagen-6-reasons/media/founder-kevin-2026-12-24.webp" alt="Kevin Ellis, the Bone Coach, smiling with his arms crossed" width="485" height="477" loading="lazy">
+<img class="cr-fd__kevin" src="/collagen-6-reasons/media/founder-kevin-2026-12-24c.webp" alt="Kevin Ellis, the Bone Coach, smiling with his arms crossed" width="436" height="594" loading="lazy">
 </div></div></section>
 <section class="band band--white cr-legal" aria-label="Disclaimers and references"><div class="container cr-legal__in">
 <h2 class="cr-legal__h">Medical Disclaimer:</h2>
@@ -2422,7 +2477,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
 <ul class="cr-ft__badges"><li><span class="cr-ft__ic"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span><span><b>Grass fed &amp; pasture raised</b>Clean bovine collagen, type I &amp; III</span></li><li><span class="cr-ft__ic"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>Lab tested</b>For purity &amp; potency</span></li><li><span class="cr-ft__ic"><svg class="icon" aria-hidden="true"><use href="#i-molecule"/></svg></span><span><b>Non-GMO</b>No sugar, no fillers, unflavored</span></li><li><span class="cr-ft__ic"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span><span><b>Dissolves completely</b>Hot or cold, no taste</span></li></ul>
 </div>
 <div class="cr-ft__card"><img class="cr-ft__bc" src="/v2/shared/media/partners/bonecoach-approved-stamp.png" alt="Bone Coach Approved" width="96" height="92">
-<div class="cr-ft__cardtxt"><p class="cr-ft__cardt">Bone Coach® approved</p><p>Created by Kevin Ellis, the Bone Coach®, for a stronger bones community of 280,000+ people.</p></div>
+<div class="cr-ft__cardtxt"><p class="cr-ft__cardt">Bone Coach<sup class="rg">®</sup> approved</p><p>Created by Kevin Ellis, the Bone Coach®, for a stronger bones community of 280,000+ people.</p></div>
 <a class="btn btn--light cr-ft__cta" href="#product">Buy now<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 <p class="cr-ft__fda">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
 </div><div class="cr-ft__bottom"><div class="container"><p>&copy;2027 Nubonta&trade;. All Rights Reserved.</p><p class="cr-ft__links"><a href="/shop/">Shop all</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></p></div></div></footer>
