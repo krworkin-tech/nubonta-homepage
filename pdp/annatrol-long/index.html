@@ -826,6 +826,7 @@ main .pv__table { grid-template-rows: repeat(8, auto); }   /* 7 rows + head (the
 .al-more summary .icon { width: 1.25rem; height: 1.25rem; transition: transform 0.3s var(--ease-out); }
 .al-more[open] summary .icon { transform: rotate(180deg); }
 .al-more__b, .al-more[open] .al-more__a { display: none; } .al-more[open] .al-more__b { display: inline; }
+@media (max-width: 767px) { .al-pr li.al-pr__i { text-wrap: wrap; } }   /* phones: each line as full as it goes, one word on the next row is fine here (Kris 2026-12-28) */
 .al-pr { margin-top: 0; display: grid; row-gap: var(--space-8); }
 .al-pr li { display: flex; align-items: flex-start; gap: var(--space-12); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; color: color-mix(in srgb, var(--color-white) 85%, transparent); text-align: left; }
 .al-pr .icon { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.25rem; }
@@ -2759,7 +2760,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
     <div class="pt2__copy">
       <div data-reveal><p class="t-eyebrow">Meet the founder</p><h2 class="t-heading-serif" id="pt2-title">Created by the Bone&nbsp;Coach<sup>&reg;</sup>.</h2></div>
-      <p data-reveal>Kevin Ellis, Bone&nbsp;Coach&reg;, CEO &amp; Founder of Nubonta&trade;, believes wellness starts with trust. That means the purest, most effective ingredients and a sensible, research-based approach to stronger&nbsp;bones.</p><ul class="al-pr"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We source only the highest-&#8288;quality ingredients.</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We follow rigorous manufacturing standards.</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We base every product on the latest research.</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We use absorbable forms for maximum benefit.</li></ul>
+      <p data-reveal>Kevin Ellis, Bone&nbsp;Coach&reg;, CEO &amp; Founder of Nubonta&trade;, believes wellness starts with trust. That means the purest, most effective ingredients and a sensible, research-based approach to stronger&nbsp;bones.</p><ul class="al-pr"><li class="al-pr__i"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We source only the highest-&#8288;quality ingredients.</li><li class="al-pr__i"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We follow rigorous manufacturing standards.</li><li class="al-pr__i"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We base every product on the latest research.</li><li class="al-pr__i"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We use absorbable forms for maximum benefit.</li></ul>
       <p class="pt2__bc t-body" data-reveal><img src="/v2/shared/media/partners/bonecoach-approved-stamp.png" alt="Bonecoach Approved stamp" width="70" height="67"><span><strong>Bone&nbsp;Coach&reg; Approved.</strong><br>Trusted by the Bone&nbsp;Coach community.</span></p>
     </div>
   </div>
