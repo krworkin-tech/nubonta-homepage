@@ -1412,6 +1412,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .pt2__copy { grid-column: 1; grid-row: 1; display: grid; row-gap: var(--space-24); }
 .pt2__copy h2 sup { font: 400 0.4em/1 var(--font-sans); vertical-align: 1.4em; margin-left: 0.05em; }   /* small TM, like the product names */
 .pt2__copy .t-eyebrow { color: var(--color-taupe); margin-bottom: var(--space-12); }
+@media (min-width: 1200px) { .pt2__grid { grid-template-columns: 36.5rem minmax(0, 1fr); } .pt2__copy h2 { white-space: nowrap; } }   /* title on one row (Kris 2026-12-28) */
 .pt2__copy > p { color: var(--pt-muted); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; }
 .pt2__bc { display: flex; align-items: center; gap: var(--space-16); }
 .pt2__bc img { height: 3rem; width: auto; }

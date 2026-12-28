@@ -2831,6 +2831,7 @@ html:not([data-formula]) .ps2 [data-for]:not([data-for="bone"]) { display: none 
 .pt2__copy { grid-column: 1; grid-row: 1; display: grid; row-gap: var(--space-24); }
 .pt2__copy h2 sup { font-size: 0.6em; line-height: 0; vertical-align: 0.7em; margin-left: 0.03em; }   /* small raised (R), same as the blog serif headings (user 2026-11-25: Bone Coach takes (R), never TM) */
 .pt2__copy .t-eyebrow { color: var(--color-stone); margin-bottom: var(--space-12); }
+@media (min-width: 1200px) { .pt2__grid { grid-template-columns: 36.5rem minmax(0, 1fr); } .pt2__copy h2 { white-space: nowrap; } }   /* title on one row (Kris 2026-12-28) */
 .pt2__copy > p { color: var(--pt-muted); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; }
 .pt2__bc { display: flex; align-items: center; gap: var(--space-12); }   /* user Figma 2026-11-17: Bonecoach Approved stamp (was the copper n) */
 .pt2__bc img { flex: none; width: 4.375rem; height: auto; }
