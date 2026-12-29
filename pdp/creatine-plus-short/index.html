@@ -656,10 +656,11 @@ main section:not(#bone-coach) h2 { text-wrap: balance; }
 .pb-stars { height: var(--space-16); width: calc(var(--space-16) * 5 + var(--space-4) * 4); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath fill='%23AB825E' d='M8 0l2.35 4.76 5.25.77-3.8 3.7.9 5.23L8 11.99l-4.7 2.47.9-5.23L.4 5.53l5.25-.77z'/%3E%3C/svg%3E") left / 1.25rem var(--space-16) repeat-x; }
 .pb__intro { color: var(--color-muted-on-light); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; letter-spacing: 0; }   /* 18px, same size and spacing as the benefits (user 2026-11-03) */
 .pb__benefits { display: grid; gap: var(--space-8); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; }   /* 18px (user 2026-11-03): off the type scale, like the 18px buttons */
-.pb__benefits li { display: flex; gap: var(--space-12); }
-.pb__benefits .icon { margin-top: 0.3125rem; font-size: 1em; }   /* same 18px as the text, centred on its 28px line */
+.pb__benefits li { display: flex; gap: var(--space-8); }
+.pb__benefits strong { font-weight: 600; }   /* key words of each line (Kris 2026-12-29) */
+.pb__benefits .icon { flex: none; width: 1.5rem; height: 1.5rem; margin: 0.125rem 0 0 -0.25rem; stroke-width: 2.25; }   /* 24px, the same check as the lists beside the photos, in Charcoal (Kris 2026-12-29) */
 .pb__benefits { color: var(--color-muted-on-light); }   /* same colour as the intro paragraph (user 2026-11-27) */
-.pb__benefits .icon { color: var(--color-charcoal); }
+.pb__benefits .icon { color: inherit; }   /* same colour as the text beside it (Kris 2026-12-29) */
 .pb__rule { border: 0; height: 1px; background: var(--pb-line); }
 
 .pb__opt { border: 0; padding: 0; min-width: 0; }
@@ -1529,7 +1530,7 @@ input:checked + .fc__row { --ring: inset 0 0 0 2px var(--color-charcoal); backgr
           <div class="pb__ftags" aria-label="What is in this formula"><span class="pb__tag pb__tag--copper">5g Creavitalis&reg;</span><span class="pb__tag pb__tag--copper">3g myHMB&reg;</span><span class="pb__tag pb__tag--copper">Unflavored</span></div>
           <p class="t-body-lg pb__intro" >This clinical-strength formula combines two of the most researched nutrients for muscle and bone health, creatine monohydrate and HMB, to help preserve muscle, support bone strength, and maintain performance as you&nbsp;age.*</p>
         </div>
-        <ul class="pb__benefits t-body"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Fuels strength, recovery and long-&#8288;term mobility*</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Research-backed doses in a convenient daily scoop</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Gluten free, dairy free, soy free, sugar free and vegan</li></ul>
+        <ul class="pb__benefits t-body"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Fuels strength</strong>, recovery and long-&#8288;term mobility*</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Research-backed doses</strong> in a convenient daily scoop</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Gluten free, dairy free</strong>, soy free, sugar free and vegan</span></li></ul>
         <hr class="pb__rule">
 
         <div class="cta-v" data-v="h" data-vname="Version 1">
