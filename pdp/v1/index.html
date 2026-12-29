@@ -1041,10 +1041,11 @@ document.addEventListener('DOMContentLoaded', function () {
 .pb-stars { height: var(--space-16); width: calc(var(--space-16) * 5 + var(--space-4) * 4); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath fill='%23AB825E' d='M8 0l2.35 4.76 5.25.77-3.8 3.7.9 5.23L8 11.99l-4.7 2.47.9-5.23L.4 5.53l5.25-.77z'/%3E%3C/svg%3E") left / 1.25rem var(--space-16) repeat-x; }
 .pb__intro { color: var(--color-muted-on-light); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; letter-spacing: 0; }   /* 18px, same size and spacing as the benefits (user 2026-11-03) */
 .pb__benefits { display: grid; gap: var(--space-8); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; }   /* 18px (user 2026-11-03): off the type scale, like the 18px buttons */
-.pb__benefits li { display: flex; gap: var(--space-12); }
-.pb__benefits .icon { margin-top: 0.3125rem; font-size: 1em; }   /* same 18px as the text, centred on its 28px line */
+.pb__benefits li { display: flex; gap: var(--space-8); }
+.pb__benefits strong { font-weight: 600; }   /* key words of each line (Kris 2026-12-29) */
+.pb__benefits .icon { flex: none; width: 1.5rem; height: 1.5rem; margin: 0.125rem 0 0 -0.25rem; stroke-width: 2.25; }   /* 24px, the same check as the lists beside the photos, in Charcoal (Kris 2026-12-29) */
 .pb__benefits { color: var(--color-muted-on-light); }   /* same colour as the intro paragraph (user 2026-11-27) */
-.pb__benefits .icon { color: var(--color-charcoal); }
+.pb__benefits .icon { color: inherit; }   /* same colour as the text beside it (Kris 2026-12-29) */
 .pb__rule { border: 0; height: 1px; background: var(--pb-line); }
 
 .pb__opt { border: 0; padding: 0; min-width: 0; }
@@ -1914,7 +1915,7 @@ input:checked + .fc__row { --ring: inset 0 0 0 2px var(--color-charcoal); backgr
           <div class="pb__ftags" data-o="ftags" aria-label="What is in this formula"></div>
           <p class="t-body-lg pb__intro" data-o="intro"></p>
         </div>
-        <ul class="pb__benefits t-body" data-o="benefits"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One scoop a day, 30 servings per pouch</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Dissolves in water or coffee, no taste</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Grass-fed bovine, type I &amp; III collagen</li></ul>
+        <ul class="pb__benefits t-body" data-o="benefits"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>One scoop a day</strong>, 30 servings per pouch</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Dissolves in water or coffee</strong>, no taste</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Grass-fed bovine</strong>, type I &amp; III collagen</span></li></ul>
         <hr class="pb__rule">
 
         <div class="cta-v" data-v="h" data-vname="Version 1">
@@ -1983,10 +1984,10 @@ document.addEventListener('DOMContentLoaded', function () {
   };
   var CK = '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>';
   var BEN = {   /* the 3 check lines under the intro follow formula + flavor (user 2026-12-10); facts from the approved label data, wording placeholder */
-    total: ['One scoop a day, 30 servings per pouch', 'Dissolves in water or coffee, no taste', 'Grass-fed bovine, type I &amp; III collagen'],
-    bone: ['10g FORTIBONE&reg; in every scoop', 'One scoop a day, 30 servings per pouch', 'Grass-fed and pasture-raised, gluten free'],
-    chocolate: ['10g FORTIBONE&reg; in every scoop', 'Cocoa and monk fruit, 40 calories a scoop', 'Grass-fed and pasture-raised, gluten free'],
-    basic: ['10g collagen peptides in every scoop', 'One scoop a day, 30 servings per pouch', 'Pasture-raised, gluten free, nothing added']
+    total: ['<strong>One scoop a day</strong>, 30 servings per pouch', '<strong>Dissolves in water or coffee</strong>, no taste', '<strong>Grass-fed bovine</strong>, type I &amp; III collagen'],
+    bone: ['<strong>10g FORTIBONE&reg;</strong> in every scoop', '<strong>One scoop a day</strong>, 30 servings per pouch', '<strong>Grass-fed and pasture-raised</strong>, gluten free'],
+    chocolate: ['<strong>10g FORTIBONE&reg;</strong> in every scoop', '<strong>Cocoa and monk fruit</strong>, 40 calories a scoop', '<strong>Grass-fed and pasture-raised</strong>, gluten free'],
+    basic: ['<strong>10g collagen peptides</strong> in every scoop', '<strong>One scoop a day</strong>, 30 servings per pouch', '<strong>Pasture-raised</strong>, gluten free, nothing added']
   };
   var S = { formula: 'bone', flavor: 'unflav', qty: '3', plan: 'sub', every: '12' };   /* Bone Health is the default on landing (client 2026-11-20, was Total Body) */
   var money = function (n) { return '$' + n.toFixed(2); };
@@ -2068,7 +2069,7 @@ document.addEventListener('DOMContentLoaded', function () {
       lastTags = f;
     }
     out('intro', INTRO[slug] || INTRO[f]);
-    out('benefits', BEN[slug].map(function (t) { return '<li>' + CK + t + '</li>'; }).join(''));
+    out('benefits', BEN[slug].map(function (t) { return '<li>' + CK + '<span>' + t + '</span></li>'; }).join(''));
     out('flavor', S.flavor === 'choc' ? 'Chocolate Dream' : 'Unflavored');
     out('fname', NAME[f]);
     Object.keys(LIST).forEach(function (k) { out('fp-' + k, money(LIST[k] * fac(1, sub)) + '<small> / month</small>'); });
