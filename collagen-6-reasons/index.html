@@ -2714,7 +2714,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
   }
   var KEY = 'nbBag2', FREE = 129, OFF_SUB = { 1: 0.10, 2: 0.125, 3: 0.15, 6: 0.20 }, OFF_ONE = { 1: 0, 2: 0.025, 3: 0.05, 6: 0.10 };
   var cur = document.currentScript && document.currentScript.src;
-  var BASE = cur && /base\.js/.test(cur) ? cur.replace(/base\.js.*$/, '') : (/\/pdp\//.test(location.pathname) ? '/v2/shared/' : 'shared/');   /* live PDP (/pdp/v1/) inlines base.js: its media lives in /v2/shared/ */   /* .../shared/ (the PDP export inlines base.js: relative) */
+  var BASE = cur && /base\.js/.test(cur) ? cur.replace(/base\.js.*$/, '') : '/v2/shared/';   /* live PDP (/pdp/v1/) inlines base.js: its media lives in /v2/shared/ */   /* .../shared/ (the PDP export inlines base.js: relative) */
   var PAIRS = [   /* cross-sells (homepage card data, list price a month) */
     { name: 'Annatrol®', img: 'media/products/annatrol-2026-12-23.webp', list: 54 },
     { name: 'Magnesium Bisglycinate', img: 'media/products/magnesium.webp', list: 32 },

@@ -657,10 +657,10 @@ main section:not(#bone-coach) h2 { text-wrap: balance; }
 .pb__intro { color: var(--color-muted-on-light); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; letter-spacing: 0; }   /* 18px, same size and spacing as the benefits (user 2026-11-03) */
 .pb__benefits { display: grid; gap: var(--space-8); font-size: calc(var(--fs-16) + 0.125rem); line-height: 1.75rem; }   /* 18px (user 2026-11-03): off the type scale, like the 18px buttons */
 .pb__benefits li { display: flex; gap: var(--space-8); }
-.pb__benefits strong { font-weight: 600; }   /* key words of each line (Kris 2026-12-29) */
-.pb__benefits .icon { flex: none; width: 1.5rem; height: 1.5rem; margin: 0.125rem 0 0 -0.25rem; stroke-width: 2.25; }   /* 24px, the same check as the lists beside the photos, in Charcoal (Kris 2026-12-29) */
+.pb__benefits strong { font-weight: 600; color: var(--color-charcoal); }   /* key words of each line, black (Kris 2026-12-29) */
+.pb__benefits .icon { flex: none; width: 1.5rem; height: 1.5rem; margin: 0.125rem 0 0 -0.25rem; stroke-width: 2.25; color: var(--color-copper); }   /* 24px Copper check = the lists beside the photos (Kris 2026-12-29) */
 .pb__benefits { color: var(--color-muted-on-light); }   /* same colour as the intro paragraph (user 2026-11-27) */
-.pb__benefits .icon { color: inherit; }   /* same colour as the text beside it (Kris 2026-12-29) */
+.pb__card.pb__card > .pb__perks.pb__perks li > .icon { width: 1.125rem; height: 1.125rem; margin: 0.1875rem -0.0625rem 0; }   /* 18px, was 16 (Kris 2026-12-29); the margins keep the text where it was */
 .pb__rule { border: 0; height: 1px; background: var(--pb-line); }
 
 .pb__opt { border: 0; padding: 0; min-width: 0; }
