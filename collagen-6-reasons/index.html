@@ -2712,7 +2712,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
     var k = /products\/([^/]+)\.webp$/.exec(src || ''); if (!k || m < 3 || PACKS.indexOf(k[1]) < 0) return src;
     return src.replace(/products\/([^/]+)\.webp$/, 'products/qty/$1-' + m + '-bag.webp');   /* -bag = trimmed + centred for the bag thumbnail */
   }
-  var KEY = 'nbBag2', FREE = 129, OFF_SUB = { 1: 0.10, 3: 0.15, 6: 0.20 }, OFF_ONE = { 1: 0, 3: 0.05, 6: 0.10 };
+  var KEY = 'nbBag2', FREE = 129, OFF_SUB = { 1: 0.10, 2: 0.125, 3: 0.15, 6: 0.20 }, OFF_ONE = { 1: 0, 2: 0.025, 3: 0.05, 6: 0.10 };
   var cur = document.currentScript && document.currentScript.src;
   var BASE = cur && /base\.js/.test(cur) ? cur.replace(/base\.js.*$/, '') : (/\/pdp\//.test(location.pathname) ? '/v2/shared/' : 'shared/');   /* live PDP (/pdp/v1/) inlines base.js: its media lives in /v2/shared/ */   /* .../shared/ (the PDP export inlines base.js: relative) */
   var PAIRS = [   /* cross-sells (homepage card data, list price a month) */
@@ -2752,7 +2752,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
      Earlier version with free intervals (4 / 8 / 12 / 24 weeks): v2/_backup-2026-12-02/base-plan-dropdown-intervals-version.js */
   function every(it) { return it.m * 4; }
   function planField(it) {
-    var pc = Math.round(OFF_SUB[it.m] * 100), sub = it.plan === 'sub';
+    var pc = +(OFF_SUB[it.m] * 100).toFixed(1), sub = it.plan === 'sub';
     return '<label class="nb-cart__field"><span class="sr-only">Purchase plan for ' + esc(it.name) + '</span><span class="nb-cart__box"><select data-c="plan">' +
       '<option value="one"' + (sub ? '' : ' selected') + '>One-time only</option>' +
       '<option value="sub"' + (sub ? ' selected' : '') + ' data-dd-sub="Ships every ' + every(it) + ' weeks">Subscribe &amp; save ' + pc + '%</option>' +
@@ -2841,8 +2841,9 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
     var n = count(), sub = sum(priceOf), saved = sum(function (it) { return Math.max(0, wasOf(it) - priceOf(it)); });
     dlg.querySelector('[data-c-count]').textContent = n ? '(' + n + ')' : '';
     dlg.querySelector('[data-c-ship]').hidden = !n;
-    dlg.querySelector('[data-c-shiptext]').innerHTML = sub >= FREE ? 'You&rsquo;ve unlocked <strong>free shipping</strong>.' : 'You&rsquo;re <strong>' + money(FREE - sub) + '</strong> away from free shipping.';
-    dlg.querySelector('[data-c-bar]').style.width = Math.min(100, sub / FREE * 100) + '%';
+    var hasSub = false; for (var q = 0; q < items.length; q++) if (items[q].plan === 'sub') hasSub = true;   /* every subscription ships free (buy-box perk), 2026-12-29 */
+    dlg.querySelector('[data-c-shiptext]').innerHTML = (sub >= FREE || hasSub) ? 'You&rsquo;ve unlocked <strong>free shipping</strong>.' : 'You&rsquo;re <strong>' + money(FREE - sub) + '</strong> away from free shipping.';
+    dlg.querySelector('[data-c-bar]').style.width = (hasSub ? 100 : Math.min(100, sub / FREE * 100)) + '%';
     dlg.querySelector('[data-c-foot]').hidden = !n;
     dlg.querySelector('[data-c-sub]').textContent = money(sub);
     dlg.querySelector('[data-c-save]').textContent = '−' + money(saved);

@@ -805,7 +805,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
             <ul>
               <li><a href="/shop/">All products</a></li>
               <li class="hdd__sub"><button class="hdd__subbtn" type="button" aria-expanded="false" aria-controls="dd3-bundles">Bundles<svg class="icon hdd__chevr" aria-hidden="true"><use href="#i-right"/></svg></button>
-                <ul class="hdd__fly" id="dd3-bundles"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul></li>
+                <ul class="hdd__fly" id="dd3-bundles"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/pdp/bone-renewal-ritual/">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul></li>
               <li><a href="#">Collagen Peptides</a></li><li><a href="/pdp/annatrol-long/">Annatrol&reg;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">Creatine</a></li><li><a href="#">D3/K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li>
             </ul>
           </div>
@@ -838,7 +838,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
   <div class="msheet__body">
     <nav class="msheet__nav" aria-label="Main">
       <ul class="mnav mnav-v3">
-        <li><details class="mfold"><summary>Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><a class="msub__all" href="/shop/">Shop all products<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="msub__h">Bundles</p><ul class="msub"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/shop/#sh-bundles">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul><p class="msub__h">Products</p><ul class="msub"><li><a href="#">Collagen Peptides</a></li><li><a href="/pdp/annatrol-long/">Annatrol&reg;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">Creatine</a></li><li><a href="#">D3/K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li></ul></div></details></li>
+        <li><details class="mfold"><summary>Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><a class="msub__all" href="/shop/">Shop all products<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="msub__h">Bundles</p><ul class="msub"><li><a href="/shop/#sh-bundles">Clinical Bone Strength</a></li><li><a href="/pdp/bone-renewal-ritual/">Bone Renewal Ritual</a></li><li><a href="/shop/#sh-bundles">Ultimate Bone Strength</a></li></ul><p class="msub__h">Products</p><ul class="msub"><li><a href="#">Collagen Peptides</a></li><li><a href="/pdp/annatrol-long/">Annatrol&reg;</a></li><li><a href="#">OsteoFrax&trade;</a></li><li><a href="#">Creatine + HMB</a></li><li><a href="#">Creatine</a></li><li><a href="#">D3/K2</a></li><li><a href="#">D3/K2+</a></li><li><a href="#">Magnesium Bisglycinate</a></li><li><a href="#">Omega-3</a></li></ul></div></details></li>
         <li><a href="/about/">About<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
         <li><details class="mfold"><summary>Learn<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><ul class="msub"><li><a href="/blog/">Blog</a></li><li><a href="/recipes/">Recipes</a></li></ul></div></details></li>
         <li><a href="/reviews/">Reviews<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/faq/">FAQ<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/contact/">Contact<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
@@ -3698,7 +3698,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
     var k = /products\/([^/]+)\.webp$/.exec(src || ''); if (!k || m < 3 || PACKS.indexOf(k[1]) < 0) return src;
     return src.replace(/products\/([^/]+)\.webp$/, 'products/qty/$1-' + m + '-bag.webp');   /* -bag = trimmed + centred for the bag thumbnail */
   }
-  var KEY = 'nbBag2', FREE = 129, OFF_SUB = { 1: 0.10, 3: 0.15, 6: 0.20 }, OFF_ONE = { 1: 0, 3: 0.05, 6: 0.10 };
+  var KEY = 'nbBag2', FREE = 129, OFF_SUB = { 1: 0.10, 2: 0.125, 3: 0.15, 6: 0.20 }, OFF_ONE = { 1: 0, 2: 0.025, 3: 0.05, 6: 0.10 };
   var cur = document.currentScript && document.currentScript.src;
   var BASE = cur && /base\.js/.test(cur) ? cur.replace(/base\.js.*$/, '') : (/\/pdp\//.test(location.pathname) ? '/v2/shared/' : 'shared/');   /* live PDP (/pdp/v1/) inlines base.js: its media lives in /v2/shared/ */   /* .../shared/ (the PDP export inlines base.js: relative) */
   var PAIRS = [   /* cross-sells (homepage card data, list price a month) */
@@ -3738,7 +3738,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
      Earlier version with free intervals (4 / 8 / 12 / 24 weeks): v2/_backup-2026-12-02/base-plan-dropdown-intervals-version.js */
   function every(it) { return it.m * 4; }
   function planField(it) {
-    var pc = Math.round(OFF_SUB[it.m] * 100), sub = it.plan === 'sub';
+    var pc = +(OFF_SUB[it.m] * 100).toFixed(1), sub = it.plan === 'sub';
     return '<label class="nb-cart__field"><span class="sr-only">Purchase plan for ' + esc(it.name) + '</span><span class="nb-cart__box"><select data-c="plan">' +
       '<option value="one"' + (sub ? '' : ' selected') + '>One-time only</option>' +
       '<option value="sub"' + (sub ? ' selected' : '') + ' data-dd-sub="Ships every ' + every(it) + ' weeks">Subscribe &amp; save ' + pc + '%</option>' +
@@ -3827,8 +3827,9 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
     var n = count(), sub = sum(priceOf), saved = sum(function (it) { return Math.max(0, wasOf(it) - priceOf(it)); });
     dlg.querySelector('[data-c-count]').textContent = n ? '(' + n + ')' : '';
     dlg.querySelector('[data-c-ship]').hidden = !n;
-    dlg.querySelector('[data-c-shiptext]').innerHTML = sub >= FREE ? 'You&rsquo;ve unlocked <strong>free shipping</strong>.' : 'You&rsquo;re <strong>' + money(FREE - sub) + '</strong> away from free shipping.';
-    dlg.querySelector('[data-c-bar]').style.width = Math.min(100, sub / FREE * 100) + '%';
+    var hasSub = false; for (var q = 0; q < items.length; q++) if (items[q].plan === 'sub') hasSub = true;   /* every subscription ships free (buy-box perk), 2026-12-29 */
+    dlg.querySelector('[data-c-shiptext]').innerHTML = (sub >= FREE || hasSub) ? 'You&rsquo;ve unlocked <strong>free shipping</strong>.' : 'You&rsquo;re <strong>' + money(FREE - sub) + '</strong> away from free shipping.';
+    dlg.querySelector('[data-c-bar]').style.width = (hasSub ? 100 : Math.min(100, sub / FREE * 100)) + '%';
     dlg.querySelector('[data-c-foot]').hidden = !n;
     dlg.querySelector('[data-c-sub]').textContent = money(sub);
     dlg.querySelector('[data-c-save]').textContent = '−' + money(saved);
