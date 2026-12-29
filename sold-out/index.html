@@ -2078,9 +2078,9 @@ document.addEventListener('DOMContentLoaded', function () {
     /* pictures: only the pack shot and the quantity pictures follow the formula (client) */
     var pack = window.NB_PACK[slug + '-pouch'];
     /* big photo follows the quantity (Kris 2026-12-29) */
-    var big = q > 1 ? '/v2/shared/media/pdp/big-collagen-' + slug + '-' + q + '-2026-12-29.webp' : pack;
+    var big = q > 1 ? '/v2/shared/media/pdp/big-collagen-' + slug + '-' + q + '-2026-12-29.webp?v=2' : pack;
     document.querySelectorAll('[data-img="pack"]').forEach(function (im) { var s = im.closest('.pb__gallery') ? big : pack; if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
-    [3, 6].forEach(function (n) { new Image().src = '/v2/shared/media/pdp/big-collagen-' + slug + '-' + n + '-2026-12-29.webp'; });
+    [3, 6].forEach(function (n) { new Image().src = '/v2/shared/media/pdp/big-collagen-' + slug + '-' + n + '-2026-12-29.webp?v=2'; });
     [3, 6].forEach(function (n) { var s = window.NB_QTY['qty-' + slug + '-pouch-' + n]; root.querySelectorAll('[data-img="q' + n + '"]').forEach(function (im) { if (im.getAttribute('src') !== s) im.setAttribute('src', s); }); });
     root.querySelectorAll('[data-fimg="bone"]').forEach(function (im) { var s = window.NB_PACK[(S.flavor === 'choc' ? 'chocolate' : 'bone') + '-pouch']; if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
     document.querySelectorAll('[data-sshow]').forEach(function (im) { im.hidden = im.dataset.sshow !== slug; });   /* gallery images 3 + 5 follow formula + flavor (user 2026-11-27) */
