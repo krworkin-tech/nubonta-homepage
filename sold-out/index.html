@@ -2210,6 +2210,45 @@ document.addEventListener('toggle', function (e) {
 
 </script>
 
+<!-- ===== section: 21-press.html ===== -->
+<!-- Section: as seen in. The press logos from the healthybonesco.com footer (white SVGs, shown in Charcoal on White here),
+     running in a slow endless row; hovering pauses it. Sits right under the hero (2026-10-29); bestsellers' 96px top padding gives the gap below. Static row under reduced motion. -->
+<style>
+.press { padding-block: var(--space-64) 0; overflow: hidden; }
+.press__label { text-align: center; margin-bottom: var(--space-32); font-size: var(--fs-16); line-height: 1.5rem; }
+.press__mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.press__row { display: flex; align-items: center; gap: var(--space-64); width: max-content; }
+.press__row img { height: 2rem; width: auto; filter: brightness(0); opacity: 0.4; transition: opacity 0.3s; }
+.press__row img:hover { opacity: 0.8; }
+.motion .press__row { animation: press-run 45s linear infinite; }
+.press__mask:hover .press__row { animation-play-state: paused; }
+@keyframes press-run { to { transform: translateX(calc(-50% - var(--space-32))); } }
+html:not(.motion) .press__row { flex-wrap: wrap; justify-content: center; width: auto; row-gap: var(--space-32); }
+html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* the copy has an inline display:contents */
+/* phones (designed at 375px, user 2026-10-30): 48px section spacing, nothing under 14px */
+@media (max-width: 767px) {
+  .press { padding-top: var(--space-48); }
+  .press__label { margin-bottom: var(--space-24); font-size: var(--fs-14); line-height: 1.25rem; }
+  .press__row { gap: var(--space-40); }
+  .press__row img { height: 1.5rem; }
+  html:not(.motion) .press__row { row-gap: var(--space-24); }
+}
+</style>
+<section class="band band--white press" id="press" aria-labelledby="press-title">
+  <h2 class="t-eyebrow muted press__label" id="press-title">As seen in</h2>
+  <div class="press__mask">
+    <div class="press__row">
+      <img src="/v2/shared/media/press/forbes.svg" alt="Forbes"><img src="/v2/shared/media/press/abc.svg" alt="ABC"><img src="/v2/shared/media/press/nbc.svg" alt="NBC"><img src="/v2/shared/media/press/cbs.svg" alt="CBS"><img src="/v2/shared/media/press/fox.svg" alt="FOX"><img src="/v2/shared/media/press/pbs.svg" alt="PBS"><img src="/v2/shared/media/press/usa-today.svg" alt="USA Today"><img src="/v2/shared/media/press/verywell.svg" alt="Verywell"><img src="/v2/shared/media/press/elle.svg" alt="Elle"><img src="/v2/shared/media/press/glamour.svg" alt="Glamour"><img src="/v2/shared/media/press/gq.svg" alt="GQ">
+      <span aria-hidden="true" style="display:contents"><img src="/v2/shared/media/press/forbes.svg" alt=""><img src="/v2/shared/media/press/abc.svg" alt=""><img src="/v2/shared/media/press/nbc.svg" alt=""><img src="/v2/shared/media/press/cbs.svg" alt=""><img src="/v2/shared/media/press/fox.svg" alt=""><img src="/v2/shared/media/press/pbs.svg" alt=""><img src="/v2/shared/media/press/usa-today.svg" alt=""><img src="/v2/shared/media/press/verywell.svg" alt=""><img src="/v2/shared/media/press/elle.svg" alt=""><img src="/v2/shared/media/press/glamour.svg" alt=""><img src="/v2/shared/media/press/gq.svg" alt=""></span>
+    </div>
+  </div>
+</section>
+<style>
+/* one section gap above and below (white after the white buy box = one gap, not two); on phones it stays a small label */
+main #press { padding-block: var(--section-y); } .pb:has(~ .press) { padding-bottom: 0; }
+@media (max-width: 767px) { main section#press h2.press__label { font-size: var(--fs-14) !important; line-height: 1.25rem !important; } }
+</style>
+
 <!-- ===== section: 25-pdp-why.html ===== -->
 <!-- Section: why collagen peptides (single-product page, 2026-11-03, asked by the user; placed between the buy section and "In every scoop":
      first why collagen matters, then what is in this scoop). The homepage dark band (#161615 + silk-shadow texture + grain).

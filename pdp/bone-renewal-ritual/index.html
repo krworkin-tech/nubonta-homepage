@@ -750,7 +750,7 @@ main section .cr-tag + h2 { margin-top: var(--space-8); }
 .al-rows .cr-list li { align-items: flex-start; gap: var(--space-8); }
 .al-rows .cr-reason__body .cr-list { margin-top: var(--space-16); }
 .al-rows .cr-list .icon { flex: none; width: 1.5rem; height: 1.5rem; margin: 0.125rem 0 0 -0.25rem; stroke-width: 2.25; color: var(--color-copper); }
-.al-note { margin-top: calc(-1 * var(--space-8)); margin-bottom: var(--space-24); }
+.al-note { margin: var(--space-16) 0 0; }
 .pb__benefits strong { font-weight: 600; }
 main #press { padding-block: var(--section-y); } .pb:has(~ .press) { padding-bottom: 0; }
 .cr-refs[open] .fqb__sign { background: var(--color-charcoal); color: var(--color-white); border-color: var(--color-charcoal); } .cr-refs[open] .fqb__sign::after { transform: translate(-50%, -50%) rotate(0deg); }
@@ -761,7 +761,7 @@ main #press { padding-block: var(--section-y); } .pb:has(~ .press) { padding-bot
 }
 
 /* ===== long Annatrol page: small joins between the borrowed sections ===== */
-.al-note { margin-top: calc(-1 * var(--space-8)); margin-bottom: var(--space-24); }
+.al-note { margin: var(--space-16) 0 0; }
 #press { padding-block: var(--section-y); }
 /* section heads like every homepage section: 16px label, 12px, 48/52 title (phones 14px, 8px, 36/40, centred) */
 .al-rows .cr-reason__body { margin-top: var(--space-24); }
@@ -2075,6 +2075,45 @@ document.addEventListener('toggle', function (e) {
   document.querySelectorAll('details[name="pb-info"]').forEach(function (o) { if (o !== d) o.open = false; });
 }, true);
 </script>
+
+<!-- ===== section: 21-press.html ===== -->
+<!-- Section: as seen in. The press logos from the healthybonesco.com footer (white SVGs, shown in Charcoal on White here),
+     running in a slow endless row; hovering pauses it. Sits right under the hero (2026-10-29); bestsellers' 96px top padding gives the gap below. Static row under reduced motion. -->
+<style>
+.press { padding-block: var(--space-64) 0; overflow: hidden; }
+.press__label { text-align: center; margin-bottom: var(--space-32); font-size: var(--fs-16); line-height: 1.5rem; }
+.press__mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.press__row { display: flex; align-items: center; gap: var(--space-64); width: max-content; }
+.press__row img { height: 2rem; width: auto; filter: brightness(0); opacity: 0.4; transition: opacity 0.3s; }
+.press__row img:hover { opacity: 0.8; }
+.motion .press__row { animation: press-run 45s linear infinite; }
+.press__mask:hover .press__row { animation-play-state: paused; }
+@keyframes press-run { to { transform: translateX(calc(-50% - var(--space-32))); } }
+html:not(.motion) .press__row { flex-wrap: wrap; justify-content: center; width: auto; row-gap: var(--space-32); }
+html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* the copy has an inline display:contents */
+/* phones (designed at 375px, user 2026-10-30): 48px section spacing, nothing under 14px */
+@media (max-width: 767px) {
+  .press { padding-top: var(--space-48); }
+  .press__label { margin-bottom: var(--space-24); font-size: var(--fs-14); line-height: 1.25rem; }
+  .press__row { gap: var(--space-40); }
+  .press__row img { height: 1.5rem; }
+  html:not(.motion) .press__row { row-gap: var(--space-24); }
+}
+</style>
+<section class="band band--white press" id="press" aria-labelledby="press-title">
+  <h2 class="t-eyebrow muted press__label" id="press-title">As seen in</h2>
+  <div class="press__mask">
+    <div class="press__row">
+      <img src="/v2/shared/media/press/forbes.svg" alt="Forbes"><img src="/v2/shared/media/press/abc.svg" alt="ABC"><img src="/v2/shared/media/press/nbc.svg" alt="NBC"><img src="/v2/shared/media/press/cbs.svg" alt="CBS"><img src="/v2/shared/media/press/fox.svg" alt="FOX"><img src="/v2/shared/media/press/pbs.svg" alt="PBS"><img src="/v2/shared/media/press/usa-today.svg" alt="USA Today"><img src="/v2/shared/media/press/verywell.svg" alt="Verywell"><img src="/v2/shared/media/press/elle.svg" alt="Elle"><img src="/v2/shared/media/press/glamour.svg" alt="Glamour"><img src="/v2/shared/media/press/gq.svg" alt="GQ">
+      <span aria-hidden="true" style="display:contents"><img src="/v2/shared/media/press/forbes.svg" alt=""><img src="/v2/shared/media/press/abc.svg" alt=""><img src="/v2/shared/media/press/nbc.svg" alt=""><img src="/v2/shared/media/press/cbs.svg" alt=""><img src="/v2/shared/media/press/fox.svg" alt=""><img src="/v2/shared/media/press/pbs.svg" alt=""><img src="/v2/shared/media/press/usa-today.svg" alt=""><img src="/v2/shared/media/press/verywell.svg" alt=""><img src="/v2/shared/media/press/elle.svg" alt=""><img src="/v2/shared/media/press/glamour.svg" alt=""><img src="/v2/shared/media/press/gq.svg" alt=""></span>
+    </div>
+  </div>
+</section>
+<style>
+/* one section gap above and below (white after the white buy box = one gap, not two); on phones it stays a small label */
+main #press { padding-block: var(--section-y); } .pb:has(~ .press) { padding-bottom: 0; }
+@media (max-width: 767px) { main section#press h2.press__label { font-size: var(--fs-14) !important; line-height: 1.25rem !important; } }
+</style>
 
 <!-- ===== section: one video (founder section's video box) ===== -->
 <style>
