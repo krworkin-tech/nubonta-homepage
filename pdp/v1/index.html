@@ -1084,8 +1084,8 @@ button.pb__vidplay:hover { transform: scale(1.08); background: var(--color-charc
 .pb__vid--sm .pb__vidplay { width: 1.75rem; height: 1.75rem; font-size: var(--fs-12); box-shadow: none; }
 .pb__packimg { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: var(--radius-sm); overflow: hidden; background: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); }
 .pb__thumb .pb__packimg, .pb__packimg--main { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
-.pb__packimg.pb__packimg--main img { inset: 19% 0; height: 62%; }   /* same 62% product size as the homepage bestseller cards */
-.pb__thumb .pb__packimg.pb__packimg img { inset: 18% 0; height: 64%; filter: drop-shadow(0 0.25rem 0.375rem color-mix(in srgb, var(--color-charcoal) 10%, transparent)); }   /* lighter (user 2026-11-05) */
+.pb__packimg.pb__packimg--main img { inset: 19% 7%; width: 86%; height: 62%; }   /* same 62% product size as the homepage bestseller cards */
+.pb__thumb .pb__packimg.pb__packimg img { inset: 18% 7%; width: 86%; height: 64%; filter: drop-shadow(0 0.25rem 0.375rem color-mix(in srgb, var(--color-charcoal) 10%, transparent)); }   /* lighter (user 2026-11-05) */
 .pb__packimg--bar { width: 3.5rem; height: 3.5rem; aspect-ratio: auto; border-radius: 50%; }
 .pb__packimg.pb__packimg--bar img { inset: 24% 0; height: 52%; filter: none; }   /* smaller so the tub sits inside the circle with room around it (user 2026-11-05) */
 .pb__packimg img { position: absolute; inset: 14% 0; width: 100%; height: 72%; object-fit: contain; filter: drop-shadow(0 0.75rem 1rem color-mix(in srgb, var(--color-charcoal) 10%, transparent)); }   /* lighter than the homepage cards (22%): too strong on the white tubs and pouches (user 2026-11-05) */
@@ -2049,12 +2049,15 @@ document.addEventListener('DOMContentLoaded', function () {
     root.querySelectorAll('[data-subonly]').forEach(function (p) { p.hidden = !sub; });
     /* pictures: only the pack shot and the quantity pictures follow the formula (client) */
     var pack = window.NB_PACK[slug + '-pouch'];
-    document.querySelectorAll('[data-img="pack"]').forEach(function (im) { if (im.getAttribute('src') !== pack) im.setAttribute('src', pack); });
+    /* big photo follows the quantity (Kris 2026-12-29) */
+    var big = q > 1 ? '/v2/shared/media/pdp/big-collagen-' + slug + '-' + q + '-2026-12-29.webp' : pack;
+    document.querySelectorAll('[data-img="pack"]').forEach(function (im) { var s = im.closest('.pb__gallery') ? big : pack; if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
+    [3, 6].forEach(function (n) { new Image().src = '/v2/shared/media/pdp/big-collagen-' + slug + '-' + n + '-2026-12-29.webp'; });
     [3, 6].forEach(function (n) { var s = window.NB_QTY['qty-' + slug + '-pouch-' + n]; root.querySelectorAll('[data-img="q' + n + '"]').forEach(function (im) { if (im.getAttribute('src') !== s) im.setAttribute('src', s); }); });
     root.querySelectorAll('[data-fimg="bone"]').forEach(function (im) { var s = window.NB_PACK[(S.flavor === 'choc' ? 'chocolate' : 'bone') + '-pouch']; if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
     document.querySelectorAll('[data-sshow]').forEach(function (im) { im.hidden = im.dataset.sshow !== slug; });   /* gallery images 3 + 5 follow formula + flavor (user 2026-11-27) */
     root.querySelectorAll('[data-inuse]').forEach(function (im) { im.hidden = (im.dataset.inuse === 'white') !== (f === 'basic'); });
-    if (changed === 'formula' || changed === 'flavor') show(0);
+    if (changed === 'formula' || changed === 'flavor' || changed === 'qty') show(0);
     /* user 2026-11-20: the sections under the buy box follow the formula too, on the same page (no reload):
        <html data-formula="basic|bone|total" data-pack="white|dark">, and any <img data-fsrc="...{slug}..."> swaps to the chosen pack */
     document.documentElement.dataset.formula = f;
@@ -3704,7 +3707,7 @@ html:not(.motion) .ft__press-row [aria-hidden] { display: none !important; }
    window.NBCart.add({ name, variant, img, list, m, plan, canSub, months }) adds an item from code (the product page uses it). ---- */
 (function () {
   /* 3 / 6 months show 3 / 6 packs (2026-12-03, tools/make_qty_packs.py) */
-  var PACKS = ['annatrol-2026-12-23', 'collagen-basic-pouch-2026-12-03', 'collagen-bone-pouch-2026-12-02', 'collagen-chocolate-pouch-2026-12-03', 'collagen-total-pouch-2026-12-02', 'creatine-plus', 'd3k2-plus', 'd3k2', 'daily-minerals-2026-12-02', 'magnesium', 'omega3', 'osteofrax'];
+  var PACKS = ['annatrol-2026-12-23', 'collagen-basic-pouch-2026-12-03', 'collagen-bone-pouch-2026-12-02', 'collagen-chocolate-pouch-2026-12-03', 'collagen-total-pouch-2026-12-02', 'creatine-2026-12-01', 'creatine-plus', 'd3k2-plus', 'd3k2', 'daily-minerals-2026-12-02', 'magnesium', 'omega3', 'osteofrax'];
   function packPic(src, m) {
     src = (src || '').replace(/products\/qty\/([^/]+)-[36](-bag)?\.webp$/, 'products/$1.webp');   /* a card already showing a pack: back to the one-pack picture first */
     var k = /products\/([^/]+)\.webp$/.exec(src || ''); if (!k || m < 3 || PACKS.indexOf(k[1]) < 0) return src;

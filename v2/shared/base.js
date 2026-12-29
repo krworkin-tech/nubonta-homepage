@@ -217,7 +217,7 @@
    window.NBCart.add({ name, variant, img, list, m, plan, canSub, months }) adds an item from code (the product page uses it). ---- */
 (function () {
   /* 3 / 6 months show 3 / 6 packs (2026-12-03, tools/make_qty_packs.py) */
-  var PACKS = ['annatrol-2026-12-23', 'collagen-basic-pouch-2026-12-03', 'collagen-bone-pouch-2026-12-02', 'collagen-chocolate-pouch-2026-12-03', 'collagen-total-pouch-2026-12-02', 'creatine-plus', 'd3k2-plus', 'd3k2', 'daily-minerals-2026-12-02', 'magnesium', 'omega3', 'osteofrax'];
+  var PACKS = ['annatrol-2026-12-23', 'collagen-basic-pouch-2026-12-03', 'collagen-bone-pouch-2026-12-02', 'collagen-chocolate-pouch-2026-12-03', 'collagen-total-pouch-2026-12-02', 'creatine-2026-12-01', 'creatine-plus', 'd3k2-plus', 'd3k2', 'daily-minerals-2026-12-02', 'magnesium', 'omega3', 'osteofrax'];
   function packPic(src, m) {
     src = (src || '').replace(/products\/qty\/([^/]+)-[36](-bag)?\.webp$/, 'products/$1.webp');   /* a card already showing a pack: back to the one-pack picture first */
     var k = /products\/([^/]+)\.webp$/.exec(src || ''); if (!k || m < 3 || PACKS.indexOf(k[1]) < 0) return src;
