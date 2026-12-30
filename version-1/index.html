@@ -22,7 +22,7 @@ window.NB_SV = 2;</script>
 <script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/v2/shared/base.js?v=20261223a"></script>
+<script defer src="/v2/shared/base.js?v=20261230a"></script>
 <script>document.documentElement.classList.add('nb-preview');</script>
 </head>
 <body class="theme-final theme-v2" id="top">
@@ -75,7 +75,8 @@ window.NB_SV = 2;</script>
 .ann__msgs p:not(.is-on) { opacity: 0; transform: translateY(100%); }
 .ann__msgs p.is-out { opacity: 0; transform: translateY(-100%); }
 .ann__msgs a { text-underline-offset: 3px; }
-.ann__right { justify-self: end; color: var(--color-white); }
+.ann__right { justify-self: end; color: var(--color-white); white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1199px) { .ann__msgs { width: 26rem; } }   /* room for the text on the right */
 
 .hdr { position: sticky; top: 0; z-index: 100; background: var(--color-white); color: var(--color-charcoal); border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 14%, transparent); transition: transform 0.5s var(--ease-out), box-shadow 0.3s; --focus: var(--color-charcoal); }
 .hdr.is-scrolled { box-shadow: 0 1px 2px color-mix(in srgb, var(--color-charcoal) 8%, transparent), 0 0.5rem 1.5rem -0.75rem color-mix(in srgb, var(--color-charcoal) 25%, transparent); }
@@ -352,7 +353,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
               <li><a href="/shop/">All products</a></li>
               <li class="hdd__sub"><button class="hdd__subbtn" type="button" aria-expanded="false" aria-controls="dd3-bundles">Bundles<svg class="icon hdd__chevr" aria-hidden="true"><use href="#i-right"/></svg></button>
                 <ul class="hdd__fly" id="dd3-bundles"><li><a href="/pdp/clinical-bone-strength/">Clinical Bone Strength</a></li><li><a href="/pdp/bone-renewal-ritual/">Bone Renewal Ritual</a></li><li><a href="/pdp/ultimate-bone-strength/">Ultimate Bone Strength</a></li></ul></li>
-              <li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="/pdp/annatrol-long/">Annatrol&reg;</a></li><li><a href="/pdp/osteofrax-long/">OsteoFrax&trade;</a></li><li><a href="/pdp/creatine-plus-short/">Creatine + HMB</a></li><li><a href="/pdp/creatine-short/">Creatine</a></li><li><a href="/pdp/d3k2-short/">D3/K2</a></li><li><a href="/pdp/d3k2-plus-short/">D3/K2+</a></li><li><a href="/pdp/magnesium-short/">Magnesium Bisglycinate</a></li><li><a href="/pdp/daily-minerals-short/">Daily Minerals</a></li><li><a href="/pdp/omega-3-short/">Omega-3</a></li>
+              <li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="/pdp/annatrol-long/">Annatrol&reg;</a></li><li><a href="/pdp/osteofrax-long/">OsteoFrax&trade;</a></li><li><a href="/pdp/creatine-plus-short/">Creatine+</a></li><li><a href="/pdp/creatine-short/">Creatine</a></li><li><a href="/pdp/d3k2-short/">D3/K2</a></li><li><a href="/pdp/d3k2-plus-short/">D3/K2+</a></li><li><a href="/pdp/magnesium-short/">Magnesium Bisglycinate</a></li><li><a href="/pdp/daily-minerals-short/">Daily Minerals</a></li><li><a href="/pdp/omega-3-short/">Omega-3</a></li>
             </ul>
           </div>
         </li>
@@ -384,7 +385,7 @@ html.mm-open .hdr-scrim { opacity: 1; pointer-events: auto; }
   <div class="msheet__body">
     <nav class="msheet__nav" aria-label="Main">
       <ul class="mnav mnav-v3">
-        <li><details class="mfold"><summary>Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><a class="msub__all" href="/shop/">Shop all products<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="msub__h">Bundles</p><ul class="msub"><li><a href="/pdp/clinical-bone-strength/">Clinical Bone Strength</a></li><li><a href="/pdp/bone-renewal-ritual/">Bone Renewal Ritual</a></li><li><a href="/pdp/ultimate-bone-strength/">Ultimate Bone Strength</a></li></ul><p class="msub__h">Products</p><ul class="msub"><li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="/pdp/annatrol-long/">Annatrol&reg;</a></li><li><a href="/pdp/osteofrax-long/">OsteoFrax&trade;</a></li><li><a href="/pdp/creatine-plus-short/">Creatine + HMB</a></li><li><a href="/pdp/creatine-short/">Creatine</a></li><li><a href="/pdp/d3k2-short/">D3/K2</a></li><li><a href="/pdp/d3k2-plus-short/">D3/K2+</a></li><li><a href="/pdp/magnesium-short/">Magnesium Bisglycinate</a></li><li><a href="/pdp/daily-minerals-short/">Daily Minerals</a></li><li><a href="/pdp/omega-3-short/">Omega-3</a></li></ul></div></details></li>
+        <li><details class="mfold"><summary>Shop<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><a class="msub__all" href="/shop/">Shop all products<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="msub__h">Bundles</p><ul class="msub"><li><a href="/pdp/clinical-bone-strength/">Clinical Bone Strength</a></li><li><a href="/pdp/bone-renewal-ritual/">Bone Renewal Ritual</a></li><li><a href="/pdp/ultimate-bone-strength/">Ultimate Bone Strength</a></li></ul><p class="msub__h">Products</p><ul class="msub"><li><a href="/pdp/v1/">Collagen Peptides</a></li><li><a href="/pdp/annatrol-long/">Annatrol&reg;</a></li><li><a href="/pdp/osteofrax-long/">OsteoFrax&trade;</a></li><li><a href="/pdp/creatine-plus-short/">Creatine+</a></li><li><a href="/pdp/creatine-short/">Creatine</a></li><li><a href="/pdp/d3k2-short/">D3/K2</a></li><li><a href="/pdp/d3k2-plus-short/">D3/K2+</a></li><li><a href="/pdp/magnesium-short/">Magnesium Bisglycinate</a></li><li><a href="/pdp/daily-minerals-short/">Daily Minerals</a></li><li><a href="/pdp/omega-3-short/">Omega-3</a></li></ul></div></details></li>
         <li><a href="/about/">About<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
         <li><details class="mfold"><summary>Learn<svg class="icon hdd__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="mfold__body"><ul class="msub"><li><a href="/blog/">Blog</a></li><li><a href="/recipes/">Recipes</a></li></ul></div></details></li>
         <li><a href="/reviews/">Reviews<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/faq/">FAQ<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="/contact/">Contact<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
@@ -748,6 +749,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
 /* follows the dark hero, so it keeps its normal 96px top padding */
 .bs { --bs-paper: color-mix(in srgb, var(--color-stone) 28%, var(--color-white)); --bs-radius: 1rem; }   /* soft beige (a neutral grey was tested 2026-10-29 and rolled back) */
 .bs__head { display: flex; justify-content: space-between; align-items: end; gap: var(--gutter); margin-bottom: var(--space-48); }
+@media (min-width: 1024px) and (max-width: 1263px) { .bs__head { flex-direction: column; align-items: start; } }   /* five tabs: under the title, so it stays on one line */
 .bs__head .t-eyebrow { margin-bottom: var(--space-12); font-size: var(--fs-16); line-height: 1.5rem; }
 
 /* filter tabs: a dark pill slides behind the selected tab */
@@ -906,31 +908,32 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
         <button class="bs__tab" type="button" role="tab" id="bs-tab-bone" aria-controls="bs-panel" aria-selected="false" data-goal="bone" tabindex="-1">Bone strength</button>
         <button class="bs__tab" type="button" role="tab" id="bs-tab-prevention" aria-controls="bs-panel" aria-selected="false" data-goal="prevention" tabindex="-1">Prevention</button>
         <button class="bs__tab" type="button" role="tab" id="bs-tab-longevity" aria-controls="bs-panel" aria-selected="false" data-goal="longevity" tabindex="-1">Longevity</button>
+        <button class="bs__tab" type="button" role="tab" id="bs-tab-practitioner" aria-controls="bs-panel" aria-selected="false" data-goal="practitioner" tabindex="-1">Practitioners</button>
       </div>
     </div>
 
     <div role="tabpanel" id="bs-panel" aria-labelledby="bs-tab-all">
       <ul class="bs__grid">
-        <li class="bs-card" data-sub data-collagen-card data-goals="bone prevention" data-reveal>
+        <li class="bs-card" data-sub data-collagen-card data-goals="bone prevention practitioner" data-reveal>
           <div class="bs-card__media">
             <a href="/pdp/v1/?formula=total" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/collagen-total-pouch-2026-12-02.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-collagen.webp" alt="" loading="lazy"></a>
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
           </div>
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/v1/?formula=total">Total Body Collagen</a></h3>
-            <p class="t-body muted bs-card__facts">Bioactive &middot; Total Body &middot; Grass-fed &middot;<br>Bone Health &middot; Clean &middot; Premium</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$59.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$53.10</p></div></div>
+            <p class="t-body muted bs-card__facts">4 bioactive peptides &middot;<br>Bones, joints and beauty</p>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$67.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$60.30</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Total Body Collagen"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Total Body Collagen</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/v1/?formula=total">Learn more<span class="sr-only"> about Total Body Collagen</span></a></div>
         </li>
         <li class="bs-card" data-sub data-home-only data-goals="bone prevention" data-reveal>
           <div class="bs-card__media">
-            <a href="/pdp/v1/?formula=bone" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/collagen-bone-pouch-2026-12-02.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-collagen-bone-2026-11-27.webp" alt="" loading="lazy"></a>
+            <a href="/pdp/v1/?formula=bone" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/collagen-bone-pouch-2026-12-30.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-collagen-bone-2026-11-27.webp" alt="" loading="lazy"></a>
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
           </div>
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/v1/?formula=bone">Bone Health Collagen</a></h3>
-            <p class="t-body muted bs-card__facts">Bioactive &middot; Total Body &middot; Grass-fed &middot;<br>Bone Health &middot; Clean &middot; Premium</p>
+            <p class="t-body muted bs-card__facts">FORTIBONE&reg; &middot;<br>Bone density and formation</p>
             <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$49.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.10</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Bone Health Collagen"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Bone Health Collagen</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/v1/?formula=bone">Learn more<span class="sr-only"> about Bone Health Collagen</span></a></div>
@@ -943,7 +946,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/annatrol-long/">Annatrol<sup>&reg;</sup></a></h3>
             <p class="t-body muted bs-card__facts">Annatto tocotrienols + GG &middot;<br>100% plant-based &middot; 60 liquid capsules</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$54.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$48.60</p></div></div>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$69.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$62.10</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Annatrol"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Annatrol</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/annatrol-long/">Learn more<span class="sr-only"> about Annatrol&reg;</span></a></div>
         </li>
@@ -955,7 +958,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/osteofrax-long/">OsteoFrax&trade;</a></h3>
             <p class="t-body muted bs-card__facts">OsteoCaf&trade; + Calzbone&reg; &middot; D3/K2 (MenaQ7&reg;) &middot; 120 vegetarian capsules</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__price">$64.00</p></div></div>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__price">$69.00</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="OsteoFrax"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> OsteoFrax</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/osteofrax-long/">Learn more<span class="sr-only"> about OsteoFrax&trade;</span></a></div>
         </li>
@@ -965,11 +968,11 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
           </div>
           <div class="bs-card__info">
-            <h3 class="t-title-sm"><a href="/pdp/creatine-plus-short/">Creatine + HMB</a></h3>
+            <h3 class="t-title-sm"><a href="/pdp/creatine-plus-short/">Creatine+</a></h3>
             <p class="t-body muted bs-card__facts">5g Creavitalis&reg; &middot; 3g myHMB&reg; &middot; Vegan, sugar-free</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$52.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$46.80</p></div></div>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$49.99</p><p class="bs-card__price"><span class="sr-only">Now </span>$44.99</p></div></div>
           </div>
-          <div class="bs-ctas"><button class="bs-add" type="button" data-name="Creatine + HMB"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Creatine + HMB</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/creatine-plus-short/">Learn more<span class="sr-only"> about Creatine + HMB</span></a></div>
+          <div class="bs-ctas"><button class="bs-add" type="button" data-name="Creatine+"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Creatine+</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/creatine-plus-short/">Learn more<span class="sr-only"> about Creatine+</span></a></div>
         </li>
         <li class="bs-card" data-sub data-home-only data-goals="prevention longevity" data-reveal>
           <div class="bs-card__media">
@@ -991,7 +994,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/magnesium-short/">Magnesium Bisglycinate</a></h3>
             <p class="t-body muted bs-card__facts">Bisglycinate form &middot; 60 capsules</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$32.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$28.80</p></div></div>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$20.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$18.00</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Magnesium Bisglycinate"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Magnesium Bisglycinate</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/magnesium-short/">Learn more<span class="sr-only"> about Magnesium Bisglycinate</span></a></div>
         </li>
@@ -1003,7 +1006,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/omega-3-short/">Omega-3</a></h3>
             <p class="t-body muted bs-card__facts">Wild caught &middot; Triglyceride form</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$38.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$34.20</p></div></div>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$43.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$38.70</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="Omega-3"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> Omega-3</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/omega-3-short/">Learn more<span class="sr-only"> about Omega-3</span></a></div>
         </li>
@@ -1014,7 +1017,7 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           </div>
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/d3k2-short/">D3/K2</a></h3>
-            <p class="t-body muted bs-card__facts">2,000 IU D3 &middot; K2 as MK-4 + MK-7 &middot; K1</p>
+            <p class="t-body muted bs-card__facts">2,000 IU D3 &middot; K2 as MK-7</p>
             <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__price">$29.00</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="D3/K2" disabled>Sold out<span class="sr-only"> D3/K2</span></button><a class="bs-more" href="/pdp/d3k2-short/">Learn more<span class="sr-only"> about D3/K2</span></a></div>
@@ -1026,8 +1029,8 @@ html:not(.motion) .press__row [aria-hidden] { display: none !important; }   /* t
           </div>
           <div class="bs-card__info">
             <h3 class="t-title-sm"><a href="/pdp/d3k2-plus-short/">D3/K2+</a></h3>
-            <p class="t-body muted bs-card__facts">30 capsules</p>
-            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$34.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$30.60</p></div></div>
+            <p class="t-body muted bs-card__facts">2,000 IU D3 &middot; K2 as MK-4 + MK-7 &middot; K1</p>
+            <div class="bs-card__buy"><span class="bs-card__from">From</span><div class="bs-card__amt"><p class="bs-card__was"><span class="sr-only">Was </span>$36.00</p><p class="bs-card__price"><span class="sr-only">Now </span>$32.40</p></div></div>
           </div>
           <div class="bs-ctas"><button class="bs-add" type="button" data-name="D3/K2+"><span class="is-idle-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to bag<span class="sr-only"> D3/K2+</span></span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button><a class="bs-more" href="/pdp/d3k2-plus-short/">Learn more<span class="sr-only"> about D3/K2+</span></a></div>
         </li>
@@ -1249,7 +1252,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <a class="btn btn--dark" href="/shop/">Shop bestsellers <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div>
               <div class="reasons__products">
-                <a class="reasons__product" href="/pdp/v1/?formula=bone"><img src="/v2/shared/media/products/collagen-bone-pouch-2026-12-02.webp" alt="" width="900" height="900" loading="lazy"><strong>Collagen Peptides</strong><span class="t-small muted">Bone Health Formula</span></a>
+                <a class="reasons__product" href="/pdp/v1/?formula=bone"><img src="/v2/shared/media/products/collagen-bone-pouch-2026-12-30.webp" alt="" width="900" height="900" loading="lazy"><strong>Collagen Peptides</strong><span class="t-small muted">Bone Health Formula</span></a>
                 <a class="reasons__product" href="/pdp/d3k2-plus-short/"><img src="/v2/shared/media/products/d3k2-plus.webp" alt="" width="900" height="900" loading="lazy"><strong>D3/K2+</strong><span class="t-small muted">Advanced Bone Support</span></a>
                 <a class="reasons__product" href="/pdp/annatrol-long/"><img src="/v2/shared/media/products/annatrol-2026-12-23.webp" alt="" width="900" height="900" loading="lazy"><strong>Annatrol&reg;</strong><span class="t-small muted">Bone &amp; Heart Support</span></a>
               </div>
@@ -1303,7 +1306,7 @@ document.addEventListener('DOMContentLoaded', function () {
                   <h3>Formulas you can recommend.</h3>
                   <p class="t-body">Every amount on the label, made for clinical conversations.</p>
                 </div>
-                <a class="btn btn--dark" href="/shop/">For practitioners <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--dark" href="/shop/?goal=practitioner">For practitioners <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div>
               <div class="reasons__products">
                 <a class="reasons__product" href="/pdp/osteofrax-long/"><img src="/v2/shared/media/products/osteofrax.webp" alt="" width="900" height="900" loading="lazy"><strong>OsteoFrax&trade;</strong><span class="t-small muted">Bone Strength Support</span></a>
@@ -1315,7 +1318,6 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       </div>
 
-      <p class="reasons__note muted" data-reveal>Among people who&rsquo;ve made Nubonta&trade; part of their day, [X]% report feeling stronger and more mobile within [X] weeks. [X] out of 10 say it&rsquo;s the one routine they&rsquo;ve actually stuck with.</p>
     </div>
   </div>
 </section>
@@ -1839,7 +1841,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <div class="bd-card__info">
           <h3><a href="/pdp/ultimate-bone-strength/">Ultimate Bone Strength</a></h3>
-          <p class="t-body muted bd-card__facts">Six formulas, including Collagen, Creatine, Daily Minerals and Omega-3, for the complete&nbsp;routine.*</p>
+          <p class="t-body muted bd-card__facts">Six formulas, including Collagen, Creatine, Daily Minerals and Omega-3, for better bone&nbsp;health.*</p>
           <label class="bd-fl"><span class="sr-only">Daily Minerals flavor</span><span class="bd-fl__box" data-dd-anchor><select data-o="minerals" aria-label="Daily Minerals flavor"><optgroup label="Daily Minerals flavor"><option value="unflavored">Unflavored</option><option value="raspberry">Raspberry Lemonade</option><option value="peach">Peach Mango</option></optgroup></select></span></label><div class="bd-card__buy"><span class="bd-card__from">From</span><div class="bd-card__amt"><p class="bd-card__was"><span class="sr-only">Was </span>$229.00</p><p class="bd-card__price"><span class="sr-only">Now </span>$206.10</p></div></div>
         </div>
           <div class="bd-ctas">
@@ -1952,6 +1954,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .review__by span { font-weight: 400; color: var(--color-muted-on-light); }
 .review__by { white-space: nowrap; align-items: start; }   /* the name never breaks ("Heather / L.", user 2026-12-01) */
 .review__by span { white-space: normal; min-width: 0; text-align: right; }   /* a long product name wraps on the right instead */
+.review__by a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }   /* the product name leads to its page (2026-12-30) */
 
 /* Drift: each row holds two copies of its cards and slides by one copy's width, then repeats seamlessly */
 .motion .reviews__row { animation: reviews-left 120s linear infinite; }   /* 120s (was 60) since 2026-11-20: 8 cards per row instead of 4, same speed */
@@ -2005,24 +2008,24 @@ html:not(.motion) .reviews__rows { overflow-x: auto; padding-inline: var(--page-
 
   <div class="reviews__rows">
     <ul class="reviews__row" data-direction="left">
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I have been using this product for over a year. I put it into tea, coffee, smoothies, and mix it in yogurt. It dissolves quickly without clumping and adds no taste.&rdquo;</p><p class="review__by">Ellen O. <span>Collagen Peptides</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Does not cause stomach distress and it is calming taken in the middle of the day or helps sleep if taken at evening meal.&rdquo;</p><p class="review__by">Nancy M. <span>Magnesium Bisglycinate</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I&rsquo;m a 70 year old female with energy to go to Zumba classes 2&#8209;3x/week, resistance training 4x/week. Annatrol, in part, gives me the energy to do so.&rdquo;</p><p class="review__by">Patty I. <span>Annatrol&reg;</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Great product, easy to use and love it has ingredients that focus on bone health specifically.&rdquo;</p><p class="review__by">Kathy M. <span>Collagen Peptides</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Super clean, no fluff just results. I&rsquo;ve noticed better strength, more energy, and zero bloating. This one&rsquo;s staying in my routine&rdquo;</p><p class="review__by">Tam <span>Creatine + HMB</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I trust Kevin to offer quality ingredients in all of his products. I&rsquo;ve been using the Omega-3 for over a year - very clean - well tolerated.&rdquo;</p><p class="review__by">Leslie O. <span>Omega-3</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Love that this supplement has both K1 and K2 in it! Great products with quality I trust&rdquo;</p><p class="review__by">Cinda S. <span>D3/K2</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Need all the bone support I can get and this is the best!&rdquo;</p><p class="review__by">Sandi O. <span>Annatrol&reg;</span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I have been using this product for over a year. I put it into tea, coffee, smoothies, and mix it in yogurt. It dissolves quickly without clumping and adds no taste.&rdquo;</p><p class="review__by">Ellen O. <span><a href="/pdp/v1/">Collagen Peptides</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Does not cause stomach distress and it is calming taken in the middle of the day or helps sleep if taken at evening meal.&rdquo;</p><p class="review__by">Nancy M. <span><a href="/pdp/magnesium-short/">Magnesium Bisglycinate</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I&rsquo;m a 70 year old female with energy to go to Zumba classes 2&#8209;3x/week, resistance training 4x/week. Annatrol, in part, gives me the energy to do so.&rdquo;</p><p class="review__by">Patty I. <span><a href="/pdp/annatrol-long/">Annatrol&reg;</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Great product, easy to use and love it has ingredients that focus on bone health specifically.&rdquo;</p><p class="review__by">Kathy M. <span><a href="/pdp/v1/">Collagen Peptides</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Super clean, no fluff just results. I&rsquo;ve noticed better strength, more energy, and zero bloating. This one&rsquo;s staying in my routine&rdquo;</p><p class="review__by">Tam <span><a href="/pdp/creatine-plus-short/">Creatine+</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I trust Kevin to offer quality ingredients in all of his products. I&rsquo;ve been using the Omega-3 for over a year - very clean - well tolerated.&rdquo;</p><p class="review__by">Leslie O. <span><a href="/pdp/omega-3-short/">Omega-3</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Love that this supplement has both K1 and K2 in it! Great products with quality I trust&rdquo;</p><p class="review__by">Cinda S. <span><a href="/pdp/d3k2-plus-short/">D3/K2+</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Need all the bone support I can get and this is the best!&rdquo;</p><p class="review__by">Sandi O. <span><a href="/pdp/annatrol-long/">Annatrol&reg;</a></span></p></li>
     </ul>
     <ul class="reviews__row" data-direction="right">
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I&rsquo;ve tried a lot of fish oils and this one is my go-to! No fish burps and I know I&rsquo;m getting a quality supplement.&rdquo;</p><p class="review__by">MC <span>Omega-3</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I love this Collagen - it has all the ingredients I need and is clean.&rdquo;</p><p class="review__by">Lisa M. <span>Collagen Peptides</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I take Annatrol every day! I know this has been studied and is safe and very good for my body, not just for my bones! I will not go without!&rdquo;</p><p class="review__by">Rose O. <span>Annatrol&reg;</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I love that this is a high quality, bioavailable, clean product. Also that it has the quantities of each component, that the body needs.&rdquo;</p><p class="review__by">Harriett L. <span>Collagen Peptides</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;This is quite tasty and no sugar plus low sodium. Can&rsquo;t wait to try the other flavors next time.&rdquo;</p><p class="review__by">Kim C. <span>Creatine + HMB</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Great product that has no taste &amp; dissolves easily in a hot or cold beverage!&rdquo;</p><p class="review__by">Georgette R. <span>Collagen Peptides</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I couldn&rsquo;t be happier with my Magnesium from Healthy Bones. It has helped with sleep issues as well as what it&rsquo;s doing for my bones. 10/10&rdquo;</p><p class="review__by">Heather L. <span>Magnesium Bisglycinate</span></p></li>
-      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I like that K2/K1 was included in the D3 supplement.&rdquo;</p><p class="review__by">Shelley M. <span>D3/K2</span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I&rsquo;ve tried a lot of fish oils and this one is my go-to! No fish burps and I know I&rsquo;m getting a quality supplement.&rdquo;</p><p class="review__by">MC <span><a href="/pdp/omega-3-short/">Omega-3</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I love this Collagen - it has all the ingredients I need and is clean.&rdquo;</p><p class="review__by">Lisa M. <span><a href="/pdp/v1/">Collagen Peptides</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I take Annatrol every day! I know this has been studied and is safe and very good for my body, not just for my bones! I will not go without!&rdquo;</p><p class="review__by">Rose O. <span><a href="/pdp/annatrol-long/">Annatrol&reg;</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I love that this is a high quality, bioavailable, clean product. Also that it has the quantities of each component, that the body needs.&rdquo;</p><p class="review__by">Harriett L. <span><a href="/pdp/v1/">Collagen Peptides</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I&rsquo;m feeling so much stronger at the gym!&rdquo;</p><p class="review__by">Maryann <span><a href="/pdp/creatine-plus-short/">Creatine+</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;Great product that has no taste &amp; dissolves easily in a hot or cold beverage!&rdquo;</p><p class="review__by">Georgette R. <span><a href="/pdp/v1/">Collagen Peptides</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I couldn&rsquo;t be happier with my Magnesium from Healthy Bones. It has helped with sleep issues as well as what it&rsquo;s doing for my bones. 10/10&rdquo;</p><p class="review__by">Heather L. <span><a href="/pdp/magnesium-short/">Magnesium Bisglycinate</a></span></p></li>
+      <li class="review"><div class="review__stars" role="img" aria-label="5 out of 5 stars"></div><p class="review__text">&ldquo;I like that K2/K1 was included in the D3 supplement.&rdquo;</p><p class="review__by">Shelley M. <span><a href="/pdp/d3k2-plus-short/">D3/K2+</a></span></p></li>
     </ul>
   </div>
 </section>
@@ -2032,7 +2035,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* duplicate each row once so the loop is seamless (copies are hidden from screen readers) */
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('#reviews .reviews__row').forEach(function (row) {
-    [].slice.call(row.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); row.appendChild(c); });
+    [].slice.call(row.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; }); row.appendChild(c); });
   });
   /* drag (user 2026-12-01): JS drift instead of the CSS animation so a row can be grabbed. Position x runs from 0 to -half (half = one copy + gap) and wraps. */
   var sec = document.getElementById('reviews'); if (!sec || !document.documentElement.classList.contains('motion')) return;
@@ -2116,7 +2119,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="about__copy">
         <p class="t-eyebrow muted" data-reveal>About Nubonta&trade;</p>
         <h2 class="t-heading-serif" id="about-title" data-reveal>Support the body that carries you through life.</h2>
-        <p class="t-body-lg muted" data-reveal>Nubonta&trade; is the new name of Healthy Bones Co. The same formulas and the same standards: research-supported ingredients in highly absorbable forms, made in the USA and third-party tested.</p>
+        <p class="t-body-lg muted" data-reveal>Nubonta&trade; is the new name of Healthy Bones Co. Most of the formulas you love and the same standards: research-supported ingredients in highly absorbable forms, made in the USA and third-party tested.</p>
         <a class="btn btn--dark" href="/about/" data-reveal>About us<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="about__photo" data-reveal="fade">
@@ -2184,9 +2187,9 @@ document.addEventListener('DOMContentLoaded', function () {
         <details class="fqb__item" open><summary>Why is Healthy Bones Co. becoming Nubonta&trade; now?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a fqb__a--multi"><p>Healthy Bones Co. is thriving.</p><p>Every month, thousands and thousands of people trust our products. We have happy, satisfied customers who are improving their markers and seeing and feeling the results.</p><p>We&rsquo;re evolving now because the number of people we&rsquo;ll be able to help is becoming much bigger.</p><p>Today, the majority of the people we serve are women 50&ndash;70+ with osteoporosis who want to build stronger bones.</p><p>Nubonta&trade; allows us to continue serving them while reaching the daughter who wants to be on the side of prevention, the practitioner who wants better tools for their patients, the longevity-focused person who wants more high-quality active years ahead, and anyone who understands that the structure carrying them through the next 30, 40 or 50 years matters.</p><p>We&rsquo;re building Nubonta&trade; to help millions more people build stronger bodies for long, active futures.</p></div></details>
         <details class="fqb__item"><summary>Will Kevin still own and lead Nubonta&trade;?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a fqb__a--multi"><p>Yes.</p><p>Kevin Ellis will remain the founder, CEO and 100% owner, with zero external investment or influence.</p><p>That means we can continue making decisions based on what&rsquo;s best for our customers, our community and the products we put into our bodies every day.</p></div></details>
         <details class="fqb__item"><summary>What happens to the quality I already trust?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a fqb__a--multi"><p>The same standard remains: if it&rsquo;s not good enough for Kevin and his family, it&rsquo;s not good enough for you.</p><p>Our products will continue to be manufactured in GMP-certified facilities and third-party tested for quality and purity.</p><p>We&rsquo;ll continue seeking out premium ingredients backed by research, including clinically studied ingredients supporting the markers and outcomes we&rsquo;re working to improve.</p><p>And where we can make something even better, we will.</p></div></details>
-        <details class="fqb__item"><summary>When does Healthy Bones Co. officially become Nubonta&trade;?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a fqb__a--multi"><p>January 2027.</p><p>We&rsquo;ll keep you updated throughout the transition so you know exactly what&rsquo;s staying, what&rsquo;s improving, what&rsquo;s new and what makes the most sense for your stronger bones plan.</p></div></details>
-        <details class="fqb__item"><summary>Where should I start?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">Most people begin with Collagen Peptides, one scoop a day. If you want a complete routine, the Bone Renewal Ritual bundle combines collagen, creatine + HMB and electrolytes.</p></details>
-        <details class="fqb__item"><summary>How does subscribe &amp; save work?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">Subscriptions save 10% on every order. You choose how often it ships, and you can skip, pause or cancel any time from your account.</p></details>
+        <details class="fqb__item"><summary>When did Healthy Bones Co. officially become Nubonta&trade;?<span class="fqb__sign" aria-hidden="true"></span></summary><div class="t-body fqb__a fqb__a--multi"><p>Healthy Bones Co. became Nubonta&trade; in January 2027.</p></div></details>
+        <details class="fqb__item"><summary>Where should I start?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">Most people begin with Collagen Peptides, one scoop a day. If you want a simple daily routine, the Bone Renewal Ritual bundle combines collagen, creatine and electrolytes.</p></details>
+        <details class="fqb__item"><summary>How does subscribe &amp; save work?<span class="fqb__sign" aria-hidden="true"></span></summary><p class="t-body fqb__a">Subscriptions save 10% on every order. You choose how often it ships, and you can skip or cancel any time from your account.</p></details>
       </div>
       <div class="fqb__contact" data-reveal><p class="t-body-lg">Can&rsquo;t find your answer?<br class="fqb__br"> <span class="fqb__long">Our team is happy to&nbsp;help.</span><span class="fqb__short">We&rsquo;re here to help.</span></p><a class="btn btn--dark" href="/contact/">Contact us<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>

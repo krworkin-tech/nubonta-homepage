@@ -217,7 +217,7 @@
    window.NBCart.add({ name, variant, img, list, m, plan, canSub, months }) adds an item from code (the product page uses it). ---- */
 (function () {
   /* 3 / 6 months show 3 / 6 packs (2026-12-03, tools/make_qty_packs.py) */
-  var PACKS = ['annatrol-2026-12-23', 'collagen-basic-pouch-2026-12-03', 'collagen-bone-pouch-2026-12-02', 'collagen-chocolate-pouch-2026-12-03', 'collagen-total-pouch-2026-12-02', 'creatine-2026-12-01', 'creatine-plus', 'd3k2-plus', 'd3k2', 'daily-minerals-2026-12-02', 'magnesium', 'omega3', 'osteofrax'];
+  var PACKS = ['annatrol-2026-12-23', 'collagen-basic-pouch-2026-12-03', 'collagen-bone-pouch-2026-12-30', 'collagen-chocolate-pouch-2026-12-03', 'collagen-total-pouch-2026-12-02', 'creatine-2026-12-01', 'creatine-plus', 'd3k2-plus', 'd3k2', 'daily-minerals-2026-12-02', 'magnesium', 'omega3', 'osteofrax'];
   function packPic(src, m) {
     src = (src || '').replace(/products\/qty\/([^/]+)-[36](-bag)?\.webp$/, 'products/$1.webp');   /* a card already showing a pack: back to the one-pack picture first */
     var k = /products\/([^/]+)\.webp$/.exec(src || ''); if (!k || m < 3 || PACKS.indexOf(k[1]) < 0) return src;
@@ -227,11 +227,11 @@
   var cur = document.currentScript && document.currentScript.src;
   var BASE = cur && /base\.js/.test(cur) ? cur.replace(/base\.js.*$/, '') : '/v2/shared/';   /* live PDP (/pdp/v1/) inlines base.js: its media lives in /v2/shared/ */   /* .../shared/ (the PDP export inlines base.js: relative) */
   var PAIRS = [   /* cross-sells (homepage card data, list price a month) */
-    { name: 'Annatrol®', img: 'media/products/annatrol-2026-12-23.webp', list: 54 },
-    { name: 'Magnesium Bisglycinate', img: 'media/products/magnesium.webp', list: 32 },
-    { name: 'Omega-3', img: 'media/products/omega3.webp', list: 38 },
-    { name: 'D3/K2+', img: 'media/products/d3k2-plus.webp', list: 34 },
-    { name: 'Creatine + HMB', img: 'media/products/creatine-plus.webp', list: 52 }
+    { name: 'Annatrol®', img: 'media/products/annatrol-2026-12-23.webp', list: 69 },
+    { name: 'Magnesium Bisglycinate', img: 'media/products/magnesium.webp', list: 20 },
+    { name: 'Omega-3', img: 'media/products/omega3.webp', list: 43 },
+    { name: 'D3/K2+', img: 'media/products/d3k2-plus.webp', list: 36 },
+    { name: 'Creatine+', img: 'media/products/creatine-plus.webp', list: 49.99 }
   ];
   function shopHref() {   /* the header's own Shop link (page.html locally, /shop/ on the live site) */
     var a = document.querySelector('header a[href$="shop.html"], header a[href="/shop/"], a[href$="shop.html"], a[href="/shop/"]');
@@ -352,9 +352,9 @@
     var n = count(), sub = sum(priceOf), saved = sum(function (it) { return Math.max(0, wasOf(it) - priceOf(it)); });
     dlg.querySelector('[data-c-count]').textContent = n ? '(' + n + ')' : '';
     dlg.querySelector('[data-c-ship]').hidden = !n;
-    var hasSub = false; for (var q = 0; q < items.length; q++) if (items[q].plan === 'sub') hasSub = true;   /* every subscription ships free (buy-box perk), 2026-12-29 */
-    dlg.querySelector('[data-c-shiptext]').innerHTML = (sub >= FREE || hasSub) ? 'You&rsquo;ve unlocked <strong>free shipping</strong>.' : 'You&rsquo;re <strong>' + money(FREE - sub) + '</strong> away from free shipping.';
-    dlg.querySelector('[data-c-bar]').style.width = (hasSub ? 100 : Math.min(100, sub / FREE * 100)) + '%';
+    var hasBundle = items.some(function (it) { return /^(Clinical Bone Strength|Bone Renewal Ritual|Ultimate Bone Strength)/.test(it.name); });   /* bundles always ship free, everything else (subscriptions too) over $129, like healthybonesco.com (2026-12-30) */
+    dlg.querySelector('[data-c-shiptext]').innerHTML = (sub >= FREE || hasBundle) ? 'You&rsquo;ve unlocked <strong>free shipping</strong>.' : 'You&rsquo;re <strong>' + money(FREE - sub) + '</strong> away from free shipping.';
+    dlg.querySelector('[data-c-bar]').style.width = (hasBundle ? 100 : Math.min(100, sub / FREE * 100)) + '%';
     dlg.querySelector('[data-c-foot]').hidden = !n;
     dlg.querySelector('[data-c-sub]').textContent = money(sub);
     dlg.querySelector('[data-c-save]').textContent = '−' + money(saved);
