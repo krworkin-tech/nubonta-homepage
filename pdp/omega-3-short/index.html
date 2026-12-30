@@ -1549,7 +1549,7 @@ input:checked + .fc__row { --ring: inset 0 0 0 2px var(--color-charcoal); backgr
         <div class="pb__buy">
           <button class="btn btn--dark pb__add" type="button" data-add><span class="is-idle-label">Buy now</span><span class="is-idle-label pb__addsep" aria-hidden="true">&middot;</span><span class="is-idle-label" data-o="total">$125.69</span><span class="is-done-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Going to checkout</span></button>
         </div>
-        <p class="pb__ship t-body"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-o="ship">Free shipping over $129.<br>Ships&nbsp;in&nbsp;1&nbsp;&ndash;&#8288;&nbsp;2&nbsp;business&nbsp;days.</span></p>
+        <p class="pb__ship t-body"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-o="ship">Free shipping over $129. Ships&nbsp;in&nbsp;1&nbsp;&ndash;&#8288;&nbsp;2&nbsp;business&nbsp;days.</span></p>
 
         <ul class="pb__trust">
           <li><span class="pb__ticon"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span>Natural triglyceride form</li>
@@ -1626,7 +1626,7 @@ document.addEventListener('DOMContentLoaded', function () {
     out('subperk', off(q) ? '<b>Get extra ' + Math.round(off(q) * 100) + '% off (' + pct + '% total)</b>' : '<b>10% off on every order</b>');
     out('one', money(one)); out('sub', money(subP)); out('list', money(L * q)); out('total', money(price));
     out('summary', (flavor() ? flavor() + ' · ' : '') + q + (q === 1 ? ' month' : ' months') + ' · ' + (sub ? 'Subscribe' : 'One-time'));
-    out('ship', price >= 129 ? 'Free shipping on this order.<br>Ships&nbsp;in&nbsp;1&nbsp;&ndash;&#8288;&nbsp;2&nbsp;business&nbsp;days.' : money(129 - price) + ' away from free shipping.<br>Ships&nbsp;in&nbsp;1&nbsp;&ndash;&#8288;&nbsp;2&nbsp;business&nbsp;days.');
+    out('ship', price >= 129 ? 'Free shipping on this order. Ships&nbsp;in&nbsp;1&nbsp;&ndash;&#8288;&nbsp;2&nbsp;business&nbsp;days.' : money(129 - price) + ' away from free shipping. Ships&nbsp;in&nbsp;1&nbsp;&ndash;&#8288;&nbsp;2&nbsp;business&nbsp;days.');
   }
   render();
 
