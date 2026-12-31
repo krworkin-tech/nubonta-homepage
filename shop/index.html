@@ -1065,7 +1065,7 @@ section.sh ~ section.reviews { padding-top: 0; }   /* the homepage review band a
         <ul class="bs__grid">
         <li data-sub="1" data-kind="formula" data-order="0" data-price="44.10" class="bs-card" data-collagen="bone" data-collagen-card data-goals="bone prevention">
           <div class="bs-card__media">
-            <a href="/pdp/v1/?formula=bone" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/collagen-bone-pouch-2026-12-30.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-collagen-bone-2026-11-27.webp" alt="" loading="lazy"></a>
+            <a href="/pdp/v1/?formula=bone" tabindex="-1" aria-hidden="true"><img class="bs-card__img" src="/v2/shared/media/products/collagen-bone-pouch-2026-12-30.webp" alt="" width="900" height="900" loading="lazy"><img class="bs-card__alt" src="/v2/shared/media/lifestyle/hover-collagen-bone-2026-12-31.webp" alt="" loading="lazy"></a>
             <div class="bs-card__badges"><span class="bs-card__badge bs-card__badge--dark">10% off</span></div>
           </div>
           <div class="bs-card__info">
@@ -1325,10 +1325,11 @@ document.addEventListener('DOMContentLoaded', function () {
   root.querySelectorAll('[data-collagen="bone"] [data-o="flavor"]').forEach(function (sel) {
     var card = sel.closest('[data-kind]'), img = card.querySelector('.bs-card__img'), alt = card.querySelector('.bs-card__alt');
     var base = { img: img.getAttribute('src'), alt: alt && alt.getAttribute('src') };
+    card._fl0 = { img: base.img, alt: base.alt, href: [].map.call(card.querySelectorAll('a[href]'), function (a) { return a.getAttribute('href'); }) };   /* what base.js puts back for Unflavored (2026-12-31: it kept the Chocolate photo) */
     sel.addEventListener('change', function () {
       var ch = sel.value === 'choc';
       card._img1 = ch ? base.img.replace('collagen-bone-pouch-2026-12-30', 'collagen-chocolate-pouch-2026-12-03') : base.img; var qq = card.querySelector('[data-o="qty"]'); packImg(card, qq ? +qq.value : 1);
-      if (alt) alt.setAttribute('src', ch ? base.alt.replace('hover-collagen-bone-', 'hover-collagen-chocolate-') : base.alt);
+      if (alt) alt.setAttribute('src', ch ? base.alt.replace(/hover-collagen-bone-[0-9-]+/, 'hover-collagen-chocolate-2026-11-27') : base.alt);
       card.querySelectorAll('a[href*="formula="]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/formula=[a-z]+/, 'formula=' + (ch ? 'chocolate' : 'bone'))); });
     });
   });
