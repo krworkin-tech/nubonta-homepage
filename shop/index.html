@@ -1271,6 +1271,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return last(a) - last(b);
       }).forEach(function (li) { ul.appendChild(li); });
     });
+    document.querySelectorAll('.bl-top2__lead, .bl-banner__lead').forEach(function (p) { p.textContent = f === 'all' ? 'Every formula and bundle, in one place.' : 'Formulas and bundles chosen for this goal.'; });   /* Kris 2026-12-31: the line under the title follows the filter */
     count.textContent = n; live.textContent = n + (n === 1 ? ' product' : ' products') + ' shown.';
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
