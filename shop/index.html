@@ -1272,6 +1272,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }).forEach(function (li) { ul.appendChild(li); });
     });
     document.querySelectorAll('.bl-top2__lead, .bl-banner__lead').forEach(function (p) { p.textContent = f === 'all' ? 'Every formula and bundle, in one place.' : 'Formulas and bundles chosen for this goal.'; });   /* Kris 2026-12-31: the line under the title follows the filter */
+    document.querySelectorAll('.bl-top2__title, .bl-banner__title').forEach(function (h) { h.textContent = f === 'all' ? 'Shop all' : tabs.filter(function (t) { return t.dataset.f === f; })[0].textContent.trim(); });   /* and so does the title: Bone strength, Practitioners ... */
     count.textContent = n; live.textContent = n + (n === 1 ? ' product' : ' products') + ' shown.';
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
